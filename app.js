@@ -2,7 +2,7 @@
 (async () => {
 let __D;
 try {
-  const r = await fetch('data.json?v=202611211518');
+  const r = await fetch('data.json?v=202611271727');
   if (!r.ok) throw new Error(r.status);
   __D = await r.json();
 } catch (err) {
@@ -30,6 +30,7 @@ const STAYS = [
   ["Mikasa Ryokan","Nara","17–18 marzo","1 notte, cena inclusa"],
   ["Hotel Vintage","Tokyo","2-10-7 Irifune (Chūō), 18–20 marzo","2 notti"]
 ];
+const HILL = {"Toshi Hotel": "M140 112 V20 H196 V112 M146 30 H190 M146 42 H190 M146 54 H190 M146 66 H190 M146 78 H190 M146 90 H190 M158 20 V112 M168 20 V112 M178 20 V112 M120 112 V86 H140 M196 86 H226 V112 M60 112 H300 M96 112 V98 M96 98 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 M250 112 V96 M250 96 m-11 0 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0", "INA House Nijojo": "M96 112 V62 H264 V112 M84 62 Q180 50 276 62 M90 58 Q180 30 270 58 M110 112 V74 H160 V112 M116 74 V112 M124 74 V112 M132 74 V112 M140 74 V112 M148 74 V112 M154 74 V112 M190 112 V80 H240 V112 M190 80 Q215 92 240 80 M200 86 V100 M230 86 V100 M176 66 V76 M172 66 H180 M172 76 H180 M60 112 H300", "Hotel Morning Box": "M110 112 V24 H250 V112 M110 46 H250 M110 68 H250 M110 90 H250 M145 24 V112 M180 24 V112 M215 24 V112 M127 35 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M162 57 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M197 35 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M232 79 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M127 79 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M162 101 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M120 16 H240 M60 112 H300", "Mikasa Ryokan": "M40 70 Q120 30 200 54 Q260 40 320 64 M90 112 V76 H270 V112 M70 76 Q100 72 120 58 H240 Q260 72 290 76 M120 58 Q150 48 160 40 H200 Q210 48 240 58 M110 112 V90 H250 M130 90 V112 M150 90 V112 M170 90 V112 M190 90 V112 M210 90 V112 M230 90 V112 M300 112 V96 M292 96 H308 V82 H292 Z M296 82 Q300 76 304 82 M60 112 V88 M60 88 Q48 80 60 70 Q72 80 60 88 M50 78 Q60 66 70 78 M40 112 H320", "Hotel Vintage": "M110 112 V34 H250 V112 M110 34 H250 M118 26 H242 V34 M110 50 H250 M110 66 H250 M110 82 H250 M110 98 H250 M130 50 V60 M150 50 V60 M170 50 V60 M190 50 V60 M210 50 V60 M230 50 V60 M126 62 H158 M202 62 H234 M126 78 H158 M202 78 H234 M170 112 V100 H190 V112 M276 112 V64 M270 64 H282 V58 H270 Z M60 112 H300"};
 const HOTEL_Q = {"Mikasa Ryokan":"Mikasa Ryokan 728-10 Kawakamicho Nara","Hotel Vintage":"Hotel Vintage 2-10-7 Irifune Chuo Tokyo","Toshi Hotel":"Toshi Center Hotel Hirakawacho Tokyo","Hotel Morning Box":"Hotel Morning Box Osaka Shinsaibashi","INA House Nijojo":"INA House Nijojo Kyoto"};
 const HOTELS = __D.hotels;
 function renderHotels(){
@@ -48,6 +49,7 @@ function hcard(h,k){
   {
     const c = cityOf(h.city).c, maps = HOTEL_Q[h.n] || h.full+" "+h.city;
     return `<article class="hcard" id="h${k}" style="--c:${c}"><div class="hbody">
+      ${HILL[h.n] ? `<svg class="hill" viewBox="40 8 280 108" aria-hidden="true"><path d="${HILL[h.n]}"/></svg>` : ""}
       <h2>${esc(h.n)}</h2>
       <div class="hmeta"><span><b>${esc(h.city)}</b></span><span>${esc(h.dates)}, ${esc(h.nights)}</span></div>
       <p>${esc(h.desc)}</p>
@@ -73,6 +75,15 @@ const store = {
 };
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* ====== pronuncia ad alta voce ====== */
+let JAVOICE = null;
+function pickVoice(){ if (!("speechSynthesis" in window)) return; const vs = speechSynthesis.getVoices(); JAVOICE = vs.find(v => /^ja/i.test(v.lang)) || null; document.documentElement.classList.toggle("hasja", !!JAVOICE); }
+if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(txt){ if (!JAVOICE) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt.replace(/…/g, "")); u.voice = JAVOICE; u.lang = JAVOICE.lang; u.rate = 0.85; speechSynthesis.speak(u); }
+const ttsBtn = jp => `<button class="tts" data-say="${esc(jp)}" aria-label="Ascolta la pronuncia">🔊</button>`;
+document.addEventListener("click", e => { const b = e.target.closest(".tts"); if (!b) return; e.stopPropagation(); e.preventDefault(); speak(b.dataset.say); }, true);
+
+
 const cityOf = n => CITIES[n] || {k:"",c:"var(--other)",code:"·"};
 const fillOf = c => (c||"").replace(/^var\((--[a-z]+)\)$/, "var($1-f)");
 const parse = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); };
@@ -250,10 +261,12 @@ function showDay(i){
       <button class="btn" id="prev" ${i===0?"disabled":""}>‹ Prima</button>
       ${CITIES[d.city] && d.city!=="Milano" ? `<button class="btn solid" id="seeCity">Mappa e luoghi di ${esc(d.city)}</button>` : ""}
       <button class="btn" id="next" ${i===DAYS.length-1?"disabled":""}>Dopo ›</button>
-    </div>`;
+    </div>
+    <p style="margin:12px 0 0;text-align:center"><button class="btn small" id="shareDay">Condividi la giornata</button></p>`;
   fixZoom(el);
   $("#dayLive").textContent = `Giorno ${i+1}, ${d.title}, ${dt.getDate()} marzo`;
   state0.swayed = true; markNow();
+  const sb = el.querySelector("#shareDay"); if (sb) sb.onclick = () => shareDay(i);
   const nl = el.querySelector("#nowline"); if (nl) nl.onclick = ev => { ev.preventDefault(); const n = el.querySelector(".pl.next"); if (n) n.scrollIntoView({block:"center", behavior:"smooth"}); };
   if (!$("#v-giorni").hidden) setBackdrop(dayBackdrop(d));
   renderDayInfo();
@@ -311,7 +324,7 @@ function renderPlaces(){
     html += `<li class="place${sel?" done":" off"}" style="--c:${c}">
       <button class="tick" data-id="${p.id}" aria-label="${sel?"Nascondi":"Mostra"} ${esc(p.name)} sulla mappa" aria-pressed="${sel}"><span class="tc"><svg viewBox="0 0 24 24" fill="none" stroke="var(--surface)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></button>
       <div>
-        <p class="pname">${esc(p.name)}</p>
+        <p class="pname">${placeIcon(p)}${esc(p.name)}</p>
         <div class="meta">${p.t ? `<span class="ptime">${esc(p.t)}</span>` : ""}<span class="cityname">${esc(p.city)}</span>
           ${p.imp>=5 ? `<span class="pr imp">Imperdibile</span>` : ""}${price?`<span>${price}</span>`:""}</div>
       </div>
@@ -743,7 +756,7 @@ $("#quick").addEventListener("click", e => { const b=e.target.closest("button");
 fromYen();
 
 /* ====== info ====== */
-$("#phr").innerHTML = PHRASES.map(p=>`<div>${esc(p[0])}</div><div>${esc(p[1])}</div>`).join("");
+$("#phr").innerHTML = PHRASES.map(p=>`<div>${esc(p[1])}${ttsBtn(p[0])}</div><div>${esc(p[2])}</div>`).join("");
 
 $("#theme").onclick = () => {
   const r = document.documentElement, darkNow = r.dataset.theme ? r.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
@@ -928,8 +941,15 @@ const STI = {
   book:"M6 8 H22 Q24 8 24 12 V42 Q24 38 20 38 H6 Z M42 8 H26 Q24 8 24 12 V42 Q24 38 28 38 H42 Z M10 16 H20 M10 22 H20 M28 16 H38 M28 22 H38",
   crown:"M6 36 L4 12 L16 24 L24 8 L32 24 L44 12 L42 36 Z M6 42 H42",
   house:"M4 24 L24 6 L44 24 M10 20 V42 H38 V20 M20 42 V30 H28 V42",
+  castle:"M6 44 H42 M10 44 V32 H38 V44 M8 32 Q24 26 40 32 M14 32 V22 H34 V32 M12 22 Q24 16 36 22 M18 22 V14 H30 V22 M16 14 Q24 8 32 14 M21 44 V38 H27 V44",
+  park:"M24 6 Q36 10 36 22 Q36 32 24 32 Q12 32 12 22 Q12 10 24 6 Z M24 32 V44 M16 44 H32 M24 20 L30 14 M24 26 L18 20",
   fire:"M24 4 V14 M24 34 V44 M4 24 H14 M34 24 H44 M10 10 L17 17 M31 31 L38 38 M38 10 L31 17 M17 31 L10 38 M24 20 A4 4 0 1 0 24.1 20"
 };
+const PICON = [[/Disney/,"volcano"],[/Universal/,"globe"],[/teamLab|Design Festa/,"star"],[/Karaoke/,"mic"],[/Crossing/,"cross"],[/Skytree|Tower/,"skytree"],[/Castell/,"castle"],
+  [/cervi/,"deer"],[/Santuario|Inari|Taisha|Kasuga|Myōjin|Tenmangu|Meiji/,"torii"],[/Mercato|Yokoch|Omoide|Kuromon|Nishiki|Dotonbori|Pontocho/,"bowl"],
+  [/Arashiyama|Parco|Giardino|Yoyogi|Sentiero|kōen|Oishi|Fuji/,"park"],[/-ji\b|dera|Tempio|Tōdai|Nigatsu|Senso|Kennin|Kōdai/,"temple"],
+  [/Harajuku|PARCO|Akihabara|Broadway|Shimo|Amerikamura|Jimb|Yanaka|Naramachi|Center-gai|Kamakura|Chopsticks|Kuramae/,"bag"],[/Gion|Hanamikoji|Nonbei/,"lantern"]];
+const placeIcon = p => { const m = PICON.find(x => x[0].test(p.name)); return `<svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><path d="${STI[m ? m[1] : "lantern"]}"/></svg>`; };
 const stKey = (s, date) => `${date}|${s.n}`;
 const stInfo = s => { const m = STJP.find(x => x[0].test(s.n)); return m ? {jp:m[1], ic:m[2]} : {jp:"日本", ic:"torii"}; };
 function stampSVG(s, date, rot=-6, leg=false, ov=null){
@@ -980,7 +1000,7 @@ function renderStamps(){
   $("#ststat").textContent = (TRIP() ? `${got} su ${list.length} timbri raccolti · ${legs} leggendari. Si timbrano dalle tappe imperdibili del giorno; entro 10 minuti dall'orario il timbro diventa d'oro.` : `${got} su ${list.length} timbri. Si raccolgono durante il viaggio dalle tappe imperdibili; arrivando puntuali, entro 10 minuti dall'orario, il timbro diventa leggendario.`);
   const fmt = iso => new Date(iso).toLocaleString("it-IT",{timeZone:"Asia/Tokyo",day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"});
   $("#stamps").innerHTML = list.map(([d,s]) => { const g = all[stKey(s, d.date)];
-    return `<figure class="${g ? (g.leg ? "lg" : "") : "no"}">${stampSVG(s, d.date, g ? g.r : 0, g && g.leg)}<figcaption>${esc(s.n)}${g ? `<br>${fmt(g.at)}` : ""}</figcaption></figure>`; }).join("")
+    return `<figure role="img" aria-label="${esc(s.n)}: ${g ? (g.leg ? "timbro leggendario" : "timbro raccolto") : "da raccogliere"}" class="${g ? (g.leg ? "lg" : "") : "no"}">${stampSVG(s, d.date, g ? g.r : 0, g && g.leg)}<figcaption>${esc(s.n)}${g ? `<br>${fmt(g.at)}` : ""}</figcaption></figure>`; }).join("")
     + `<p class="secttl">Segreti</p>` + SECRET.map(S => sec[S.id] ? `<figure class="lg">${stampSVG({n:S.jp}, null, -4, true, S)}<figcaption>${esc(S.name)}<br>${fmt(sec[S.id].at)}</figcaption></figure>`
       : `<figure class="no"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--muted)" stroke-width="2.4" stroke-dasharray="5 6"/><text x="60" y="72" text-anchor="middle" fill="var(--muted)" style="font-size:34px;font-weight:700">???</text></svg><figcaption>Timbro segreto</figcaption></figure>`).join("");
 
@@ -1113,7 +1133,7 @@ function presSlide(){
       <div style="text-align:left"><b style="color:var(--ok)">${eur(paid/PEOPLE)}</b><span>già pagati</span></div><div style="text-align:left"><b>${eur((tot-paid)/PEOPLE)}</b><span>ancora da pagare</span></div></div></div>
       <div class="bars">${[...BUDGET].sort((a,b)=>b.t-a.t).map(b => `<div class="br"><span>${esc(b.v)}</span><i><em class="${b.s==="Saldato"?"pd2":""}" style="width:${(b.t/mx*100).toFixed(1)}%"></em></i><s>${eur(b.t/PEOPLE)}</s></div>`).join("")}</div></div>`;
   } else if (sl.k === "end") {
-    const ok = new Set(store.get("todo", [])), nx = DEADLINES.filter(x => !ok.has(x[1]) && parse(x[0]) >= today).slice(0, 6);
+    const nx = DEADLINES.filter(x => !isDone(x) && parse(x[0]) >= today).slice(0, 6);
     html = `<div class="sl"><div><h2>Prossimi passi</h2><p class="pd">Chi se ne occupa?</p><ul>${nx.map(x => { const d = parse(x[0]); return `<li><b>${d.getDate()}/${d.getMonth()+1}</b>${esc(x[2])}</li>`; }).join("")}</ul></div>
       <div style="text-align:center"><div class="qr" style="margin:0 auto">${QRSVG}</div><p class="pd" style="margin-top:26px">Inquadrate e installate l'app</p><h3>mokay97.github.io/Giappone2027</h3></div></div>`;
   }
@@ -1134,7 +1154,7 @@ function presIndex(){
 }
 function presOpen(){
   PRES = {i:0, deck: presDeck(), theme: document.documentElement.dataset.theme || null};
-  const el = document.createElement("div"); el.id = "pres"; el.innerHTML = `<div class="stage"></div>`; document.body.appendChild(el);
+  const el = document.createElement("div"); el.id = "pres"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Presentazione del viaggio"); el.innerHTML = `<div class="stage" aria-live="polite"></div>`; document.body.appendChild(el);
   presFit(); presSlide(); el.addEventListener("click", () => presGo(1)); if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
 }
 function presClose(){ if (!PRES) return; const th = PRES.theme; PRES = null; const el = document.getElementById("pres"); if (el) el.remove();
@@ -1159,13 +1179,13 @@ function showSub(k){
 document.getElementById("prepseg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) showSub(b.dataset.sub); });
 
 /* ====== cartelli da mostrare ====== */
-function renderCards(){ $("#cards").innerHTML = CARDS.map((c,i) => `<button data-c="${i}"><b>${c[0]}</b><small>${esc(c[2])}</small></button>`).join(""); }
+function renderCards(){ $("#cards").innerHTML = CARDS.map((c,i) => `<div class="cw"><button data-c="${i}" aria-label="Mostra a tutto schermo: ${esc(c[2])}"><b lang="ja">${c[0]}</b><small>${esc(c[2])}</small></button>${ttsBtn(c[0])}</div>`).join(""); }
 function openCard(i){ const c = CARDS[i], el = document.createElement("div"); el.id = "bigcard"; el.setAttribute("role","dialog");
-  el.innerHTML = `<b lang="ja">${c[0]}</b><i>${esc(c[1])}</i><span>${esc(c[2])}</span><small>Tocca per chiudere</small>`; document.body.appendChild(el);
+  el.innerHTML = `${ttsBtn(c[0])}<b lang="ja">${c[0]}</b><i>${esc(c[1])}</i><span>${esc(c[2])}</span><small>Tocca per chiudere</small>`; el.setAttribute("aria-label", c[2]); document.body.appendChild(el);
   history.pushState({card:1}, ""); el.addEventListener("click", () => history.back()); }
 function closeCard(){ const el = document.getElementById("bigcard"); if (el) el.remove(); }
 addEventListener("popstate", closeCard);
-document.getElementById("cards").addEventListener("click", e => { const b = e.target.closest("button"); if (b) openCard(+b.dataset.c); });
+document.getElementById("cards").addEventListener("click", e => { const b = e.target.closest("button[data-c]"); if (b) openCard(+b.dataset.c); });
 addEventListener("keydown", e => { if (e.key === "Escape" && document.getElementById("bigcard")) history.back(); });
 renderCards();
 
@@ -1194,6 +1214,93 @@ document.querySelectorAll(".logo").forEach(el => el.addEventListener("click", ()
   if (hTaps.length >= 5) { hTaps = []; hanabi(true); setTimeout(() => unlockSecret("h"), 4200); } else if (hTaps.length === 1) hanabi(false);
 }));
 
+
+/* ====== vicino a me ====== */
+const NEAR = [["🍜","Da mangiare","ristoranti"],["🏪","Konbini","konbini"],["🚻","Bagni","bagni pubblici"],["💴","Bancomat","7-Eleven ATM"],["💊","Farmacia","farmacia"],["🔌","Power bank","ChargeSPOT"]];
+document.getElementById("near").innerHTML = NEAR.map(n => `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n[2])}" target="_blank" rel="noopener"><span aria-hidden="true">${n[0]}</span>${n[1]}</a>`).join("");
+
+/* ====== condividi la giornata ====== */
+function dayText(i){
+  const d = DAYS[i], dt = parse(d.date);
+  let s = `🇯🇵 Giappone ’27 · Giorno ${i+1}: ${d.title}\n${GG[dt.getDay()]} ${dt.getDate()} marzo · ${d.city}\n\n`;
+  if (d.plan) s += d.plan.filter(x => x.k !== "Trasferimento").map(x => `${x.t}  ${x.n}${x.p === "Imperdibile" ? " ★" : x.p === "Opzionale" ? " (opz.)" : ""}`).join("\n");
+  else s += [["Mattina",d.m],["Pomeriggio",d.p],["Sera",d.s]].filter(x => x[1]).map(x => `${x[0]}: ${x[1]}`).join("\n");
+  if (d.hotel) s += `\n\n🛏 ${d.hotel}`;
+  const f = d.plan && d.plan.find(x => x.nav && x.nav.g); if (f) s += `\n📍 ${gmapsURL(f.nav)}`;
+  return s + `\n\nhttps://mokay97.github.io/Giappone2027/`;
+}
+async function shareDay(i){
+  const txt = dayText(i);
+  if (navigator.share) { try { await navigator.share({title: "Giappone ’27", text: txt}); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(txt); toast("Programma del giorno copiato"); } catch (e) { prompt("Copia il programma:", txt); }
+}
+
+/* ====== timbri sulla mappa ====== */
+let STMAP_CITY = null;
+const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function stampList(){ const L = []; DAYS.forEach(d => (d.plan || []).forEach(s => { if (s.p === "Imperdibile" && s.k !== "Trasferimento") L.push([d, s]); })); return L; }
+function zoneForStamp(city, name){
+  const m = MAPS[city]; if (!m) return null; const tok = norm(name).split(/[^a-z0-9]+/).filter(w => w.length >= 4);
+  return m.zones.find(z => [z.n, ...(z.pl || [])].some(p => { const pn = norm(p); return tok.some(w => pn.includes(w)); })) || null;
+}
+function renderStampMap(){
+  const all = store.get("stamps", {}), L = stampList(), box = document.getElementById("stmap");
+  if (!STMAP_CITY) {
+    const J = MAPS.Japan, cities = ["Tokyo","Kyoto","Osaka","Nara"];
+    const OFF = {Tokyo:[0,0], Kyoto:[-20,-20], Osaka:[-28,10], Nara:[16,18]};
+    const marks = cities.map(c => { const z0 = J.zones.find(z => z.go === c); if (!z0) return ""; const z = {x: z0.x + OFF[c][0], y: z0.y + OFF[c][1]};
+      const mine = L.filter(([d,s]) => d.city === c || (c === "Tokyo" && d.date === "2027-03-12")), got = mine.filter(([d,s]) => all[stKey(s, d.date)]), leg = got.some(([d,s]) => all[stKey(s, d.date)].leg);
+      const col = got.length ? (leg ? "var(--gold)" : "var(--shu)") : "var(--muted)";
+      return `<g class="stc" data-c="${c}" style="cursor:pointer" role="button" aria-label="${c}: ${got.length} timbri su ${mine.length}"><circle cx="${z.x}" cy="${z.y}" r="13" fill="var(--surface)" stroke="${col}" stroke-width="2.5" ${got.length ? "" : 'stroke-dasharray="3 3"'}/><text x="${z.x}" y="${z.y+3.5}" text-anchor="middle" style="font-size:9.5px;font-weight:700;fill:${col}">${got.length}/${mine.length}</text></g>`; }).join("");
+    const base = mapSVG("Japan", {mode:"all"});
+    box.innerHTML = base.replace(/<\/svg>\s*$/, marks + "</svg>") + `<p class="hint">Tocca una città per vedere dove avete timbrato.</p>`;
+  } else {
+    const c = STMAP_CITY, m = MAPS[c], got = L.filter(([d,s]) => all[stKey(s, d.date)]);
+    const marks = got.map(([d,s]) => { const z = zoneForStamp(c, s.n); if (!z) return ""; const leg = all[stKey(s, d.date)].leg;
+      return `<g><circle cx="${z.x}" cy="${z.y}" r="11" fill="var(--surface)" stroke="${leg ? "var(--gold)" : "var(--shu)"}" stroke-width="3"/><text x="${z.x}" y="${z.y+4}" text-anchor="middle" style="font-size:11px;font-weight:800;fill:${leg ? "var(--gold)" : "var(--shu)"}">印</text></g>`; }).join("");
+    box.innerHTML = `<button class="btn small back" id="stBack">‹ Giappone</button>` + mapSVG(c, {mode:"all", clean:true}).replace(/<\/svg>\s*$/, marks + "</svg>");
+  }
+  fixZoom(box);
+}
+document.getElementById("stmap").addEventListener("click", e => {
+  const g = e.target.closest(".stc"); if (g) { STMAP_CITY = g.dataset.c; renderStampMap(); return; }
+  if (e.target.closest("#stBack")) { STMAP_CITY = null; renderStampMap(); }
+});
+
+
+/* ====== i miei dati: esporta, importa, passa a un altro telefono ====== */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+const BK_SKIP = ["wx","stato"];
+function bkCollect(){ const data = {}; for (let k = 0; k < localStorage.length; k++) { const key = localStorage.key(k); if (!key.startsWith("jp27-")) continue; const n = key.slice(5); if (BK_SKIP.includes(n)) continue; data[n] = localStorage.getItem(key); } return {v:1, at:new Date().toISOString(), data}; }
+function bkApply(obj){ if (!obj || !obj.data) throw new Error("file non valido"); Object.entries(obj.data).forEach(([k,v]) => localStorage.setItem("jp27-" + k, v)); }
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const ub64 = s => Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")), c => c.charCodeAt(0));
+async function pack(str){ if (!window.CompressionStream) return "u" + b64u(new TextEncoder().encode(str)); const s = new Blob([str]).stream().pipeThrough(new CompressionStream("deflate-raw")); return "z" + b64u(await new Response(s).arrayBuffer()); }
+async function unpack(s){ const t0 = s[0], b = ub64(s.slice(1)); if (t0 === "u") return new TextDecoder().decode(b); const st = new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate-raw")); return await new Response(st).text(); }
+document.getElementById("bkExport").addEventListener("click", async () => {
+  const txt = JSON.stringify(bkCollect()), name = `giappone27-miei-dati-${new Date().toISOString().slice(0,10)}.json`;
+  const file = new File([txt], name, {type:"application/json"});
+  if (navigator.canShare && navigator.canShare({files:[file]})) { try { await navigator.share({files:[file], title:"Giappone ’27 – i miei dati"}); return; } catch (e) { if (e.name === "AbortError") return; } }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove(); toast("File salvato nei download");
+});
+document.getElementById("bkFile").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const obj = JSON.parse(await f.text()); if (!confirm("Ripristinare timbri, spunte e preferenze da questo file? Quelli attuali verranno sostituiti.")) return; bkApply(obj); location.reload(); }
+  catch (err) { toast("Il file non sembra un salvataggio della guida"); }
+});
+document.getElementById("bkQR").addEventListener("click", async () => {
+  const box = document.getElementById("bkqr"); if (!box.hidden) { box.hidden = true; return; }
+  const url = "https://mokay97.github.io/Giappone2027/#import=" + await pack(JSON.stringify(bkCollect()));
+  try { const q = qrcode(0, "L"); q.addData(url); q.make(); box.innerHTML = q.createSvgTag({cellSize:4, margin:2, scalable:true}) + `<p>Inquadrate il codice con la fotocamera del nuovo telefono e aprite il link: la guida chiederà di importare i dati.</p>`; }
+  catch (err) { box.innerHTML = `<p>Ci sono troppi dati per un QR code: usate “Esporta” e mandatevi il file.</p>`; }
+  box.hidden = false;
+});
+(async () => { if (!location.hash.startsWith("#import=")) return;
+  const code = location.hash.slice(8); history.replaceState(null, "", location.pathname + location.search);
+  try { const obj = JSON.parse(await unpack(code)); if (confirm("Importare su questo telefono timbri, spunte e preferenze dall’altro telefono?")) { bkApply(obj); location.reload(); } }
+  catch (e) { toast("Il codice di importazione non è valido"); } })();
+document.querySelectorAll(".logo").forEach(el => el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }));
+
 /* ====== router ====== */
 const VIEWS = ["giorni","luoghi","hotel","preparativi","viaggio","info"];
 const OLDV = {scadenze:["preparativi","scadenze"], valigia:["preparativi","valigia"], soldi:["preparativi","budget"]};
@@ -1205,7 +1312,7 @@ function route(){
   document.querySelectorAll("nav.tabs a").forEach(a => a.dataset.v===v ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
   if (v==="luoghi"){ renderChips(); renderMap(); renderPlaces(); setBackdrop(CITIES[state.city] ? state.city : "plain"); if (DESK()) { requestAnimationFrame(() => SC().scrollTo(0, $("#v-luoghi").offsetTop - 64)); return; } }
   if (v==="preparativi") { showSub(PSUB); setBackdrop("sceneFuji"); }
-  if (v==="viaggio") { renderStamps(); setBackdrop("sceneWave"); }
+  if (v==="viaggio") { renderStamps(); renderStampMap(); setBackdrop("sceneWave"); }
   if (v==="info") setBackdrop("sceneWave");
   if (v==="info") { store.set("seenVer", APPVER); $("#newdot").hidden = true; }
   if (v==="luoghi") setBackdrop(CITIES[state.city] ? state.city : "plain");
@@ -1289,7 +1396,7 @@ function swipeTo(i){ showDay(i); SC().scrollTo(0, 0); }
 })();
 
 /* ====== versioni e novità ====== */
-const APPVER = "2.7.0";
+const APPVER = "3.0.0";
 const CHANGES = __D.changes;
 function renderNews(){
   const [last, ...old] = CHANGES;
@@ -1311,28 +1418,93 @@ function icsFile(x){
     `DTSTART;VALUE=DATE:${ymd(x[0])}`,`DTEND;VALUE=DATE:${nextDay(x[0])}`,`SUMMARY:${esc2("Giappone ’27: " + x[2])}`,`DESCRIPTION:${esc2(x[3])}`,"BEGIN:VALARM","TRIGGER:-PT9H","ACTION:DISPLAY","DESCRIPTION:Promemoria","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
   return "data:text/calendar;charset=utf-8," + encodeURIComponent(body);
 }
-function renderDeadlines(){
-  const ok = new Set(store.get("todo", [])), now = new Date(); now.setHours(0,0,0,0);
-  let html = "", lastM = "";
-  DEADLINES.forEach(x => {
-    const d = parse(x[0]), m = MESI[d.getMonth()] + " " + d.getFullYear(), days = Math.round((d - now)/864e5), done = ok.has(x[1]);
-    if (m !== lastM) { lastM = m; html += `<h2 class="dmonth">${m[0].toUpperCase() + m.slice(1)}</h2>`; }
-    const when = done ? "fatto" : days > 1 ? `tra ${days} giorni` : days === 1 ? "domani" : days === 0 ? "oggi" : `scaduta da ${-days} ${days===-1?"giorno":"giorni"}`;
-    html += `<div class="dl${done?" ok":""}${!done && days < 0 ? " late" : ""}"><input type="checkbox" data-t="${x[1]}"${done?" checked":""} aria-label="Fatto: ${esc(x[2])}">
-      <div><p class="dt"><b>${GG[d.getDay()].slice(0,3)} ${d.getDate()} ${MESI[d.getMonth()]}</b> · ${when}</p><p class="tt">${esc(x[2])}</p><p class="nt">${esc(x[3])}</p></div>
-      <div class="cal"><a class="btn" href="${gcalURL(x)}" target="_blank" rel="noopener">Google Calendar</a><a class="btn" href="${icsFile(x)}" download="giappone27-${x[1]}.ics">File .ics</a></div></div>`;
-  });
-  $("#dlist").innerHTML = html;
-  const n = DEADLINES.filter(x => ok.has(x[1])).length;
-  $("#dlstat").textContent = `${n} su ${DEADLINES.length} fatte. Le spunte restano salvate su questo telefono.`;
-  const soon = DEADLINES.some(x => !ok.has(x[1]) && (parse(x[0]) - now)/864e5 <= 7);
-  $("#dldot").hidden = !soon;
+/* stato condiviso delle scadenze di gruppo (stato.json sul repository) */
+let STATO = store.get("stato", {done: []});
+const ORG = (() => { const q = new URLSearchParams(location.search).get("organizzatore"); if (q === "1") store.set("org", true); if (q === "0") store.set("org", false); return store.get("org", false); })();
+let ORGEDIT = null; // bozza dell'organizzatore
+async function loadStato(){
+  try { const r = await Promise.race([fetch("stato.json?t=" + Date.now(), {cache:"no-store"}), new Promise((_, no) => setTimeout(() => no(), 3000))]);
+    if (r && r.ok) { const j = await r.json(); if (j && Array.isArray(j.done)) { STATO = j; store.set("stato", j); renderDeadlines(); } } } catch (e) {}
 }
-document.getElementById("dlist").addEventListener("change", e => {
-  const id = e.target.dataset.t; if (!id) return;
-  const ok = new Set(store.get("todo", [])); e.target.checked ? ok.add(id) : ok.delete(id);
-  store.set("todo", [...ok]); renderDeadlines();
+const isDone = x => x[4] === "g" ? (ORGEDIT ? ORGEDIT.has(x[1]) : (STATO.done || []).includes(x[1])) : new Set(store.get("todo", [])).has(x[1]);
+function toast(msg, ms=3500){ const o = document.getElementById("toast"); if (o) o.remove(); const t2 = document.createElement("div"); t2.id = "toast"; t2.setAttribute("role","status"); t2.textContent = msg; document.body.appendChild(t2); setTimeout(() => t2.remove(), ms); }
+let DLF = "all", CALM = null, CALSEL = null;
+const dlVis = x => DLF === "all" || x[4] === DLF;
+const todayISO = () => { const d = new Date(today); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+function dlItem(x){
+  const d = parse(x[0]), days = Math.round((d - today)/864e5), done = isDone(x), grp = x[4] === "g";
+  const when = done ? "fatto" : days > 1 ? `tra ${days} giorni` : days === 1 ? "domani" : days === 0 ? "oggi" : `scaduta da ${-days} ${days===-1?"giorno":"giorni"}`;
+  const lock = grp && !ORGEDIT;
+  return `<div class="dl ${x[4]}${done?" ok":""}${!done && days < 0 ? " late" : ""}"><input type="checkbox" data-t="${x[1]}"${done?" checked":""}${lock?" disabled":""} aria-label="Fatto: ${esc(x[2])}">
+    <div><p class="dt"><b>${GG[d.getDay()].slice(0,3)} ${d.getDate()} ${MESI[d.getMonth()]}</b> · ${when}<span class="who">${grp?"di gruppo":"personale"}</span>${grp && done && !ORGEDIT ? `<span class="byorg">✓ dall'organizzatore</span>` : ""}</p><p class="tt">${esc(x[2])}</p><p class="nt">${esc(x[3])}</p></div>
+    <div class="cal"><a class="btn" href="${gcalURL(x)}" target="_blank" rel="noopener">Google Calendar</a><a class="btn" href="${icsFile(x)}" download="giappone27-${x[1]}.ics">File .ics</a></div></div>`;
+}
+function renderCal(){
+  const first = parse("2026-11-01"), last = parse("2027-03-01");
+  if (!CALM) { CALM = new Date(today.getFullYear(), today.getMonth(), 1); if (CALM < first) CALM = new Date(first); if (CALM > last) CALM = new Date(last); }
+  const y = CALM.getFullYear(), mo = CALM.getMonth(), start = (new Date(y, mo, 1).getDay() + 6) % 7, nd = new Date(y, mo+1, 0).getDate(), tISO = todayISO();
+  let cells = ["L","M","M","G","V","S","D"].map(w => `<span class="wd" aria-hidden="true">${w}</span>`).join("");
+  for (let k = 0; k < start; k++) cells += `<button class="out" tabindex="-1" aria-hidden="true"></button>`;
+  for (let dd = 1; dd <= nd; dd++) {
+    const iso = `${y}-${String(mo+1).padStart(2,"0")}-${String(dd).padStart(2,"0")}`, its = DEADLINES.filter(x => x[0] === iso && dlVis(x));
+    const trip = iso >= "2027-03-06" && iso <= "2027-03-21";
+    cells += `<button data-d="${iso}" class="${trip?"trip ":""}${iso===tISO?"today ":""}${iso===CALSEL?"sel":""}" aria-label="${dd} ${MESI[mo]}${its.length ? ": " + its.length + (its.length===1?" scadenza":" scadenze") : ""}${iso==="2027-03-06"?", partenza":""}">${iso==="2027-03-06" ? `<span class="pl" aria-hidden="true">✈</span>` : ""}${dd}<span class="dots">${its.slice(0,3).map(x => `<i class="${x[4]}${isDone(x)?" ok":""}"></i>`).join("")}</span></button>`;
+  }
+  $("#calbox").innerHTML = `<div class="calh"><button id="calPrev" aria-label="Mese precedente" ${CALM <= first ? "disabled" : ""}>‹</button><b>${MESI[mo][0].toUpperCase() + MESI[mo].slice(1)} ${y}</b><button id="calNext" aria-label="Mese successivo" ${CALM >= last ? "disabled" : ""}>›</button></div><div class="calg">${cells}</div>`;
+  const its = CALSEL ? DEADLINES.filter(x => x[0] === CALSEL && dlVis(x)) : [];
+  $("#calday").innerHTML = CALSEL ? (its.length ? its.map(dlItem).join("") : `<p class="none">Nessuna scadenza il ${parse(CALSEL).getDate()} ${MESI[parse(CALSEL).getMonth()]}.</p>`) : `<p class="none">Tocca un giorno con i pallini per vedere le sue scadenze.</p>`;
+}
+function calMove(k){ const first = parse("2026-11-01"), last = parse("2027-03-01"); const n = new Date(CALM.getFullYear(), CALM.getMonth() + k, 1); if (n < first || n > last) return; CALM = n; renderCal(); }
+function renderDeadlines(){
+  renderCal();
+  const vis = DEADLINES.filter(dlVis);
+  $("#dlist").innerHTML = vis.map(dlItem).join("");
+  const lim = new Date(today); lim.setDate(lim.getDate() + 30);
+  let sn = vis.filter(x => !isDone(x) && parse(x[0]) >= today && parse(x[0]) <= lim), more = false;
+  if (!sn.length) { const nx = vis.find(x => !isDone(x) && parse(x[0]) >= today); if (nx) { sn = [nx]; more = true; } }
+  const late = vis.filter(x => !isDone(x) && parse(x[0]) < today);
+  $("#soon").innerHTML = [...late, ...sn].map(x => { const d = parse(x[0]), days = Math.round((d - today)/864e5);
+    return `<div class="soon ${x[4]}" data-d="${x[0]}" role="button" tabindex="0"><b>${d.getDate()}/${d.getMonth()+1}</b><span>${esc(x[2])}</span><small>${days < 0 ? "scaduta" : days === 0 ? "oggi" : days === 1 ? "domani" : "tra " + days + " giorni"}</small></div>`; }).join("")
+    + (more ? `<p class="none" style="color:var(--muted);font-size:.9rem">Nessuna scadenza nei prossimi 30 giorni: questa è la prossima.</p>` : "") || `<p style="color:var(--muted)">Tutto fatto! 🎉</p>`;
+  const n = DEADLINES.filter(isDone).length;
+  $("#dlstat").textContent = `${n} su ${DEADLINES.length} fatte. Le scadenze di gruppo le aggiorna l'organizzatore per tutti; quelle personali le spunta ognuno sul proprio telefono.`;
+  $("#dldot").hidden = !DEADLINES.some(x => !isDone(x) && (parse(x[0]) - today)/864e5 <= 7);
+  const ob = $("#orgbar"); ob.hidden = !ORG;
+  if (ORG) ob.innerHTML = ORGEDIT ? `<b>Modifica in corso.</b> Spunta le scadenze di gruppo fatte, poi premi “Salva su GitHub”: il testo viene copiato e si apre l’editor di stato.json. Lì seleziona tutto, incolla e premi <b>Commit changes</b>.<div class="row"><button class="btn solid small" id="orgSave">Salva su GitHub</button><button class="btn small" id="orgCancel">Annulla</button></div>`
+    : `<b>Modalità organizzatore.</b> Le spunte di gruppo che salvi le vedono tutti.<div class="row"><button class="btn solid small" id="orgEdit">Modifica scadenze di gruppo</button></div>`;
+  $("#icsAll").href = icsAll();
+}
+function icsAll(){
+  const e2 = s => s.replace(/[\\,;]/g, m => "\\" + m).replace(/\n/g,"\\n");
+  const ev = DEADLINES.map(x => ["BEGIN:VEVENT",`UID:${x[1]}@giappone27`,"DTSTAMP:20261127T000000Z",`DTSTART;VALUE=DATE:${ymd(x[0])}`,`DTEND;VALUE=DATE:${nextDay(x[0])}`,
+    `SUMMARY:${e2("Giappone ’27: " + x[2])}`,`DESCRIPTION:${e2((x[4]==="g"?"Di gruppo. ":"Personale. ") + x[3])}`,"BEGIN:VALARM","TRIGGER:-PT9H","ACTION:DISPLAY","DESCRIPTION:Promemoria","END:VALARM","END:VEVENT"].join("\r\n"));
+  return "data:text/calendar;charset=utf-8," + encodeURIComponent(["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Giappone27//IT","X-WR-CALNAME:Giappone ’27 – scadenze", ...ev, "END:VCALENDAR"].join("\r\n"));
+}
+document.getElementById("sub-scadenze").addEventListener("click", e => {
+  const c = e.target.closest(".calg button[data-d]"); if (c) { CALSEL = CALSEL === c.dataset.d ? null : c.dataset.d; renderCal(); return; }
+  if (e.target.closest("#calPrev")) return calMove(-1); if (e.target.closest("#calNext")) return calMove(1);
+  const f = e.target.closest("#dlfilt button"); if (f) { DLF = f.dataset.f; $("#dlfilt").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === f)); renderDeadlines(); return; }
+  const so = e.target.closest(".soon"); if (so) { CALSEL = so.dataset.d; const d = parse(so.dataset.d); CALM = new Date(d.getFullYear(), d.getMonth(), 1); renderCal(); $("#calbox").scrollIntoView({behavior:"smooth", block:"start"}); return; }
+  if (e.target.closest("#orgEdit")) { ORGEDIT = new Set(STATO.done || []); renderDeadlines(); return; }
+  if (e.target.closest("#orgCancel")) { ORGEDIT = null; renderDeadlines(); return; }
+  if (e.target.closest("#orgSave")) {
+    const j = {done: [...ORGEDIT].sort(), aggiornato: new Date().toISOString()}, txt = JSON.stringify(j, null, 2);
+    STATO = j; store.set("stato", j); ORGEDIT = null; renderDeadlines();
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast("Testo copiato. Su GitHub: seleziona tutto, incolla e premi “Commit changes”.", 6000)).catch(() => { prompt("Copia questo testo e incollalo su GitHub:", txt); });
+    window.open("https://github.com/mokay97/Giappone2027/edit/main/stato.json", "_blank", "noopener"); return; }
+  if (e.target.closest("#copyIcs")) { navigator.clipboard && navigator.clipboard.writeText("https://mokay97.github.io/Giappone2027/scadenze.ics").then(() => toast("Indirizzo copiato")); return; }
 });
+document.getElementById("sub-scadenze").addEventListener("keydown", e => { const so = e.target.closest(".soon"); if (so && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); so.click(); } });
+document.getElementById("sub-scadenze").addEventListener("change", e => {
+  const id = e.target.dataset.t; if (!id) return; const x = DEADLINES.find(y => y[1] === id); if (!x) return;
+  if (x[4] === "g") { if (!ORGEDIT) return; e.target.checked ? ORGEDIT.add(id) : ORGEDIT.delete(id); }
+  else { const ok = new Set(store.get("todo", [])); e.target.checked ? ok.add(id) : ok.delete(id); store.set("todo", [...ok]); if (navigator.vibrate && e.target.checked) navigator.vibrate(12); }
+  renderDeadlines();
+});
+(() => { let x0 = null; const box = document.getElementById("calbox");
+  box.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") x0 = e.clientX; });
+  box.addEventListener("pointerup", e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50) calMove(dx < 0 ? 1 : -1); }); })();
+loadStato();
 function renderPack(){
   const ok = new Set(store.get("pack", []));
   const all = PACK.flatMap(g => g[1]);
@@ -1370,7 +1542,7 @@ function wheelScroll(el){
   }, {passive:false});
 }
 ["#route","#chips","#hchips","#daypick"].forEach(s => { const el = $(s); if (el) wheelScroll(el); });
-addEventListener("hashchange", route);
+addEventListener("hashchange", () => (document.startViewTransition && !REDUCED) ? document.startViewTransition(route) : route());
 route();
 
 /* ====== animazione di apertura ======

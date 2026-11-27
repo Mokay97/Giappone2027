@@ -24,7 +24,7 @@
 <meta name="apple-mobile-web-app-title" content="Giappone ’27">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preload" href="fonts/ZenKakuGothicNew-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=202611211518">
+<link rel="stylesheet" href="style.css?v=202611271727">
 </head>
 <body>
 <div id="bgpat" aria-hidden="true"><i></i><i></i></div>
@@ -94,7 +94,25 @@
       </div>
       <div class="sub" id="sub-scadenze">
         <p class="hintro" id="dlstat"></p>
-        <div id="dlist"></div>
+        <div class="orgbar" id="orgbar" hidden></div>
+        <div class="dlhead">
+          <div class="seg" id="dlfilt"><button data-f="all" aria-pressed="true">Tutte</button><button data-f="g">Di gruppo</button><button data-f="p">Personali</button></div>
+          <div class="leg"><span class="lg-g">Di gruppo</span><span class="lg-p">Personali</span></div>
+        </div>
+        <div class="calbox" id="calbox"></div>
+        <div id="calday"></div>
+        <h2 class="sec">Prossimi 30 giorni</h2>
+        <div id="soon"></div>
+        <h2 class="sec">Nel vostro calendario</h2>
+        <div class="calexp">
+          <a class="btn solid" id="icsAll" download="giappone27-scadenze.ics">Scarica tutte le scadenze (.ics)</a>
+          <a class="btn" href="webcal://mokay97.github.io/Giappone2027/scadenze.ics">Iscriviti (iPhone)</a>
+          <details class="howto"><summary>Iscriviti con Google Calendar (Android)</summary>
+            <p>Da computer, una volta sola: apri <b>calendar.google.com</b> → a sinistra, accanto ad “Altri calendari”, tocca <b>+</b> → <b>Da URL</b> → incolla l’indirizzo qui sotto → <b>Aggiungi calendario</b>. Dopo qualche minuto compare anche sul telefono, e si aggiorna da solo quando cambiano le scadenze.</p>
+            <button class="btn small" id="copyIcs">Copia l’indirizzo</button> <code>https://mokay97.github.io/Giappone2027/scadenze.ics</code>
+          </details>
+        </div>
+        <details class="alldl"><summary>Tutte le scadenze in elenco</summary><div id="dlist"></div></details>
         <p class="foot">Date di apertura delle vendite verificate a novembre 2026: controllate sempre il sito ufficiale prima di comprare.</p>
       </div>
       <div class="sub" id="sub-valigia" hidden>
@@ -116,8 +134,11 @@
 
     <section id="v-viaggio" hidden>
       <h1 class="vt">In viaggio <span lang="ja">旅</span></h1>
+      <h2 class="sec">Vicino a me</h2>
+      <div class="near" id="near"></div>
       <h2 class="sec colL">Libretto dei timbri</h2>
       <p class="hintro colL" id="ststat"></p>
+      <div class="stmap colL" id="stmap"></div>
       <div class="stamps colL" id="stamps"></div>
       <div class="conv">
         <h2>Convertitore</h2>
@@ -158,6 +179,14 @@
         <li>Shinkansen da Tokyo verso Kyoto: posto E per vedere il Fuji dal finestrino.</li>
         <li>Universal Studios: per Super Nintendo World serve un ingresso a orario o l’Express Pass, da comprare prima.</li>
       </ol>
+      <h2 class="sec">I miei dati</h2>
+      <p class="hintro">Timbri, spunte e preferenze vivono solo su questo telefono. Salvatene una copia: se svuotate il browser o cambiate telefono, potete ripristinarli.</p>
+      <div class="bkp">
+        <button class="btn solid small" id="bkExport">Esporta</button>
+        <label class="btn small" for="bkFile">Importa</label><input type="file" id="bkFile" accept=".json,application/json" hidden>
+        <button class="btn small" id="bkQR">Passa a un altro telefono</button>
+      </div>
+      <div class="bkqr" id="bkqr" hidden></div>
       <h2 class="sec">Emergenze</h2>
       <div class="sos">
         <a href="tel:110"><span>110</span>Polizia</a>
@@ -181,7 +210,7 @@
   </div>
 </nav>
 
-<script src="app.js?v=202611211518"></script>
+<script src="app.js?v=202611271727"></script>
 <script>
 if ("serviceWorker" in navigator) {
   addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));

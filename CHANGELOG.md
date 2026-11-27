@@ -1,6 +1,17 @@
 # Giappone 2027 – Novità della guida
 
-Versione attuale: **2.7.0**
+Versione attuale: **3.0.0**
+
+## 3.0.0 — Calendario, dati al sicuro e tanto altro (27 novembre 2026)
+- Scadenze con un vero calendario: tocca un giorno per vederne il dettaglio, con i prossimi 30 giorni sempre in vista
+- Scadenze di gruppo (indaco) e personali (vermiglio); quelle di gruppo le spunta l'organizzatore e le vedete aggiornate tutti
+- Tutte le scadenze nel vostro calendario: da scaricare in un file o con l'iscrizione che si aggiorna da sola
+- In viaggio: pulsanti "Vicino a me" (cibo, konbini, bagni, bancomat, farmacia, power bank) e la mappa dei timbri raccolti
+- Cartelli e frasi utili si possono ascoltare in giapponese con il 🔊
+- Ogni giornata si può condividere su WhatsApp con un tocco
+- Info → I miei dati: esportate timbri e spunte, o passateli a un nuovo telefono con un QR code
+- Icone per tipo di luogo, illustrazioni degli hotel, transizioni morbide tra le sezioni
+- Il testo segue la dimensione scelta nelle impostazioni del telefono
 
 ## 2.7.0 — Più solida e con il meteo (21 novembre 2026)
 - L'app si apre subito anche con la rete lenta o assente, e avvisa quando un aggiornamento è pronto
