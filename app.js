@@ -2,7 +2,7 @@
 (async () => {
 let __D;
 try {
-  const r = await fetch('data.json?v=202612091021');
+  const r = await fetch('data.json?v=202612091626');
   if (!r.ok) throw new Error(r.status);
   __D = await r.json();
 } catch (err) {
@@ -831,7 +831,15 @@ const SKY = (() => {
   const lantern = (x) => `M${x-12} 176 H${x+12} M${x-8} 176 V170 H${x+8} V176 M${x-4} 170 V140 M${x+4} 170 V140 M${x-10} 140 H${x+10} V122 H${x-10} Z M${x-4} 136 H${x+4} V126 H${x-4} Z M${x-16} 122 Q${x} 108 ${x+16} 122 M${x} 112 V104 M${x-3} 104 H${x+3}`;
   const spires = () => { let d = ""; const gy = x => x < 360 ? 110 - (x-260)*0.4 : 70 + (x-360)*0.4;
     [262,300,334,386,420,458].forEach(x => { const b = gy(x); d += `M${x-3} ${b} V${b-26} L${x} ${b-38} L${x+3} ${b-26} V${b} `; }); return d; };
+  const LT = {
+    Tokyo: "M392 176 L412 96 L415 70 L418 52 L420 40 V22 M448 176 L428 96 L425 70 L422 52 L420 40 M406 108 H434 M398 150 H442 M400 150 L420 128 L440 150 M404 128 H436 M563 176 C568 130 572 90 575 66 H585 M597 176 C592 130 588 90 585 66 M569 56 H591 M572 33 H588 M580 33 V2",
+    Kyoto: pagoda(540,176,5,46,4,22),
+    Osaka: castle(500) + " M222 176 L230 120 V60 H250 V120 L258 176 M226 64 H254 M234 52 H246 M240 40 V14",
+    Nara: "M376 146 Q400 140 410 124 H550 Q560 140 584 146 M410 124 Q440 112 450 100 H510 Q520 112 550 124 " + lantern(320) + lantern(640),
+    Fuji: pagoda(110,176,5,30,3,16)
+  };
   return {
+    _lt: LT,
     Tokyo: `${G} M40 176 V120 H62 V176 M70 176 V96 H96 V176 M110 176 V70 H124 V58 H132 V70 H150 V58 H158 V70 H172 V176 M110 100 H172 M186 176 V100 C186 70 214 70 214 100 V176 M192 150 C196 122 204 122 208 150 M222 176 V110 H246 V176 M252 176 V140 H272 V176
       M392 176 L412 96 L415 70 L418 52 M448 176 L428 96 L425 70 L422 52 M418 52 L420 40 L422 52 M420 40 V22 M406 108 H434 M411 92 H429 V100 H411 Z M415 66 H425 V72 H415 Z M398 150 H442 M400 150 L420 128 L440 150 M404 128 H436 M406 128 L420 112 L434 128
       M563 176 C568 130 572 90 575 66 M597 176 C592 130 588 90 585 66 M569 66 H591 V56 H569 Z M575 56 L576 40 M585 56 L584 40 M572 40 H588 V33 H572 Z M578 33 L579 14 M582 33 L581 14 M580 14 V2 M566 150 L594 120 M594 150 L566 120
@@ -917,12 +925,14 @@ function setBackdrop(key){
   setNobori(key);
   if (SCENES[key]) { setScene(key); key = "plain"; } else setScene(null);
   if (!PAT[key] && key !== "neutral" && key !== "plain") key = "neutral";
-  if (CITIES[key] && PHASE() === "xmas") key = "yukiwa";
+  const patKey = (CITIES[key] && PHASE() === "xmas") ? "yukiwa" : key;
   if (key === BG) return; BG = key; bgFlip ^= 1;
   const L = document.querySelectorAll("#bgpat i"), S = document.querySelectorAll("#sky > div:not(#skytint):not(#skyfx)");
-  const p = PAT[key], li = L[bgFlip], si = S[bgFlip];
+  const p = PAT[patKey], li = L[bgFlip], si = S[bgFlip];
   if (p) { li.style.backgroundImage = p.url; li.style.backgroundSize = `${p.w}px ${p.h}px`; } else li.style.backgroundImage = "none";
-  si.innerHTML = skySVG(key);
+  const sv = skySVG(key); si.innerHTML = sv;
+  window.SKYKEY = SKY[key] ? key : null; window.SKYPATH = (sv.match(/ d="([^"]*)"/) || [])[1] || "";
+  if (window.SKYFX && document.getElementById("skyfx")) updateSky();
   li.classList.toggle("on", !!p); L[bgFlip^1].classList.remove("on");
   si.classList.toggle("on", !!SKY[key]); S[bgFlip^1].classList.remove("on");
 }
@@ -1062,11 +1072,14 @@ function renderStamps(){
 
 /* ====== cielo con l'ora di Tokyo ====== */
 (function skyFx(){
-  let win = ""; for (let k = 0; k < 46; k++) { const x = 20 + Math.random()*680, y = 120 + Math.random()*52; win += `<rect class="win" x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="2.4" height="3"/>`; }
-  let lt = ""; const cols = ["#FFD27A","#FF8A7A","#9AD0FF","#B6F0A8","#FFFFFF"];
-  for (let k = 0; k < 40; k++) { const x = 20 + Math.random()*680, y = 30 + Math.random()*140; lt += `<circle class="lt" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="1.8" style="fill:${cols[k%5]};stroke:none;animation-delay:${(Math.random()*2.4).toFixed(1)}s"/>`; }
+  const WC = {};
+  const win = d => { if (WC[d] !== undefined) return WC[d]; let s = "", n = 0; const re = /M(-?[\d.]+) 176 V([\d.]+) H(-?[\d.]+)/g; let m;
+    while ((m = re.exec(d)) && n < 140) { const a = Math.min(+m[1], +m[3]), b = Math.max(+m[1], +m[3]), top = +m[2];
+      if (b - a < 14 || 176 - top < 18) continue;
+      for (let y = top + 6; y < 168; y += 8) for (let x = a + 4; x < b - 5; x += 7) if (Math.random() < .4 && n < 140) { s += `<rect class="win" x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="2.4" height="3"/>`; n++; } }
+    return (WC[d] = s); };
   const kado = x => `<g transform="translate(${x} 128)" fill="none" stroke="#5E8A3A" stroke-width="1.6"><path d="M6 48 V10 L10 4 V48 M14 48 V14 L18 8 V48 M22 48 V6 L26 0 V48"/><path d="M0 48 H32 V36 H0 Z" stroke="#B8861F"/><path d="M2 30 Q8 22 16 28 Q24 22 30 30" stroke="#3E6B2E"/></g>`;
-  window.SKYFX = {win, lt, kado};
+  window.SKYFX = {win, kado};
 })();
 function updateSky(){
   const sky = document.getElementById("sky"); if (!sky) return;
@@ -1074,7 +1087,10 @@ function updateSky(){
   sky.classList.remove("dawn","day","sunset","night"); sky.classList.add(ph);
   const P = PHASE(), fx = document.getElementById("skyfx");
   const W = SKYW() || 720, x0 = (720 - W)/2;
-  fx.innerHTML = `<svg viewBox="${x0.toFixed(1)} 0 ${W.toFixed(1)} 180" preserveAspectRatio="xMidYMax ${W > 720 ? "meet" : "slice"}">${SKYFX.win}${P==="xmas" ? SKYFX.lt + `<path d="M${x0} 178 Q${x0 + W*.25} 170 ${x0 + W*.5} 176 T${x0 + W} 174 V180 H${x0} Z" fill="#FFFFFF" opacity=".85"/>` : ""}${P==="ny" ? SKYFX.kado(x0 + 30) + SKYFX.kado(x0 + W - 60) : ""}</svg>`;
+  const lt = P === "xmas" && window.SKYKEY && SKY._lt[SKYKEY] ? SKY._lt[SKYKEY].replace(/\s+/g," ").trim() : "";
+  const lights = lt ? `<path class="tl a" d="${lt}" style="fill:none;stroke:#FFD27A;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:0 7"/><path class="tl b" d="${lt}" style="fill:none;stroke:#FF9A7A;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:0 7;stroke-dashoffset:3.5"/>` : "";
+  const snow = P === "xmas" ? `<path d="M${x0} 180 V176.5 Q${x0 + W*.25} 173.5 ${x0 + W*.5} 176 T${x0 + W} 175.5 V180 Z" style="fill:#fff;stroke:none;opacity:.9"/>` : "";
+  fx.innerHTML = `<svg viewBox="${x0.toFixed(1)} 0 ${W.toFixed(1)} 180" preserveAspectRatio="xMidYMax ${W > 720 ? "meet" : "slice"}">${SKYFX.win(window.SKYPATH || "")}${lights}${snow}${P==="ny" ? SKYFX.kado(x0 + 30) + SKYFX.kado(x0 + W - 60) : ""}</svg>`;
 }
 setInterval(updateSky, 300000);
 
@@ -1505,7 +1521,7 @@ function swipeTo(i){ showDay(i); SC().scrollTo(0, 0); }
 })();
 
 /* ====== versioni e novità ====== */
-const APPVER = "3.2.0";
+const APPVER = "3.2.1";
 const CHANGES = __D.changes;
 function renderNews(){
   const [last, ...old] = CHANGES;

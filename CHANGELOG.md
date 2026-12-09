@@ -1,6 +1,12 @@
 # Giappone 2027 – Novità della guida
 
-Versione attuale: **3.2.0**
+Versione attuale: **3.2.1**
+
+## 3.2.1 — Natale nell'intestazione (9 dicembre 2026)
+- A dicembre torna il panorama della città, con i fiocchi di neve in filigrana
+- Torri illuminate a Natale: Skytree e Tokyo Tower, la pagoda di Kyoto, il castello e il Tsūtenkaku di Osaka, il Tōdai-ji e le lanterne di Nara, la pagoda Chūreitō al Fuji
+- Neve vera a terra sotto i palazzi, senza più la linea bianca che tagliava l'intestazione
+- Di sera le finestre accese stanno dentro i palazzi
 
 ## 3.2.0 — Kamakura e Come muoversi (9 dicembre 2026)
 - Il 19 marzo si va a Kamakura: Grande Buddha, Hachimangū, Komachi-dōri, Hase-dera ed Enoshima facoltativa, con un nuovo timbro

@@ -4368,6 +4368,17 @@
  ],
  "changes": [
   {
+   "v": "3.2.1",
+   "d": "9 dicembre 2026",
+   "t": "Natale nell'intestazione",
+   "items": [
+    "A dicembre torna il panorama della città, con i fiocchi di neve in filigrana",
+    "Torri illuminate a Natale: Skytree e Tokyo Tower, la pagoda di Kyoto, il castello e il Tsūtenkaku di Osaka, il Tōdai-ji e le lanterne di Nara, la pagoda Chūreitō al Fuji",
+    "Neve vera a terra sotto i palazzi, senza più la linea bianca che tagliava l'intestazione",
+    "Di sera le finestre accese stanno dentro i palazzi"
+   ]
+  },
+  {
    "v": "3.2.0",
    "d": "9 dicembre 2026",
    "t": "Kamakura e Come muoversi",

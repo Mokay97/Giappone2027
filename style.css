@@ -556,9 +556,10 @@ svg.leg{animation:shine 2.6s ease-in-out infinite}
 #skyfx svg{position:absolute;left:-18px;bottom:0;width:calc(100% + 36px);height:100%}
 #skyfx .win{fill:#FFD27A;opacity:0;transition:opacity 2s}
 #sky.night #skyfx .win{opacity:.7}
-#skyfx .lt{opacity:.9;animation:twk 2.4s ease-in-out infinite alternate}
+#skyfx .tl{filter:drop-shadow(0 0 2px rgba(255,210,122,.9));animation:twk 1.6s ease-in-out infinite alternate}
+#skyfx .tl.b{animation-delay:-.8s}
 @keyframes twk{from{opacity:.35}to{opacity:1}}
-@media (prefers-reduced-motion: reduce){#skyfx .lt{animation:none}}
+@media (prefers-reduced-motion: reduce){#skyfx .tl{animation:none}}
 /* presentazione per la TV: palco 1920x1080 scalato */
 #pres{position:fixed;inset:0;z-index:200;background:var(--bg) var(--grain,none);overflow:hidden;cursor:pointer;color:var(--ink)}
 #pres .stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;box-sizing:border-box}

@@ -1,13 +1,13 @@
 // Service worker della guida.
 // Pagina, codice e dati: subito dalla copia salvata, la versione nuova si scarica in background.
 // Se la copia manca si usa la rete, con un limite di 3 secondi.
-const CACHE = "giappone27-202612091021";
+const CACHE = "giappone27-202612091626";
 const CORE = [
   "./",
   "./index.html",
-  "./style.css?v=202612091021",
-  "./app.js?v=202612091021",
-  "./data.json?v=202612091021",
+  "./style.css?v=202612091626",
+  "./app.js?v=202612091626",
+  "./data.json?v=202612091626",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
