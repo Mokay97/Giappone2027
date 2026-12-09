@@ -10,7 +10,19 @@
    "title": "Partenza",
    "hotel": null,
    "alert": false,
-   "decide": false
+   "decide": false,
+   "mv": [
+    {
+     "t": "12:30",
+     "m": "aereo",
+     "a": "Milano Malpensa → Pechino",
+     "l": "Air China CA950",
+     "c": "#C8202A",
+     "du": "~10 h",
+     "x": "Arrivo a Pechino alle 5:35 del 7 marzo, ora locale (7 ore avanti rispetto all'Italia).",
+     "tip": "Bagaglio a mano da 5 kg al massimo: power bank e batterie solo lì, mai in valigia."
+    }
+   ]
   },
   {
    "date": "2027-03-07",
@@ -21,12 +33,20 @@
    "n": "Jet lag: giornata leggera. A Haneda: Welcome Suica per chi ha Android, Suica nel wallet per chi ha iPhone",
    "plan": [
     {
-     "t": "14:00",
+     "t": "12:50",
+     "k": "Di passaggio",
+     "n": "Atterraggio a Haneda: immigrazione e Suica",
+     "d": "~1 h",
+     "p": "",
+     "x": "Immigrazione con il QR di Visit Japan Web, valigie e dogana. Chi ha Android compra qui la Welcome Suica; si attiva l'eSIM"
+    },
+    {
+     "t": "14:15",
      "k": "Trasferimento",
      "n": "Haneda → Toshi Hotel",
-     "d": "~60 min",
+     "d": "~1 h",
      "p": "",
-     "x": "Airport Limousine Bus fino a Tokyo Garden Terrace Kioichō, di fronte all'hotel. Orario da adattare all'arrivo del volo. Chi ha Android compra qui la carta Welcome Suica",
+     "x": "Airport Limousine Bus fino a Tokyo Garden Terrace Kioichō, di fronte all'hotel: circa 1.300 yen, biglietto al banco degli arrivi",
      "nav": {
       "o": "Haneda Airport Terminal 3",
       "g": "Toshi Center Hotel, Hirakawacho, Tokyo",
@@ -34,7 +54,7 @@
      }
     },
     {
-     "t": "15:00",
+     "t": "15:15",
      "k": "Hotel",
      "n": "Check-in al Toshi Hotel e riposo",
      "d": "2 h",
@@ -110,7 +130,65 @@
    "title": "Arrivo e Shinjuku",
    "hotel": "Toshi Hotel",
    "alert": false,
-   "decide": false
+   "decide": false,
+   "mv": [
+    {
+     "t": "5:35",
+     "m": "info",
+     "a": "Scalo a Pechino (3 h)",
+     "x": "Seguire i cartelli 'International Transfer': si resta nell'area transiti, con un nuovo controllo di sicurezza. Il bagaglio è registrato fino a Tokyo.",
+     "tip": "Power bank con capacità e marca leggibili sull'etichetta: in Cina i controlli sono severi."
+    },
+    {
+     "t": "8:40",
+     "m": "aereo",
+     "a": "Pechino → Tokyo Haneda",
+     "l": "Air China CA181",
+     "c": "#C8202A",
+     "du": "~3 h",
+     "x": "Arrivo a Haneda Terminal 3 alle 12:50, ora di Tokyo."
+    },
+    {
+     "t": "12:50",
+     "m": "info",
+     "a": "Arrivo a Haneda",
+     "du": "~1 h",
+     "x": "Immigrazione con il QR di Visit Japan Web, ritiro valigie, dogana. Poi: Welcome Suica per chi ha Android (distributori e banchi al piano arrivi) e attivazione dell'eSIM.",
+     "tip": "Prelevate un po' di contanti ai bancomat dell'aeroporto."
+    },
+    {
+     "t": "14:15",
+     "m": "bus",
+     "a": "Haneda → Tokyo Garden Terrace Kioichō",
+     "l": "Airport Limousine",
+     "c": "#FF9500",
+     "du": "~50–60 min",
+     "$": "circa 1.300 yen",
+     "x": "Biglietto al banco 'Limousine Bus' degli arrivi o online. Le valigie vanno nel bagagliaio. Si scende di fronte al Toshi Hotel.",
+     "tip": "In sei conviene comprare i biglietti insieme per stare sullo stesso bus."
+    },
+    {
+     "t": "17:30",
+     "m": "metro",
+     "a": "Akasaka-mitsuke → Shinjuku",
+     "l": "Marunouchi (M)",
+     "c": "#F62E36",
+     "du": "~10 min",
+     "$": "circa 180 yen",
+     "x": "Direzione Ogikubo. Akasaka-mitsuke è collegata sottoterra a Nagatachō, a 3 minuti dall'hotel.",
+     "tip": "Per il Tochō: uscita ovest e 10 minuti a piedi tra i grattacieli."
+    },
+    {
+     "t": "21:30",
+     "m": "metro",
+     "a": "Shinjuku → Akasaka-mitsuke",
+     "l": "Marunouchi (M)",
+     "c": "#F62E36",
+     "du": "~10 min",
+     "$": "circa 180 yen",
+     "x": "Direzione Ikebukuro."
+    }
+   ]
   },
   {
    "date": "2027-03-08",
@@ -275,7 +353,37 @@
    "title": "Asakusa e Skytree",
    "hotel": "Toshi Hotel",
    "alert": false,
-   "decide": false
+   "decide": false,
+   "mv": [
+    {
+     "t": "7:50",
+     "m": "metro",
+     "a": "Akasaka-mitsuke → Asakusa",
+     "l": "Ginza (G)",
+     "c": "#FF9500",
+     "du": "~25 min",
+     "$": "circa 210 yen",
+     "x": "Direzione Asakusa, fino al capolinea.",
+     "tip": "Uscita 1: si sbuca a due passi dal Kaminarimon."
+    },
+    {
+     "t": "9:00",
+     "m": "piedi",
+     "a": "Asakusa → Kuramae → Skytree",
+     "du": "~4 km in tutto",
+     "x": "Tutta la giornata a piedi: lungofiume Sumida, passerella accanto ai binari e Tokyo Mizumachi fino alla torre."
+    },
+    {
+     "t": "19:45",
+     "m": "metro",
+     "a": "Oshiage → Nagatachō",
+     "l": "Hanzōmon (Z)",
+     "c": "#8F76D6",
+     "du": "~25 min",
+     "$": "circa 210 yen",
+     "x": "Direzione Shibuya / Chūō-Rinkan, diretta. La stazione di Oshiage è sotto Tokyo Solamachi."
+    }
+   ]
   },
   {
    "date": "2027-03-09",
@@ -487,7 +595,47 @@
    "title": "Harajuku e Shibuya",
    "hotel": "Toshi Hotel",
    "alert": false,
-   "decide": false
+   "decide": false,
+   "mv": [
+    {
+     "t": "8:30",
+     "m": "metro",
+     "a": "Nagatachō → Omotesandō",
+     "l": "Hanzōmon (Z)",
+     "c": "#8F76D6",
+     "du": "~6 min",
+     "$": "circa 180 yen",
+     "x": "Direzione Shibuya."
+    },
+    {
+     "t": "8:40",
+     "m": "piedi",
+     "a": "Omotesandō → Harajuku → Shibuya",
+     "du": "~4 km in tutto",
+     "x": "A piedi lungo Omotesandō, il Meiji, Takeshita-dōri e Cat Street fino a Shibuya."
+    },
+    {
+     "t": "19:05",
+     "m": "treno",
+     "a": "Shibuya → Ebisu",
+     "l": "JR Yamanote",
+     "c": "#80C241",
+     "du": "~2 min",
+     "$": "circa 150 yen",
+     "x": "Una fermata, direzione Shinagawa."
+    },
+    {
+     "t": "22:15",
+     "m": "treno",
+     "a": "Ebisu → Nagatachō",
+     "l": "JR Yamanote + Hanzōmon",
+     "c": "#8F76D6",
+     "du": "~25 min",
+     "$": "circa 330 yen",
+     "x": "Yamanote fino a Shibuya, poi Hanzōmon direzione Oshiage fino a Nagatachō.",
+     "tip": "Dopo le 23 le corse si diradano: due taxi costano circa 2.500 yen ciascuno."
+    }
+   ]
   },
   {
    "date": "2027-03-10",
@@ -501,9 +649,9 @@
      "t": "7:15",
      "k": "Trasferimento",
      "n": "Hotel → DisneySea",
-     "d": "~55 min",
+     "d": "~50 min",
      "p": "",
-     "x": "Linea Yūrakuchō fino a Yūrakuchō, a piedi ai binari Keiyō della Stazione di Tokyo (10 minuti di corridoi), JR Keiyō fino a Maihama, poi Disney Resort Line",
+     "x": "Linea Yūrakuchō fino al capolinea Shin-Kiba, JR Keiyō per due fermate fino a Maihama, poi la monorotaia Disney Resort Line",
      "nav": {
       "o": "Toshi Center Hotel, Hirakawacho, Tokyo",
       "g": "Tokyo DisneySea, Urayasu",
@@ -511,10 +659,10 @@
      }
     },
     {
-     "t": "7:50",
+     "t": "7:45",
      "k": "Panorama",
      "n": "Linea Keiyō lungo la baia",
-     "d": "15 min",
+     "d": "5 min",
      "p": "",
      "x": "Dal finestrino il porto e la baia di Tokyo"
     },
@@ -543,7 +691,51 @@
    "title": "DisneySea",
    "hotel": "Toshi Hotel",
    "alert": false,
-   "decide": false
+   "decide": false,
+   "mv": [
+    {
+     "t": "7:15",
+     "m": "metro",
+     "a": "Nagatachō → Shin-Kiba",
+     "l": "Yūrakuchō (Y)",
+     "c": "#C1A470",
+     "du": "~25 min",
+     "$": "circa 210 yen",
+     "x": "Direzione Shin-Kiba, fino al capolinea."
+    },
+    {
+     "t": "7:45",
+     "m": "treno",
+     "a": "Shin-Kiba → Maihama",
+     "l": "JR Keiyō",
+     "c": "#C9242F",
+     "du": "~5 min",
+     "$": "circa 170 yen",
+     "x": "Due fermate, direzione Soga. Vanno bene sia i locali sia i rapidi.",
+     "tip": "Dal finestrino si vede la baia di Tokyo."
+    },
+    {
+     "t": "7:55",
+     "m": "treno",
+     "a": "Resort Gateway → Tokyo DisneySea Station",
+     "l": "Disney Resort Line",
+     "c": "#1EA3D9",
+     "du": "~10 min",
+     "$": "circa 300 yen",
+     "x": "La monorotaia parte davanti alla stazione di Maihama: DisneySea è la terza fermata.",
+     "tip": "Con la Suica si passa direttamente ai tornelli."
+    },
+    {
+     "t": "21:00",
+     "m": "metro",
+     "a": "DisneySea → hotel",
+     "l": "Stesso percorso al contrario",
+     "du": "~55 min",
+     "$": "circa 680 yen",
+     "x": "Disney Resort Line, JR Keiyō fino a Shin-Kiba, Yūrakuchō fino a Nagatachō.",
+     "tip": "A fine spettacolo la monorotaia si riempie: conviene uscire 10–15 minuti prima o aspettare che la folla passi."
+    }
+   ]
   },
   {
    "date": "2027-03-11",
@@ -696,7 +888,27 @@
    "title": "Palazzo Imperiale e Akihabara",
    "hotel": "Toshi Hotel",
    "alert": true,
-   "decide": false
+   "decide": false,
+   "mv": [
+    {
+     "t": "9:00",
+     "m": "piedi",
+     "a": "Hotel → Palazzo Imperiale → Jimbōchō → Akihabara",
+     "du": "~5 km in tutto",
+     "x": "Tutta la giornata a piedi: Dieta, fossato, Nijūbashi, Giardino Orientale, poi Jimbōchō, Ochanomizu, Kanda Myōjin e Akihabara.",
+     "tip": "Le valigie per Kyoto si consegnano alla reception prima di uscire."
+    },
+    {
+     "t": "20:00",
+     "m": "metro",
+     "a": "Suehirochō → Akasaka-mitsuke",
+     "l": "Ginza (G)",
+     "c": "#FF9500",
+     "du": "~15 min",
+     "$": "circa 210 yen",
+     "x": "Direzione Shibuya. Suehirochō è all'estremità nord di Akihabara."
+    }
+   ]
   },
   {
    "date": "2027-03-12",
@@ -707,12 +919,12 @@
    "n": "Partire presto: al mattino il Fuji si vede meglio",
    "plan": [
     {
-     "t": "6:50",
+     "t": "6:45",
      "k": "Trasferimento",
      "n": "Akasaka-mitsuke → Shinjuku",
      "d": "~15 min",
      "p": "",
-     "x": "Linea Marunouchi",
+     "x": "Linea Marunouchi. A Shinjuku seguire 'New South Exit / Busta Shinjuku': il terminal dei bus è al 4° piano, sopra la stazione",
      "nav": {
       "o": "Toshi Center Hotel, Hirakawacho, Tokyo",
       "g": "Busta Shinjuku, Tokyo",
@@ -723,9 +935,9 @@
      "t": "7:45",
      "k": "Trasferimento",
      "n": "Bus Shinjuku → Kawaguchiko",
-     "d": "~2 h",
+     "d": "~1 h 45–2 h",
      "p": "",
-     "x": "Dal terminal Busta Shinjuku, posti da prenotare. Sedersi a destra per vedere il Fuji in arrivo. Alternativa panoramica: treno Fuji Excursion",
+     "x": "Bus autostradale prenotato, 2.200 yen. Arrivo verso le 9:35",
      "nav": {
       "o": "Busta Shinjuku, Tokyo",
       "g": "Kawaguchiko Station, Yamanashi",
@@ -738,14 +950,15 @@
      "n": "Kawaguchiko → Shimoyoshida",
      "d": "~15 min",
      "p": "",
-     "x": "Treno locale Fujikyū",
+     "x": "Treno locale Fujikyū, con la Suica. Poi 10 minuti a piedi fino al parco Arakurayama",
      "nav": {
+      "o": "Kawaguchiko Station, Yamanashi",
       "g": "Shimoyoshida Station, Yamanashi",
       "m": "transit"
      }
     },
     {
-     "t": "10:10",
+     "t": "10:15",
      "k": "Visita",
      "n": "Pagoda Chureito",
      "d": "1 h 15",
@@ -757,15 +970,28 @@
      }
     },
     {
-     "t": "11:30",
+     "t": "11:35",
      "k": "Di passaggio",
      "n": "Honchō-dōri a Fujiyoshida",
-     "d": "20 min",
+     "d": "25 min",
      "p": "Opzionale",
-     "x": "La via retrò con il Fuji in fondo",
+     "x": "La via retrò con il Fuji in fondo, 15 minuti a piedi dalla pagoda",
      "nav": {
       "g": "Honcho Street, Fujiyoshida",
       "m": "walking"
+     }
+    },
+    {
+     "t": "12:05",
+     "k": "Trasferimento",
+     "n": "Gekkōji → Kawaguchiko",
+     "d": "~20 min",
+     "p": "",
+     "x": "Treno Fujikyū dalla stazione di Gekkōji, la più vicina a Honchō-dōri (o da Shimoyoshida)",
+     "nav": {
+      "o": "Gekkoji Station, Yamanashi",
+      "g": "Kawaguchiko Station, Yamanashi",
+      "m": "transit"
      }
     },
     {
@@ -774,51 +1000,70 @@
      "n": "Pranzo a Kawaguchiko: hōtō",
      "d": "1 h",
      "p": "",
-     "x": "Zuppa di tagliatelle spesse, specialità locale",
+     "x": "Zuppa di tagliatelle spesse con zucca e verdure, la specialità locale"
+    },
+    {
+     "t": "13:40",
+     "k": "Trasferimento",
+     "n": "A piedi fino alla funivia",
+     "d": "~12 min",
+     "p": "",
+     "x": "Verso il lago, lungo la strada principale",
      "nav": {
-      "g": "Kawaguchiko Station, Yamanashi",
-      "m": "transit"
+      "o": "Kawaguchiko Station, Yamanashi",
+      "g": "Mt. Fuji Panoramic Ropeway, Fujikawaguchiko",
+      "m": "walking"
      }
     },
     {
-     "t": "13:45",
+     "t": "13:55",
+     "k": "Panorama",
+     "n": "Funivia Kachi Kachi",
+     "d": "50 min",
+     "p": "Opzionale",
+     "x": "Tre minuti di salita fino a 1.075 metri: vista sul lago e sul Fuji. Andata e ritorno circa 1.200 yen"
+    },
+    {
+     "t": "14:50",
      "k": "Trasferimento",
      "n": "Retro Bus fino al parco Oishi",
-     "d": "~25 min",
+     "d": "~20 min",
      "p": "",
-     "x": "Linea rossa, gira intorno al lago",
+     "x": "Linea Rossa, dalla fermata della funivia: passa circa ogni 15 minuti",
      "nav": {
+      "o": "Mt. Fuji Panoramic Ropeway, Fujikawaguchiko",
       "g": "Oishi Park, Fujikawaguchiko",
       "m": "transit"
      }
     },
     {
-     "t": "14:15",
+     "t": "15:15",
      "k": "Panorama",
      "n": "Parco Oishi e riva nord del lago",
      "d": "1 h",
      "p": "Imperdibile",
-     "x": "Il Fuji riflesso nel lago Kawaguchi"
+     "x": "Il Fuji riflesso nel lago Kawaguchi, con le montagne innevate tutto intorno"
     },
     {
-     "t": "15:30",
-     "k": "Visita",
-     "n": "Funivia Kachi Kachi",
-     "d": "45 min",
-     "p": "Opzionale",
-     "x": "Vista dall'alto su lago e Fuji, vicino alla stazione",
+     "t": "16:20",
+     "k": "Trasferimento",
+     "n": "Retro Bus fino alla stazione",
+     "d": "~27 min",
+     "p": "",
+     "x": "Linea Rossa, capolinea alla stazione di Kawaguchiko",
      "nav": {
-      "g": "Kachi Kachi Ropeway, Fujikawaguchiko",
+      "o": "Oishi Park, Fujikawaguchiko",
+      "g": "Kawaguchiko Station, Yamanashi",
       "m": "transit"
      }
     },
     {
-     "t": "16:45",
+     "t": "17:10",
      "k": "Trasferimento",
      "n": "Bus Kawaguchiko → Shinjuku",
      "d": "~2 h",
      "p": "",
-     "x": "",
+     "x": "Bus prenotato, 2.200 yen. Il venerdì sera può esserci un po' di traffico",
      "nav": {
       "o": "Kawaguchiko Station, Yamanashi",
       "g": "Busta Shinjuku, Tokyo",
@@ -826,7 +1071,7 @@
      }
     },
     {
-     "t": "19:00",
+     "t": "19:30",
      "k": "Pasto",
      "n": "Cena a Shinjuku",
      "d": "1 h 15",
@@ -834,12 +1079,12 @@
      "x": ""
     },
     {
-     "t": "20:30",
+     "t": "21:00",
      "k": "Trasferimento",
      "n": "Shinjuku → hotel",
-     "d": "~20 min",
+     "d": "~15 min",
      "p": "",
-     "x": "Preparare lo zaino: domani si parte per Kyoto",
+     "x": "Linea Marunouchi. Preparare lo zaino: domani si parte per Kyoto",
      "nav": {
       "o": "Shinjuku Station, Tokyo",
       "g": "Toshi Center Hotel, Hirakawacho, Tokyo",
@@ -850,7 +1095,106 @@
    "title": "Monte Fuji",
    "hotel": "Toshi Hotel",
    "alert": false,
-   "decide": false
+   "decide": false,
+   "b": [
+    "Decidete la sera del 10, dopo DisneySea, guardando il meteo di Kawaguchiko per il mattino del 12: il Fuji si vede meglio presto.",
+    "Piano 1 · scambio con giovedì 11 (Palazzo Imperiale e Akihabara): nessuna prenotazione da cambiare; si salta solo il Giardino Orientale, chiuso il venerdì.",
+    "Piano 2 · scambio con venerdì 19 (Kamakura il 12): rientrando dal Fuji verso le 19, la cena d'addio slitta alle 19:30–20.",
+    "Il bus va cambiato sul sito dove l'avete prenotato: le corse sono frequenti, ma la penale cresce avvicinandosi alla partenza. In alternativa c'è il treno Fuji Excursion da Shinjuku."
+   ],
+   "mv": [
+    {
+     "t": "6:45",
+     "m": "metro",
+     "a": "Akasaka-mitsuke → Shinjuku",
+     "l": "Marunouchi (M)",
+     "c": "#F62E36",
+     "du": "~10 min",
+     "$": "circa 180 yen",
+     "x": "Direzione Ogikubo.",
+     "tip": "Busta Shinjuku è al 4° piano sopra la 'New South Exit': arrivate 20 minuti prima, al konbini si fa colazione."
+    },
+    {
+     "t": "7:45",
+     "m": "bus",
+     "a": "Busta Shinjuku → Kawaguchiko",
+     "l": "Bus autostradale Keiō / Fujikyū",
+     "c": "#6B655C",
+     "du": "~1 h 45–2 h",
+     "$": "2.200 yen",
+     "x": "Posto assegnato, prenotazione online circa un mese prima. Le corse sono frequenti e sono di due compagnie, con siti di prenotazione diversi.",
+     "tip": "Penale di cancellazione crescente avvicinandosi alla partenza: verificatela quando prenotate. Alternativa: treno Fuji Excursion da Shinjuku (circa 1 h 50, da circa 4.000 yen, ferma anche a Shimoyoshida)."
+    },
+    {
+     "t": "9:50",
+     "m": "treno",
+     "a": "Kawaguchiko → Shimoyoshida",
+     "l": "Fujikyū",
+     "c": "#2F5DA8",
+     "du": "~15 min",
+     "$": "circa 400 yen",
+     "x": "Treno locale direzione Ōtsuki, 2–3 corse l'ora: controllate l'orario appena arrivati. Si paga con la Suica.",
+     "tip": "Da Shimoyoshida 10 minuti a piedi, poi i 398 gradini della pagoda."
+    },
+    {
+     "t": "12:05",
+     "m": "treno",
+     "a": "Gekkōji → Kawaguchiko",
+     "l": "Fujikyū",
+     "c": "#2F5DA8",
+     "du": "~20 min",
+     "$": "circa 400 yen",
+     "x": "Direzione Kawaguchiko. Gekkōji è la stazione più vicina a Honchō-dōri; senza Honchō si riparte da Shimoyoshida."
+    },
+    {
+     "t": "13:40",
+     "m": "piedi",
+     "a": "Stazione → funivia Kachi Kachi",
+     "du": "~12 min",
+     "x": "Verso il lago lungo la strada principale."
+    },
+    {
+     "t": "14:50",
+     "m": "bus",
+     "a": "Funivia → Parco Oishi",
+     "l": "Retro Bus · Linea Rossa",
+     "c": "#C8202A",
+     "du": "~20 min",
+     "$": "corsa singola con Suica, o pass 1 giorno 1.500 yen",
+     "x": "Fermata della funivia, circa ogni 15 minuti.",
+     "tip": "Il pass conviene solo se fate più di tre corse."
+    },
+    {
+     "t": "16:20",
+     "m": "bus",
+     "a": "Parco Oishi → Stazione di Kawaguchiko",
+     "l": "Retro Bus · Linea Rossa",
+     "c": "#C8202A",
+     "du": "~27 min",
+     "x": "Capolinea alla stazione. L'ultima corsa è nel tardo pomeriggio: non aspettate l'ultima."
+    },
+    {
+     "t": "17:10",
+     "m": "bus",
+     "a": "Kawaguchiko → Busta Shinjuku",
+     "l": "Bus autostradale",
+     "c": "#6B655C",
+     "du": "~2 h",
+     "$": "2.200 yen",
+     "x": "Prenotato insieme all'andata.",
+     "tip": "Se perdete la corsa: al banco della stazione chiedete la successiva, nel tardo pomeriggio ce ne sono spesso."
+    },
+    {
+     "t": "21:00",
+     "m": "metro",
+     "a": "Shinjuku → Akasaka-mitsuke",
+     "l": "Marunouchi (M)",
+     "c": "#F62E36",
+     "du": "~10 min",
+     "$": "circa 180 yen",
+     "x": "Direzione Ikebukuro."
+    }
+   ]
   },
   {
    "date": "2027-03-13",
@@ -1047,7 +1391,70 @@
    "title": "Verso Kyoto",
    "hotel": "INA House Nijojo",
    "alert": false,
-   "decide": false
+   "decide": false,
+   "mv": [
+    {
+     "t": "7:30",
+     "m": "metro",
+     "a": "Akasaka-mitsuke → Stazione di Tokyo",
+     "l": "Marunouchi (M)",
+     "c": "#F62E36",
+     "du": "~10 min",
+     "$": "circa 180 yen",
+     "x": "Direzione Ikebukuro.",
+     "tip": "A Tokyo seguite i cartelli blu 'Tōkaidō Shinkansen': biglietto o QR ai tornelli dello Shinkansen."
+    },
+    {
+     "t": "8:00",
+     "m": "shinkansen",
+     "a": "Tokyo → Kyoto",
+     "l": "Nozomi",
+     "c": "#2E6A9E",
+     "du": "2 h 15",
+     "$": "circa 14.170 yen",
+     "x": "Posto riservato sul lato E, a destra: il Fuji compare dopo circa 45 minuti.",
+     "tip": "Ekiben e bevande si comprano sui binari prima di salire."
+    },
+    {
+     "t": "10:40",
+     "m": "treno",
+     "a": "Kyoto → Nijō",
+     "l": "JR Sagano",
+     "c": "#A61D5E",
+     "du": "~10 min",
+     "$": "circa 200 yen",
+     "x": "Direzione Kameoka / Sonobe, binari 31–33 sul lato ovest della stazione. Poi 15 minuti a piedi.",
+     "tip": "In alternativa due taxi, circa 1.500 yen ciascuno."
+    },
+    {
+     "t": "12:50",
+     "m": "metro",
+     "a": "Nijōjō-mae → Kyoto Shiyakusho-mae",
+     "l": "Metro Tōzai",
+     "c": "#E86F1C",
+     "du": "~5 min",
+     "$": "circa 220 yen",
+     "x": "Direzione Rokujizō, poi 5 minuti a piedi fino al mercato Nishiki."
+    },
+    {
+     "t": "13:10",
+     "m": "piedi",
+     "a": "Nishiki → Gion",
+     "du": "~2,5 km in tutto",
+     "x": "Teramachi, ponte di Shijō, Kennin-ji, Yasaka-jinja, Shirakawa e Hanamikoji a piedi."
+    },
+    {
+     "t": "20:00",
+     "m": "bus",
+     "a": "Gion → hotel",
+     "l": "Bus urbano o due taxi",
+     "c": "#2E8B57",
+     "du": "~25 min",
+     "$": "bus 230 yen (tariffa unica)",
+     "x": "Sui bus di Kyoto si sale dietro e si paga scendendo, anche con la Suica.",
+     "tip": "Due taxi costano circa 1.500 yen ciascuno."
+    }
+   ]
   },
   {
    "date": "2027-03-14",
@@ -1276,7 +1683,65 @@
    "title": "Arashiyama e Kinkaku-ji",
    "hotel": "INA House Nijojo",
    "alert": false,
-   "decide": false
+   "decide": false,
+   "mv": [
+    {
+     "t": "6:45",
+     "m": "treno",
+     "a": "Nijō → Saga-Arashiyama",
+     "l": "JR Sagano",
+     "c": "#A61D5E",
+     "du": "~12 min",
+     "$": "circa 200 yen",
+     "x": "Direzione Kameoka. Dalla stazione 10 minuti a piedi fino al bambù."
+    },
+    {
+     "t": "7:20",
+     "m": "piedi",
+     "a": "Arashiyama",
+     "du": "~3 km",
+     "x": "Bambù, Kameyama, Tenryū-ji, Togetsukyō, scimmie e via principale a piedi."
+    },
+    {
+     "t": "12:50",
+     "m": "tram",
+     "a": "Arashiyama → Kitano-Hakubaichō",
+     "l": "Randen",
+     "c": "#6A3A85",
+     "du": "~25 min",
+     "$": "250 yen (tariffa unica)",
+     "x": "Di solito si cambia a Katabiranotsuji dalla linea Arashiyama alla linea Kitano: chiedete al conducente.",
+     "tip": "Si paga scendendo, con la Suica."
+    },
+    {
+     "t": "14:10",
+     "m": "piedi",
+     "a": "Kitano → Kinkaku-ji → Ryōan-ji",
+     "du": "~3 km",
+     "x": "Strade di quartiere e la Kinukake-no-michi."
+    },
+    {
+     "t": "16:40",
+     "m": "bus",
+     "a": "Ryōan-ji → Stazione di Kyoto",
+     "l": "Bus urbano",
+     "c": "#2E8B57",
+     "du": "~45 min",
+     "$": "230 yen",
+     "x": "Dalla fermata Ryōanji-mae.",
+     "tip": "Nell'ora di punta il bus è lento e affollato: due taxi costano circa 2.500 yen ciascuno."
+    },
+    {
+     "t": "20:15",
+     "m": "treno",
+     "a": "Kyoto → Nijō",
+     "l": "JR Sagano",
+     "c": "#A61D5E",
+     "du": "~10 min",
+     "$": "circa 200 yen",
+     "x": "Poi 15 minuti a piedi."
+    }
+   ]
   },
   {
    "date": "2027-03-15",
@@ -1502,7 +1967,74 @@
    "title": "Fushimi Inari e Higashiyama",
    "hotel": "INA House Nijojo",
    "alert": true,
-   "decide": false
+   "decide": false,
+   "mv": [
+    {
+     "t": "7:00",
+     "m": "treno",
+     "a": "Nijō → Kyoto → Inari",
+     "l": "JR Sagano + JR Nara",
+     "c": "#8D6E37",
+     "du": "~30 min",
+     "$": "circa 200 yen",
+     "x": "A Kyoto si cambia sui binari della linea Nara: Inari è la seconda fermata, davanti al grande torii.",
+     "tip": "Prendete i treni locali: i rapidi Miyakoji non fermano a Inari."
+    },
+    {
+     "t": "10:10",
+     "m": "treno",
+     "a": "Fushimi-Inari → Kiyomizu-Gojō",
+     "l": "Keihan",
+     "c": "#00704A",
+     "du": "~5 min",
+     "$": "circa 220 yen",
+     "x": "Direzione Demachiyanagi. Poi 20 minuti in salita lungo Chawan-zaka."
+    },
+    {
+     "t": "12:00",
+     "m": "piedi",
+     "a": "Kiyomizu → Sannenzaka → Kōdai-ji",
+     "du": "~2 km",
+     "x": "Scalinate e vicoli di Higashiyama."
+    },
+    {
+     "t": "15:05",
+     "m": "bus",
+     "a": "Kōdai-ji → Ginkaku-ji",
+     "l": "Bus urbano o due taxi",
+     "c": "#2E8B57",
+     "du": "~25 min",
+     "$": "bus 230 yen",
+     "x": "Dalla fermata Higashiyama-Yasui, verso nord.",
+     "tip": "Due taxi costano circa 1.500 yen ciascuno e fanno risparmiare tempo."
+    },
+    {
+     "t": "16:25",
+     "m": "piedi",
+     "a": "Sentiero del Filosofo → Nanzen-ji → Keage",
+     "du": "~3 km"
+    },
+    {
+     "t": "17:45",
+     "m": "metro",
+     "a": "Keage → Sanjō Keihan",
+     "l": "Metro Tōzai",
+     "c": "#E86F1C",
+     "du": "~5 min",
+     "$": "circa 220 yen",
+     "x": "Direzione Uzumasa-Tenjingawa. Pontochō è a 5 minuti a piedi."
+    },
+    {
+     "t": "20:30",
+     "m": "metro",
+     "a": "Sanjō Keihan → Nijōjō-mae",
+     "l": "Metro Tōzai",
+     "c": "#E86F1C",
+     "du": "~10 min",
+     "$": "circa 260 yen",
+     "x": "Poi 10 minuti a piedi fino all'hotel."
+    }
+   ]
   },
   {
    "date": "2027-03-16",
@@ -1536,52 +2068,26 @@
     {
      "t": "7:10",
      "k": "Trasferimento",
-     "n": "Kyoto → Osaka",
-     "d": "~30 min",
+     "n": "Kyoto → Universal City",
+     "d": "~50 min",
      "p": "",
-     "x": "JR Special Rapid, diretto",
+     "x": "JR Special Rapid fino a Osaka, poi JR Yumesaki fino a Universal City. In tutto circa 840 yen con la Suica",
      "nav": {
       "o": "Kyoto Station",
-      "g": "Osaka Station",
+      "g": "Universal City Station, Osaka",
       "m": "transit"
      }
     },
     {
-     "t": "7:45",
-     "k": "Trasferimento",
-     "n": "Osaka → Hotel Morning Box",
-     "d": "~15 min",
-     "p": "",
-     "x": "Linea Midōsuji fino a Shinsaibashi, poi 8 minuti a piedi",
-     "nav": {
-      "o": "Osaka Station",
-      "g": "Hotel Morning Box Osaka Shinsaibashi",
-      "m": "transit"
-     }
-    },
-    {
-     "t": "8:00",
+     "t": "8:05",
      "k": "Hotel",
-     "n": "Morning Box: deposito zaini",
-     "d": "10 min",
+     "n": "Armadietti per gli zaini",
+     "d": "15 min",
      "p": "",
-     "x": "Da confermare con l'hotel prima di partire; in alternativa armadietti a Universal City"
+     "x": "Armadietti a gettone alla stazione di Universal City e lungo la CityWalk, prima dei cancelli. Quelli grandi vanno via presto"
     },
     {
-     "t": "8:15",
-     "k": "Trasferimento",
-     "n": "Hotel → Universal Studios",
-     "d": "~35 min",
-     "p": "",
-     "x": "Midōsuji fino a Umeda, JR Loop fino a Nishikujō, poi JR Yumesaki",
-     "nav": {
-      "o": "Hotel Morning Box Osaka Shinsaibashi",
-      "g": "Universal Studios Japan, Osaka",
-      "m": "transit"
-     }
-    },
-    {
-     "t": "8:50",
+     "t": "8:30",
      "k": "Visita",
      "n": "Universal Studios Japan",
      "d": "11 h",
@@ -1594,23 +2100,40 @@
      "n": "Universal City → Osaka-Namba",
      "d": "~25 min",
      "p": "",
-     "x": "JR Yumesaki fino a Nishikujō, poi linea Hanshin Namba, diretta",
+     "x": "Ritiro degli zaini, JR Yumesaki fino a Nishikujō, poi linea Hanshin Namba diretta. Circa 400 yen",
      "nav": {
       "o": "Universal City Station, Osaka",
-      "g": "Ebisubashi Bridge, Osaka",
+      "g": "Osaka Namba Station",
       "m": "transit"
      }
     },
     {
-     "t": "20:30",
-     "k": "Di passaggio",
-     "n": "Dotonbori di sera",
-     "d": "1 h",
-     "p": "Imperdibile",
-     "x": "Il canale illuminato, l'insegna della Glico dal ponte Ebisu, i granchi giganti sulle facciate"
+     "t": "20:35",
+     "k": "Hotel",
+     "n": "Check-in al Morning Box",
+     "d": "20 min",
+     "p": "",
+     "x": "12 minuti a piedi da Namba: si lasciano gli zaini e si riparte leggeri",
+     "nav": {
+      "o": "Osaka Namba Station",
+      "g": "Hotel Morning Box Osaka Shinsaibashi",
+      "m": "walking"
+     }
     },
     {
      "t": "21:00",
+     "k": "Di passaggio",
+     "n": "Dotonbori di sera",
+     "d": "45 min",
+     "p": "Imperdibile",
+     "x": "Il canale illuminato, l'insegna della Glico dal ponte Ebisu, i granchi giganti sulle facciate",
+     "nav": {
+      "g": "Ebisubashi Bridge, Osaka",
+      "m": "walking"
+     }
+    },
+    {
+     "t": "21:45",
      "k": "Pasto",
      "n": "Street food a Dotonbori",
      "d": "1 h",
@@ -1618,7 +2141,7 @@
      "x": "Takoyaki, okonomiyaki e kushikatsu: Osaka è la città del 'mangiare fino a crollare'"
     },
     {
-     "t": "22:00",
+     "t": "22:45",
      "k": "Visita",
      "n": "Round1 Sennichimae",
      "d": "1 h",
@@ -1630,7 +2153,7 @@
      }
     },
     {
-     "t": "23:00",
+     "t": "23:45",
      "k": "Di passaggio",
      "n": "Shinsaibashi-suji verso l'hotel",
      "d": "20 min",
@@ -1648,7 +2171,56 @@
    "title": "Universal Studios e Dotonbori",
    "hotel": "Hotel Morning Box",
    "alert": false,
-   "decide": false
+   "decide": false,
+   "mv": [
+    {
+     "t": "6:40",
+     "m": "treno",
+     "a": "Nijō → Kyoto",
+     "l": "JR Sagano",
+     "c": "#A61D5E",
+     "du": "~10 min",
+     "x": "Lo zaino resta con voi tutto il giorno, fino agli armadietti."
+    },
+    {
+     "t": "7:10",
+     "m": "treno",
+     "a": "Kyoto → Osaka",
+     "l": "JR Kyoto Line · Special Rapid",
+     "c": "#0072BC",
+     "du": "~28 min",
+     "x": "Direzione Osaka / Himeji: cercate la scritta 新快速 (Special Rapid) sui tabelloni."
+    },
+    {
+     "t": "7:45",
+     "m": "treno",
+     "a": "Osaka → Universal City",
+     "l": "JR Yumesaki",
+     "c": "#2B3E8F",
+     "du": "~12 min",
+     "$": "Kyoto–Universal City circa 840 yen in tutto",
+     "x": "Dai binari della linea Yumesaki (Sakurajima), direzione Sakurajima: se il treno non è diretto si cambia a Nishikujō.",
+     "tip": "Seguite i cartelli 'Universal City'. Dalla stazione al parco ci sono 3 minuti a piedi."
+    },
+    {
+     "t": "20:00",
+     "m": "treno",
+     "a": "Universal City → Osaka-Namba",
+     "l": "JR Yumesaki + Hanshin Namba",
+     "c": "#F28C00",
+     "du": "~25 min",
+     "$": "circa 400 yen",
+     "x": "Yumesaki fino a Nishikujō, poi linea Hanshin Namba diretta fino a Osaka-Namba.",
+     "tip": "Ritirate gli zaini dagli armadietti prima di entrare in stazione."
+    },
+    {
+     "t": "20:35",
+     "m": "piedi",
+     "a": "Namba → Morning Box → Dotonbori",
+     "du": "~12 min + 5 min",
+     "x": "Check-in, zaini in camera, poi Dotonbori a due passi."
+    }
+   ]
   },
   {
    "date": "2027-03-17",
@@ -1829,7 +2401,43 @@
    "title": "Nara e ryokan",
    "hotel": "Mikasa Ryokan",
    "alert": false,
-   "decide": false
+   "decide": false,
+   "mv": [
+    {
+     "t": "9:15",
+     "m": "piedi",
+     "a": "Hotel → Kintetsu Nippombashi",
+     "du": "~10 min"
+    },
+    {
+     "t": "9:30",
+     "m": "treno",
+     "a": "Kintetsu Nippombashi → Kintetsu-Nara",
+     "l": "Kintetsu · Rapid Express",
+     "c": "#D7000F",
+     "du": "~40 min",
+     "$": "circa 680 yen",
+     "x": "Treni 快速急行 (Rapid Express) per Kintetsu-Nara, ogni 10–20 minuti. Si scende al capolinea.",
+     "tip": "L'espresso limitato è più veloce di pochi minuti ma costa il doppio: non serve."
+    },
+    {
+     "t": "10:15",
+     "m": "piedi",
+     "a": "Nara a piedi",
+     "du": "~5 km in tutto",
+     "x": "Kōfuku-ji, parco, Tōdai-ji, Nigatsu-dō, Kasuga Taisha e Naramachi."
+    },
+    {
+     "t": "17:00",
+     "m": "bus",
+     "a": "Kintetsu-Nara → Mikasa Ryokan",
+     "l": "Navetta gratuita del ryokan",
+     "c": "#6B655C",
+     "du": "~10 min",
+     "$": "gratis",
+     "x": "Orari da confermare con il ryokan: chiamate o scrivete prima del viaggio."
+    }
+   ]
   },
   {
    "date": "2027-03-18",
@@ -1971,7 +2579,70 @@
    "title": "Ritorno a Tokyo",
    "hotel": "Hotel Vintage",
    "alert": false,
-   "decide": false
+   "decide": false,
+   "mv": [
+    {
+     "t": "9:00",
+     "m": "bus",
+     "a": "Mikasa Ryokan → Kintetsu-Nara",
+     "l": "Navetta del ryokan",
+     "c": "#6B655C",
+     "du": "~10 min",
+     "$": "gratis",
+     "x": "Check-out entro le 10:30."
+    },
+    {
+     "t": "9:30",
+     "m": "treno",
+     "a": "Kintetsu-Nara → Kyoto",
+     "l": "Kintetsu Kyoto Line",
+     "c": "#D7000F",
+     "du": "35–45 min",
+     "$": "1.280 yen (espresso limitato) o 760 yen",
+     "x": "Espresso limitato: posto riservato, biglietto supplementare alle macchinette rosse in stazione. Espresso normale: con la Suica, senza prenotazione.",
+     "tip": "A Kyoto ci sono 10 minuti a piedi fino ai binari dello Shinkansen."
+    },
+    {
+     "t": "11:30",
+     "m": "shinkansen",
+     "a": "Kyoto → Tokyo",
+     "l": "Nozomi",
+     "c": "#2E6A9E",
+     "du": "2 h 15",
+     "$": "circa 14.170 yen",
+     "x": "Posto riservato sul lato A, a sinistra: il Fuji compare tra Shin-Fuji e Mishima."
+    },
+    {
+     "t": "13:45",
+     "m": "taxi",
+     "a": "Stazione di Tokyo → Hotel Vintage",
+     "l": "Due taxi o a piedi",
+     "du": "~10 min in taxi, 20 a piedi",
+     "$": "circa 1.200 yen a taxi",
+     "x": "Le valigie sono già in hotel: con il solo zaino si va anche a piedi, dall'uscita Yaesu."
+    },
+    {
+     "t": "15:00",
+     "m": "metro",
+     "a": "Hatchōbori → Kamiyachō",
+     "l": "Hibiya (H)",
+     "c": "#9CAEB7",
+     "du": "~12 min",
+     "$": "circa 210 yen",
+     "x": "Direzione Naka-Meguro, diretta.",
+     "tip": "Dall'uscita 5 si entra direttamente ad Azabudai Hills."
+    },
+    {
+     "t": "20:45",
+     "m": "metro",
+     "a": "Kamiyachō → Hatchōbori",
+     "l": "Hibiya (H)",
+     "c": "#9CAEB7",
+     "du": "~12 min",
+     "$": "circa 210 yen",
+     "x": "Direzione Kita-Senju."
+    }
+   ]
   },
   {
    "date": "2027-03-19",
@@ -1979,46 +2650,145 @@
    "m": "Giornata libera: si decide sul posto",
    "p": "Kamakura, Nakano + Shimokitazawa o Tokyo con calma",
    "s": "Cena d'addio e karaoke",
-   "n": "DA DECIDERE sul posto: nessuna di queste opzioni richiede prenotazioni",
+   "n": "Enoshima è facoltativa: decidete sul posto in base a stanchezza e meteo. La sera resta quella dell'addio: cena a Yūrakuchō e karaoke",
    "plan": [
     {
-     "t": "9:00",
-     "k": "Visita",
-     "n": "Opzione A: Kamakura",
-     "d": "giornata",
-     "p": "Opzionale",
-     "x": "JR Yokosuka dalla Stazione di Tokyo, diretta (~1 h). Grande Buddha, Hase-dera, Komachi-dōri, Tsurugaoka Hachimangū; Enoshima se avanza tempo",
+     "t": "8:15",
+     "k": "Trasferimento",
+     "n": "Hatchōbori → Stazione di Tokyo",
+     "d": "~15 min",
+     "p": "",
+     "x": "JR Keiyō, una fermata, poi 10 minuti di corridoi fino ai binari sotterranei della linea Yokosuka",
      "nav": {
       "o": "Hotel Vintage, 2-10-7 Irifune, Chuo, Tokyo",
+      "g": "Tokyo Station",
+      "m": "transit"
+     }
+    },
+    {
+     "t": "8:35",
+     "k": "Trasferimento",
+     "n": "Tokyo → Kamakura",
+     "d": "~55 min",
+     "p": "",
+     "x": "JR Yokosuka, diretta, 945 yen con la Suica. Restate nelle carrozze normali: le Green Car costano di più",
+     "nav": {
+      "o": "Tokyo Station",
+      "g": "Kamakura Station, Kanagawa",
+      "m": "transit"
+     }
+    },
+    {
+     "t": "9:35",
+     "k": "Visita",
+     "n": "Tsurugaoka Hachimangū",
+     "d": "50 min",
+     "p": "",
+     "x": "Il grande santuario di Kamakura: si arriva lungo il viale Dankazura, in fondo la scalinata e il santuario rosso. Gratuito",
+     "nav": {
+      "o": "Kamakura Station, Kanagawa",
+      "g": "Tsurugaoka Hachimangu, Kamakura",
+      "m": "walking"
+     }
+    },
+    {
+     "t": "10:30",
+     "k": "Di passaggio",
+     "n": "Komachi-dōri",
+     "d": "45 min",
+     "p": "",
+     "x": "La via dei negozi e dello street food tra il santuario e la stazione: dolci, cracker di riso, artigianato",
+     "nav": {
+      "g": "Komachi-dori, Kamakura",
+      "m": "walking"
+     }
+    },
+    {
+     "t": "11:15",
+     "k": "Trasferimento",
+     "n": "Kamakura → Hase",
+     "d": "~5 min",
+     "p": "",
+     "x": "Tram Enoden, circa 200 yen con la Suica. Poi 7 minuti a piedi",
+     "nav": {
+      "o": "Kamakura Station, Kanagawa",
       "g": "Kotoku-in, Kamakura",
       "m": "transit"
      }
     },
     {
-     "t": "9:00",
+     "t": "11:30",
      "k": "Visita",
-     "n": "Opzione B: Nakano Broadway e Shimokitazawa",
-     "d": "giornata",
+     "n": "Grande Buddha di Kamakura (Kōtoku-in)",
+     "d": "45 min",
+     "p": "Imperdibile",
+     "x": "Il Buddha di bronzo all'aperto, alto più di 11 metri, del 1252. Ingresso 300 yen; con 50 yen in più si entra dentro la statua"
+    },
+    {
+     "t": "12:20",
+     "k": "Pasto",
+     "n": "Pranzo a Hase: shirasu-don",
+     "d": "1 h",
+     "p": "",
+     "x": "Ciotola di riso con pesciolini bianchi, la specialità della costa di Kamakura"
+    },
+    {
+     "t": "13:20",
+     "k": "Visita",
+     "n": "Hase-dera",
+     "d": "50 min",
      "p": "Opzionale",
-     "x": "Linea Tōzai da Kayabachō (10 minuti a piedi) fino a Nakano, diretta (~25 min); i negozi aprono verso le 12. Poi JR fino a Shinjuku e Odakyū per Shimokitazawa: vintage e caffè",
+     "x": "Tempio sulla collina con la grande statua di Kannon e la terrazza sul mare. Ingresso 400 yen, chiude alle 17",
      "nav": {
-      "o": "Hotel Vintage, 2-10-7 Irifune, Chuo, Tokyo",
-      "g": "Nakano Broadway, Tokyo",
+      "g": "Hase-dera, Kamakura",
+      "m": "walking"
+     }
+    },
+    {
+     "t": "14:15",
+     "k": "Trasferimento",
+     "n": "Hase → Enoshima",
+     "d": "~20 min",
+     "p": "Opzionale",
+     "x": "Tram Enoden lungo il mare, circa 260 yen. Dal finestrino il passaggio a livello di Kamakura-kōkōmae",
+     "nav": {
+      "o": "Hase Station, Kanagawa",
+      "g": "Enoshima Station, Kanagawa",
       "m": "transit"
      }
     },
     {
-     "t": "9:00",
-     "k": "Visita",
-     "n": "Opzione C: Tokyo con calma",
-     "d": "giornata",
+     "t": "14:45",
+     "k": "Panorama",
+     "n": "Enoshima",
+     "d": "1 h 45",
      "p": "Opzionale",
-     "x": "Colazione al mercato esterno di Tsukiji (10 minuti a piedi), passeggiata a Ginza, poi gli opzionali rimasti",
+     "x": "Si attraversa il ponte a piedi: il santuario dell'isola, le viste sul mare e, con il cielo limpido, il Fuji dalla torre Sea Candle (500 yen)",
      "nav": {
-      "o": "Hotel Vintage, 2-10-7 Irifune, Chuo, Tokyo",
-      "g": "Tsukiji Outer Market, Tokyo",
+      "g": "Enoshima Sea Candle, Fujisawa",
       "m": "walking"
      }
+    },
+    {
+     "t": "16:45",
+     "k": "Trasferimento",
+     "n": "Enoshima → Shimbashi",
+     "d": "~1 h 15",
+     "p": "",
+     "x": "Enoden fino a Fujisawa, poi JR Tōkaidō diretto fino a Shimbashi. Senza Enoshima: da Hase si torna a Kamakura con l'Enoden e da lì JR Yokosuka",
+     "nav": {
+      "o": "Enoshima Station, Kanagawa",
+      "g": "Shimbashi Station, Tokyo",
+      "m": "transit"
+     }
+    },
+    {
+     "t": "18:05",
+     "k": "Hotel",
+     "n": "Sosta in hotel",
+     "d": "35 min",
+     "p": "Opzionale",
+     "x": "Da Shimbashi linea Asakusa fino a Higashi-ginza e Hibiya fino a Hatchōbori; chi non passa dall'hotel fa due passi a Ginza"
     },
     {
      "t": "19:00",
@@ -2044,21 +2814,115 @@
     {
      "t": "23:45",
      "k": "Trasferimento",
-     "n": "Yūrakuchō → Hatchōbori",
+     "n": "Hibiya → Hatchōbori",
      "d": "~10 min",
      "p": "",
      "x": "Linea Hibiya, diretta. Ultime corse verso mezzanotte, altrimenti due taxi",
      "nav": {
-      "o": "Yurakucho Station, Tokyo",
+      "o": "Hibiya Station, Tokyo",
       "g": "Hotel Vintage, 2-10-7 Irifune, Chuo, Tokyo",
       "m": "transit"
      }
     }
    ],
-   "title": "Giornata libera",
+   "title": "Kamakura ed Enoshima",
    "hotel": "Hotel Vintage",
    "alert": false,
-   "decide": true
+   "decide": true,
+   "mv": [
+    {
+     "t": "8:15",
+     "m": "treno",
+     "a": "Hatchōbori → Tokyo",
+     "l": "JR Keiyō",
+     "c": "#C9242F",
+     "du": "~3 min + 10 min a piedi",
+     "$": "circa 150 yen",
+     "x": "Una fermata. A Tokyo seguite i cartelli 'Yokosuka Line / Sōbu Line (Rapid)': binari sotterranei 1–4.",
+     "tip": "In alternativa sono 20 minuti a piedi fino alla stazione."
+    },
+    {
+     "t": "8:35",
+     "m": "treno",
+     "a": "Tokyo → Kamakura",
+     "l": "JR Yokosuka",
+     "c": "#0067C0",
+     "du": "~55 min",
+     "$": "945 yen",
+     "x": "Direzione Zushi / Kurihama, diretta, ogni 10–15 minuti.",
+     "tip": "Le carrozze verdi a due piani (Green Car) sono a pagamento: sedetevi nelle altre."
+    },
+    {
+     "t": "9:35",
+     "m": "piedi",
+     "a": "Kamakura: stazione → Hachimangū → Komachi-dōri",
+     "du": "~2 km"
+    },
+    {
+     "t": "11:15",
+     "m": "tram",
+     "a": "Kamakura → Hase",
+     "l": "Enoden",
+     "c": "#2F7D32",
+     "du": "~5 min",
+     "$": "circa 200 yen",
+     "x": "Il trenino verde: binari separati, a sinistra della stazione JR. Si paga con la Suica.",
+     "tip": "Dalla stazione di Hase 7 minuti a piedi fino al Buddha."
+    },
+    {
+     "t": "14:15",
+     "m": "tram",
+     "a": "Hase → Enoshima",
+     "l": "Enoden",
+     "c": "#2F7D32",
+     "du": "~20 min",
+     "$": "circa 260 yen",
+     "x": "Lungo il mare dopo Gokurakuji. Dalla stazione di Enoshima 15 minuti a piedi fino al ponte per l'isola.",
+     "tip": "Opzionale: se siete stanchi saltate Enoshima e rientrate da Hase."
+    },
+    {
+     "t": "16:45",
+     "m": "treno",
+     "a": "Enoshima → Fujisawa → Shimbashi",
+     "l": "Enoden + JR Tōkaidō",
+     "c": "#F68B1E",
+     "du": "~1 h 15",
+     "$": "circa 1.200 yen",
+     "x": "Enoden fino al capolinea Fujisawa (10 minuti), poi JR Tōkaidō diretto fino a Shimbashi.",
+     "tip": "Senza Enoshima: da Hase Enoden fino a Kamakura e JR Yokosuka fino a Shimbashi o Tokyo."
+    },
+    {
+     "t": "18:05",
+     "m": "metro",
+     "a": "Shimbashi → Hatchōbori (facoltativo)",
+     "l": "Asakusa + Hibiya",
+     "c": "#E85298",
+     "du": "~15 min",
+     "$": "circa 210 yen",
+     "x": "Linea Asakusa fino a Higashi-ginza, poi Hibiya due fermate."
+    },
+    {
+     "t": "18:45",
+     "m": "metro",
+     "a": "Hatchōbori → Hibiya",
+     "l": "Hibiya (H)",
+     "c": "#9CAEB7",
+     "du": "~8 min",
+     "$": "circa 180 yen",
+     "x": "Direzione Naka-Meguro. Gli archi di Yūrakuchō sono a 3 minuti dall'uscita A0."
+    },
+    {
+     "t": "23:45",
+     "m": "metro",
+     "a": "Hibiya → Hatchōbori",
+     "l": "Hibiya (H)",
+     "c": "#9CAEB7",
+     "du": "~8 min",
+     "$": "circa 180 yen",
+     "x": "Direzione Kita-Senju. Ultime corse verso mezzanotte.",
+     "tip": "Altrimenti due taxi, circa 1.500 yen ciascuno."
+    }
+   ]
   },
   {
    "date": "2027-03-20",
@@ -2128,7 +2992,7 @@
      "x": ""
     },
     {
-     "t": "13:30",
+     "t": "13:00",
      "k": "Trasferimento",
      "n": "Ritorno in hotel per le valigie",
      "d": "~30 min",
@@ -2141,23 +3005,88 @@
      }
     },
     {
-     "t": "15:00",
+     "t": "14:15",
      "k": "Trasferimento",
      "n": "Hotel → Haneda",
      "d": "~45 min",
      "p": "",
-     "x": "Hibiya fino a Higashi-ginza, poi linea Asakusa/Keikyū diretta all'aeroporto. Arrivare 3 ore prima del volo",
+     "x": "Hibiya fino a Higashi-ginza, poi linea Asakusa con i treni diretti a Haneda Airport sulla Keikyū",
      "nav": {
       "o": "Hotel Vintage, 2-10-7 Irifune, Chuo, Tokyo",
       "g": "Haneda Airport Terminal 3",
       "m": "transit"
      }
+    },
+    {
+     "t": "15:00",
+     "k": "Hotel",
+     "n": "Haneda Terminal 3: check-in e controlli",
+     "d": "~1 h",
+     "p": "",
+     "x": "Arrivare 3 ore prima del volo: check-in Air China, sicurezza, immigrazione"
+    },
+    {
+     "t": "18:00",
+     "k": "Trasferimento",
+     "n": "Volo CA168 Tokyo → Pechino",
+     "d": "~4 h",
+     "p": "",
+     "x": "Arrivo a Pechino alle 21:10, scalo di 5 ore, poi CA949 alle 2:15 per Milano"
     }
    ],
    "title": "Ultima mattina",
    "hotel": null,
    "alert": false,
-   "decide": false
+   "decide": false,
+   "mv": [
+    {
+     "t": "9:45",
+     "m": "metro",
+     "a": "Hatchōbori → Ueno → Nippori",
+     "l": "Hibiya + JR Yamanote",
+     "c": "#9CAEB7",
+     "du": "~25 min",
+     "$": "circa 330 yen",
+     "x": "Hibiya direzione Kita-Senju fino a Ueno, poi Yamanote due fermate fino a Nippori, uscita ovest.",
+     "tip": "Yūyake Dandan è a 5 minuti dalla stazione."
+    },
+    {
+     "t": "13:00",
+     "m": "treno",
+     "a": "Nippori → Hatchōbori",
+     "l": "JR Yamanote + Hibiya",
+     "c": "#80C241",
+     "du": "~30 min",
+     "$": "circa 330 yen",
+     "x": "Stesso percorso al contrario."
+    },
+    {
+     "t": "14:15",
+     "m": "metro",
+     "a": "Hatchōbori → Haneda Terminal 3",
+     "l": "Hibiya + Asakusa / Keikyū",
+     "c": "#E60012",
+     "du": "~45 min",
+     "$": "circa 550 yen",
+     "x": "Hibiya due fermate fino a Higashi-ginza, poi linea Asakusa: i treni con la scritta 'Haneda Airport' proseguono sulla Keikyū fino all'aeroporto. Si scende a 'Haneda Airport Terminal 3'.",
+     "tip": "Con le valigie ci sono gli ascensori. In alternativa due taxi, circa 8.000–9.000 yen ciascuno."
+    },
+    {
+     "t": "15:00",
+     "m": "info",
+     "a": "Haneda Terminal 3",
+     "x": "Check-in Air China, controlli e immigrazione. Arrivate 3 ore prima del volo."
+    },
+    {
+     "t": "18:00",
+     "m": "aereo",
+     "a": "Tokyo Haneda → Pechino",
+     "l": "Air China CA168",
+     "c": "#C8202A",
+     "du": "~4 h",
+     "x": "Arrivo a Pechino alle 21:10, ora locale."
+    }
+   ]
   },
   {
    "date": "2027-03-21",
@@ -2169,7 +3098,24 @@
    "title": "Arrivo a Milano",
    "hotel": null,
    "alert": false,
-   "decide": false
+   "decide": false,
+   "mv": [
+    {
+     "t": "21:10",
+     "m": "info",
+     "a": "Scalo a Pechino (5 h)",
+     "x": "Area transiti, seguendo 'International Transfer'. Il bagaglio è registrato fino a Milano."
+    },
+    {
+     "t": "2:15",
+     "m": "aereo",
+     "a": "Pechino → Milano Malpensa",
+     "l": "Air China CA949",
+     "c": "#C8202A",
+     "du": "~11 h",
+     "x": "Arrivo a Malpensa alle 6:30 del 21 marzo."
+    }
+   ]
   }
  ],
  "places": [
@@ -2186,7 +3132,7 @@
   },
   {
    "city": "Tokyo",
-   "name": "Disneyland Sea",
+   "name": "DisneySea",
    "imp": 5,
    "desc": "Un parco a tema unico, ispirato al mare e alle grandi avventure. Tra scenografie spettacolari, attrazioni immersive e aree tematiche suggestive, offre un’esperienza diversa dai classici parchi Disney.",
    "price": 60,
@@ -2230,7 +3176,7 @@
   },
   {
    "city": "Tokyo",
-   "name": "Omoide Yokocho Memory Lane",
+   "name": "Omoide Yokochō",
    "imp": 5,
    "desc": "Un dedalo di stretti vicoli a Shinjuku, illuminati da lanterne e insegne, dove piccoli locali servono yakitori e piatti tradizionali. Perfetto per respirare l’atmosfera della Tokyo più autentica.",
    "price": 30,
@@ -2300,9 +3246,6 @@
    "imp": 2,
    "desc": "Un centro commerciale famoso per i negozi specializzati in anime, manga, figure da collezione e videogiochi, con articoli vintage e oggetti rari. Una meta imperdibile per gli appassionati di cultura otaku.",
    "price": 0,
-   "day": 14,
-   "o": "9:00",
-   "t": "9:00",
    "id": "p11"
   },
   {
@@ -2340,13 +3283,10 @@
   },
   {
    "city": "Tokyo",
-   "name": "Shimo - Kitazawa",
+   "name": "Shimokitazawa",
    "imp": 2,
    "desc": "Un quartiere alternativo noto per negozi vintage, piccoli teatri, locali indipendenti e caffè originali. Perfetto per esplorare la Tokyo bohémien, fare shopping e scoprire nuove tendenze.",
    "price": 0,
-   "day": 14,
-   "o": "9:01",
-   "t": "9:00",
    "id": "p15"
   },
   {
@@ -2406,7 +3346,7 @@
   },
   {
    "city": "Tokyo",
-   "name": "Tokyo Sky Tree dal parco di Oshinari",
+   "name": "Parco Oshinari e vista sulla Skytree",
    "imp": 2,
    "desc": "Un angolo panoramico ideale per ammirare e fotografare la Tokyo Skytree dal basso, con una prospettiva suggestiva tra spazi verdi e architettura urbana.",
    "price": 0,
@@ -2417,7 +3357,7 @@
   },
   {
    "city": "Tokyo",
-   "name": "Yoyogi - kōen",
+   "name": "Parco Yoyogi",
    "imp": 2,
    "desc": "Uno dei parchi più amati di Tokyo, con ampi prati, sentieri alberati e spazi per rilassarsi. Nei fine settimana si anima con picnic, musicisti e gruppi di persone che praticano attività all’aperto.",
    "price": 0,
@@ -2439,7 +3379,7 @@
   },
   {
    "city": "Tokyo",
-   "name": "Il Giardino Orientale",
+   "name": "Giardino Orientale del Palazzo Imperiale",
    "imp": 2,
    "desc": "Parte degli antichi terreni del Castello di Edo, è un’oasi di tranquillità nel centro della città, con giardini curati, resti storici e paesaggi tipicamente giapponesi.",
    "price": 0,
@@ -2516,7 +3456,7 @@
   },
   {
    "city": "Kyoto",
-   "name": "Castello Nijo",
+   "name": "Castello Nijō",
    "imp": 3,
    "desc": "Residenza degli shogun Tokugawa, famosa per i pavimenti che cigolano come usignoli per segnalare gli intrusi e per i giardini. A pochi passi dall’hotel INA House Nijojo.",
    "price": null,
@@ -2527,7 +3467,7 @@
   },
   {
    "city": "Kyoto",
-   "name": "Kitano Tenmangu",
+   "name": "Kitano Tenmangū",
    "imp": 3,
    "desc": "Santuario dedicato allo studio, con un grande giardino di susini: a metà marzo la fioritura dovrebbe essere al massimo. Si trova a breve distanza dal Kinkaku-ji.",
    "price": null,
@@ -2538,7 +3478,7 @@
   },
   {
    "city": "Kyoto",
-   "name": "Pontocho",
+   "name": "Pontochō",
    "imp": 3,
    "desc": "Un vicolo stretto lungo il fiume Kamo, illuminato da lanterne e pieno di ristoranti e bar. Ideale per una cena di gruppo dopo una giornata in giro.",
    "price": null,
@@ -2642,13 +3582,13 @@
   {
    "city": "Kamakura",
    "name": "Kamakura",
-   "imp": 3,
-   "desc": "A circa un’ora da Tokyo, l’antica capitale dei samurai: il Grande Buddha all’aperto, templi zen immersi nel verde e, se resta tempo, l’isola di Enoshima. Una delle opzioni per la giornata libera del 19 marzo.",
+   "imp": 5,
+   "desc": "Gita di un giorno il 19 marzo: il santuario Tsurugaoka Hachimangū, la Komachi-dōri, il Grande Buddha di bronzo all'aperto, Hase-dera e, se avanza tempo, l'isola di Enoshima. Un'ora di treno dalla Stazione di Tokyo.",
    "price": null,
    "other": true,
    "day": 14,
-   "o": "9:02",
-   "t": "9:00",
+   "o": "9:35",
+   "t": "9:35",
    "id": "p43"
   },
   {
@@ -2773,16 +3713,6 @@
    "s": "Prenotato"
   },
   {
-   "v": "Trasporti (treni, metro, bus)",
-   "t": 1890.9,
-   "s": "Da fare"
-  },
-  {
-   "v": "Disney Sea",
-   "t": 360,
-   "s": "Da fare"
-  },
-  {
    "v": "Mikasa Ryokan",
    "t": 873.92,
    "s": "Prenotato"
@@ -2793,14 +3723,39 @@
    "s": "Prenotato"
   },
   {
-   "v": "Spedizione bagagli",
-   "t": 361.53,
+   "v": "Trasporti (treni, metro, bus)",
+   "t": 1890.9,
    "s": "Da fare"
   },
   {
-   "v": "Assicurazioni",
-   "t": 261.62,
+   "v": "Pasti",
+   "t": 3360,
+   "s": "Stima"
+  },
+  {
+   "v": "Ingressi e attività",
+   "t": 800,
+   "s": "Stima"
+  },
+  {
+   "v": "Disney Sea",
+   "t": 360,
    "s": "Da fare"
+  },
+  {
+   "v": "Universal Studios + Express Pass",
+   "t": 1050,
+   "s": "Da fare"
+  },
+  {
+   "v": "Spedizione bagagli",
+   "t": 361.53,
+   "s": "Stima"
+  },
+  {
+   "v": "Assicurazione di viaggio",
+   "t": 230.34,
+   "s": "Saldato"
   },
   {
    "v": "E-Sim",
@@ -2808,24 +3763,30 @@
    "s": "Da fare"
   },
   {
-   "v": "Universal Studios + Express Pass",
-   "t": 766.67,
-   "s": "Da fare"
-  },
-  {
-   "v": "Ingressi e attività",
-   "t": 800,
-   "s": "Da fare"
-  },
-  {
-   "v": "Pasti",
-   "t": 2666.67,
-   "s": "Da fare"
-  },
-  {
    "v": "Tasse di soggiorno e imprevisti",
-   "t": 271.67,
+   "t": 600,
+   "s": "Stima"
+  },
+  {
+   "v": "Localizzatori per le valigie",
+   "t": 120,
    "s": "Da fare"
+  },
+  {
+   "v": "Commissioni carta e cambio",
+   "t": 150,
+   "s": "Stima"
+  },
+  {
+   "v": "Gita a Kamakura (treni e ingressi)",
+   "t": 145,
+   "s": "Stima"
+  },
+  {
+   "v": "Acquisti e souvenir",
+   "t": 1500,
+   "s": "Stima",
+   "x": 1
   }
  ],
  "deadlines": [
@@ -2895,8 +3856,8 @@
   [
    "2027-01-31",
    "mb1",
-   "Morning Box: tiene gli zaini dalle 8 del 16/3?",
-   "Altrimenti armadietti a Universal City",
+   "Morning Box: check-in serale il 16/3",
+   "Si arriva verso le 20:30 dopo Universal: confermate che il check-in tardi va bene. Gli zaini durante il giorno vanno negli armadietti di Universal City",
    "g"
   ],
   [
@@ -2923,8 +3884,8 @@
   [
    "2027-02-12",
    "bus",
-   "Bus Shinjuku → Kawaguchiko e ritorno (12/3)",
-   "Prenotazione circa un mese prima: andata alle 7:45, ritorno alle 16:45",
+   "Bus Shinjuku ↔ Kawaguchiko (12/3)",
+   "Prenotazione circa un mese prima, 2.200 yen a tratta: andata alle 7:45, ritorno verso le 17:10. Le corse sono di due compagnie con siti diversi; verificate la penale di cancellazione, che serve se si sposta il Fuji per maltempo",
    "g"
   ],
   [
@@ -2996,6 +3957,13 @@
    "Google Maps con accesso fatto",
    "Serve per i pulsanti delle indicazioni nella guida",
    "p"
+  ],
+  [
+   "2027-03-10",
+   "fuji",
+   "Decidere il giorno del Fuji",
+   "La sera, dopo DisneySea: guardate il meteo di Kawaguchiko per il mattino del 12. Se è coperto, scambiate con l'11 o con il 19 e spostate il bus",
+   "g"
   ]
  ],
  "pack": [
@@ -3400,6 +4368,32 @@
  ],
  "changes": [
   {
+   "v": "3.2.0",
+   "d": "9 dicembre 2026",
+   "t": "Kamakura e Come muoversi",
+   "items": [
+    "Il 19 marzo si va a Kamakura: Grande Buddha, Hachimangū, Komachi-dōri, Hase-dera ed Enoshima facoltativa, con un nuovo timbro",
+    "In ogni giornata la scheda Come muoversi: linea, direzione, durata, costo e consigli per ogni spostamento",
+    "Giornata al Fuji rifatta con gli orari giusti, e un piano B se il Fuji è coperto",
+    "Orari ricontrollati: arrivo a Haneda alle 12:50, partenza per l'aeroporto il 20 alle 14:15, DisneySea più comodo via Shin-Kiba, Universal senza passare dall'hotel",
+    "Presentazione corretta: nomi, ordine degli imperdibili e spostamenti visibili",
+    "Budget: assicurazione pagata (38,39 € a testa) e gita a Kamakura"
+   ]
+  },
+  {
+   "v": "3.1.0",
+   "d": "1 dicembre 2026",
+   "t": "Budget aggiornato e Avvento giapponese",
+   "items": [
+    "Budget aggiornato: pasti a 40 € al giorno, margine per l'Express Pass e per gli imprevisti, localizzatori e commissioni carta. Ora sono circa 3.412 € a testa con il volo",
+    "Acquisti e souvenir a parte, come extra personale fuori dai totali: ognuno decide la sua cifra",
+    "Il budget lo aggiorna l'organizzatore e lo vedete subito tutti",
+    "Calendario dell'Avvento in In viaggio: una finestrella al giorno fino alla Vigilia, con parole, curiosità e quiz sul viaggio, e un timbro speciale alla fine",
+    "Presentazione: copertina invernale e un capitolo su Natale e Capodanno alla giapponese, fino al 6 gennaio",
+    "Su computer, a dicembre, neve sulle bandiere e una nevicata leggera ai lati"
+   ]
+  },
+  {
    "v": "3.0.0",
    "d": "27 novembre 2026",
    "t": "Calendario, dati al sicuro e tanto altro",
@@ -3713,6 +4707,172 @@
     "Luoghi filtrabili con le spunte \"visto\", budget e convertitore yen-euro",
     "Alloggi, consigli pratici, frasi utili e numeri di emergenza"
    ]
+  }
+ ],
+ "advent": [
+  {
+   "k": "Parola",
+   "t": "Konnichiwa",
+   "jp": "こんにちは",
+   "ro": "Konnichiwa",
+   "b": "Il saluto di tutti i giorni, dal mattino al tardo pomeriggio. La sera si dice konbanwa (こんばんは)."
+  },
+  {
+   "k": "Curiosità",
+   "t": "Il tempio più antico di Tokyo",
+   "b": "Il Senso-ji di Asakusa, che vedrete l'8 marzo, è considerato il tempio più antico della città: la tradizione lo fa risalire al 628."
+  },
+  {
+   "k": "Consiglio",
+   "t": "La Suica di chi ha Android",
+   "b": "Gli Android comprati in Europa non possono avere la Suica sul telefono. Appena atterrati a Haneda comprate la carta Welcome Suica; chi ha iPhone la aggiunge al wallet prima di partire."
+  },
+  {
+   "k": "Quiz",
+   "t": "Fushimi Inari",
+   "q": "Quanti torii vermigli si incontrano salendo sul monte del Fushimi Inari?",
+   "opts": [
+    "Circa 100",
+    "Migliaia",
+    "Esattamente 33"
+   ],
+   "a": 1,
+   "b": "Sono migliaia: si parla di circa diecimila, donati nei secoli da famiglie e aziende come ringraziamento."
+  },
+  {
+   "k": "Parola",
+   "t": "Arigatō gozaimasu",
+   "jp": "ありがとうございます",
+   "ro": "Arigatō gozaimasu",
+   "b": "Grazie, nella forma gentile. La userete decine di volte al giorno: nei negozi, al ristorante, in hotel."
+  },
+  {
+   "k": "Curiosità",
+   "t": "L'incrocio più famoso del mondo",
+   "b": "A ogni verde dello Shibuya Crossing attraversano centinaia di persone, nelle ore di punta anche migliaia, da tutte le direzioni insieme. Lo vedrete al tramonto del 9 marzo."
+  },
+  {
+   "k": "Consiglio",
+   "t": "Cestini introvabili",
+   "b": "In giro per le città i cestini sono rarissimi. Tenete in tasca un sacchetto per i rifiuti e buttateli in hotel o nei konbini."
+  },
+  {
+   "k": "Parola",
+   "t": "Sumimasen",
+   "jp": "すみません",
+   "ro": "Sumimasen",
+   "b": "Vale “mi scusi”, “permesso” e anche “cameriere!” al ristorante. È la parola più utile del viaggio."
+  },
+  {
+   "k": "Curiosità",
+   "t": "Il Padiglione d'Oro",
+   "b": "Il Kinkaku-ji è rivestito di foglia d'oro. L'edificio che vedrete il 14 marzo è una ricostruzione del 1955, fedele all'originale, dopo l'incendio del 1950."
+  },
+  {
+   "k": "Quiz",
+   "t": "La mancia",
+   "q": "Al ristorante in Giappone si lascia la mancia?",
+   "opts": [
+    "Sì, il 10%",
+    "No, non si usa",
+    "Solo la sera"
+   ],
+   "a": 1,
+   "b": "Non si usa e può mettere in imbarazzo: il servizio è già compreso. Un sincero “gochisōsama deshita” all'uscita vale più di qualsiasi mancia."
+  },
+  {
+   "k": "Parola",
+   "t": "Itadakimasu",
+   "jp": "いただきます",
+   "ro": "Itadakimasu",
+   "b": "Si dice prima di mangiare, a mani giunte: un “buon appetito” che ringrazia per il cibo."
+  },
+  {
+   "k": "Curiosità",
+   "t": "I cervi di Nara",
+   "b": "Nel parco di Nara vivono più di mille cervi in libertà, considerati messaggeri degli dei. Con i biscotti shika senbei alcuni fanno perfino un piccolo inchino."
+  },
+  {
+   "k": "Consiglio",
+   "t": "Come si prega al santuario",
+   "b": "Nei santuari shintoisti: due inchini, due battiti di mani, una breve preghiera, un ultimo inchino. Nei templi buddhisti invece non si battono le mani."
+  },
+  {
+   "k": "Parola",
+   "t": "Oishii!",
+   "jp": "おいしい",
+   "ro": "Oishii",
+   "b": "Buonissimo! Detto al banco della cena a Ebisu, farà sorridere lo chef."
+  },
+  {
+   "k": "Quiz",
+   "t": "Il Fuji dal treno",
+   "q": "Sullo Shinkansen da Tokyo a Kyoto, quale lato prendere per vedere il Fuji?",
+   "opts": [
+    "Lato A, a sinistra",
+    "Lato E, a destra",
+    "È uguale"
+   ],
+   "a": 1,
+   "b": "Lato E: il Fuji compare sulla destra circa 40 minuti dopo la partenza. Al ritorno da Kyoto, invece, lato A."
+  },
+  {
+   "k": "Curiosità",
+   "t": "Il Grande Buddha",
+   "b": "Il Buddha di bronzo del Tōdai-ji, a Nara, è alto circa 15 metri, e la sala che lo custodisce è tra i più grandi edifici in legno del mondo."
+  },
+  {
+   "k": "Parola",
+   "t": "Kanpai!",
+   "jp": "乾杯",
+   "ro": "Kanpai",
+   "b": "Cin cin! Da tenere pronto per la cena d'addio e il karaoke del 19 marzo."
+  },
+  {
+   "k": "Consiglio",
+   "t": "Contanti al konbini",
+   "b": "Molti locali piccoli accettano solo contanti. I bancomat dei 7-Eleven accettano le carte straniere e sono aperti giorno e notte."
+  },
+  {
+   "k": "Curiosità",
+   "t": "La foresta di bambù",
+   "b": "Ad Arashiyama i bambù superano i 20 metri. All'alba il sentiero è quasi vuoto: per questo il programma del 14 marzo parte prima delle 8."
+  },
+  {
+   "k": "Quiz",
+   "t": "Al ryokan",
+   "q": "Cosa si fa entrando in un ryokan, come il Mikasa a Nara?",
+   "opts": [
+    "Si tolgono le scarpe",
+    "Si suona un gong",
+    "Si firma un libro d'onore"
+   ],
+   "a": 0,
+   "b": "Ci si toglie le scarpe all'ingresso e si indossano le pantofole. Sui tatami si cammina scalzi o con le calze: ecco perché in valigia servono calzini senza buchi."
+  },
+  {
+   "k": "Parola",
+   "t": "Daijōbu",
+   "jp": "大丈夫",
+   "ro": "Daijōbu",
+   "b": "“Va bene”, “tutto ok”, ma anche “no, grazie, sono a posto”. Si usa in mille situazioni."
+  },
+  {
+   "k": "Curiosità",
+   "t": "Un parco unico al mondo",
+   "b": "DisneySea esiste solo a Tokyo: è l'unico parco Disney a tema mare, ed è spesso considerato il più bello. Ci andrete il 10 marzo."
+  },
+  {
+   "k": "Consiglio",
+   "t": "Le scale mobili",
+   "b": "A Tokyo sulle scale mobili si sta a sinistra e si lascia libera la destra; a Osaka è il contrario. Guardate cosa fanno gli altri."
+  },
+  {
+   "k": "Vigilia",
+   "t": "Merii Kurisumasu!",
+   "jp": "メリークリスマス",
+   "ro": "Merii Kurisumasu",
+   "b": "Buon Natale! In Giappone la Vigilia è una serata romantica, con le strade piene di luci. Avete aperto tutto il calendario: nel Libretto vi aspetta il timbro di Natale."
   }
  ]
 }

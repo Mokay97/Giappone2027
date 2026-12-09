@@ -3,6 +3,7 @@
 @font-face{font-family:'Zen Kaku Gothic New';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ZenKakuGothicNew-Medium.woff2) format('woff2')}
 @font-face{font-family:'Zen Kaku Gothic New';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/ZenKakuGothicNew-Bold.woff2) format('woff2')}
 @font-face{font-family:'Shippori Mincho B1';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/ShipporiMinchoB1-ExtraBold.woff2) format('woff2')}
+@font-face{font-family:'Shippori Mincho B1';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/ShipporiMinchoB1-extra.woff2) format('woff2');unicode-range:U+5009,U+5FEB,U+591C,U+6025,U+901F,U+53CB,U+6B63,U+884C,U+304C,U+304D,U+3054,U+3056,U+305B,U+305F,U+3061,U+3070,U+307F,U+3093,U+938C,U+4ECF,U+4E7E,U+676F,U+8056}
 :root{
   --bg:#F5F1E8; --surface:#FFFDF8; --ink:#262421; --muted:#6B655C; --line:#DDD5C6; --soft:#EEE8DC;
   --tokyo:#2E6A9E; --kyoto:#7E56A6; --osaka:#A9531A; --nara:#587329; --milano:#7A746B; --other:#A0466A;
@@ -621,8 +622,10 @@ svg.leg{animation:shine 2.6s ease-in-out infinite}
 #pres .br-r{transform-origin:96% 96%;animation:wind 5.2s ease-in-out infinite alternate-reverse}
 @keyframes wind{0%{transform:rotate(-1.6deg)}100%{transform:rotate(2.2deg)}}
 #pres .pt{animation:petal 9s linear infinite;opacity:0}
+#pres .sn{animation:snowp 8s linear infinite;stroke:rgba(0,0,0,.08);stroke-width:.6}
+@keyframes snowp{to{transform:translate(30px,470px)}}
 @keyframes petal{0%{opacity:0;transform:translate(0,0) rotate(0)}8%{opacity:.95}90%{opacity:.8}100%{opacity:0;transform:translate(-260px,420px) rotate(380deg)}}
-@media (prefers-reduced-motion: reduce){#pres .br-l,#pres .br-r,#pres .pt{animation:none}#pres .pt{display:none}}
+@media (prefers-reduced-motion: reduce){#pres .br-l,#pres .br-r,#pres .pt,#pres .sn{animation:none}#pres .pt{display:none}}
 #pres .dots{position:absolute;left:110px;right:110px;bottom:46px;display:flex;gap:8px;align-items:center}
 #pres .dots i{height:8px;flex:1;border-radius:4px;background:var(--line)}
 #pres .dots i.on{background:var(--shu)}
@@ -702,6 +705,67 @@ nav.tabs{view-transition-name:tabs}
 ::view-transition-new(root){animation:vtIn .26s ease both}
 @keyframes vtOut{to{opacity:0;transform:translateY(-6px)}}
 @keyframes vtIn{from{opacity:0;transform:translateY(10px)}}
+.bedit input,.bedit select{font:inherit;font-size:.9rem;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg);color:var(--ink);max-width:100%}
+.bedit .bv{width:100%;font-weight:700}
+.bedit .bt{width:6.5em;text-align:right}
+.bedit .brow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.bedit .bdel{border:0;background:var(--alert-bg);color:var(--shu);border-radius:8px;width:32px;height:32px;cursor:pointer}
+tr.extra td{color:var(--muted);font-style:italic}
+.advinv{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.92rem}
+.advinv b{color:var(--shu)}
+#advent{margin:2px 0 14px}
+#advent h2{margin-top:0}
+.advg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.advg button{position:relative;aspect-ratio:1/1;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;overflow:hidden}
+.advg button.can{border-color:var(--shu);background:linear-gradient(135deg,var(--alert-bg),var(--surface))}
+.advg button.can::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:var(--shu);opacity:.55}
+.advg button.can::before{content:"";position:absolute;top:50%;left:0;right:0;height:6px;margin-top:-3px;background:var(--shu);opacity:.55}
+.advg button.open{background:var(--soft);color:var(--muted);border-style:dashed}
+.advg button.lock{opacity:.45;cursor:default}
+.advg button span{position:relative;z-index:1}
+#advbox{position:fixed;inset:0;z-index:190;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:20px}
+#advbox .ab{background:var(--surface);border-radius:20px;padding:22px 22px 18px;max-width:440px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3);animation:abIn .3s ease}
+@keyframes abIn{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+#advbox .ak{font-size:.8rem;font-weight:700;color:var(--shu);text-transform:uppercase;letter-spacing:.08em}
+#advbox h3{font-family:var(--kanji);font-weight:800;font-size:1.5rem;margin:4px 0 10px}
+#advbox .ajp{font-family:var(--kanji);font-weight:800;font-size:2.2rem;margin:0}
+#advbox .aro{color:var(--muted);margin:2px 0 10px}
+#advbox p{line-height:1.5}
+#advbox .opts{display:grid;gap:8px;margin:10px 0}
+#advbox .opts button{text-align:left;font:inherit;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+#advbox .opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+#advbox .opts button.no{border-color:var(--shu);opacity:.7}
+#advbox .close{margin-top:8px}
+/* neve su desktop a Natale */
+#sidesnow{display:none}
+@media (min-width:1300px){
+  .xmas #sidesnow{display:block;position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+  #sidesnow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:var(--snow,#C9D6E3);opacity:.85;animation:sfall linear infinite}
+  @keyframes sfall{to{transform:translate(18px,105vh)}}
+  .xmas .nb .bar::after{content:"";position:absolute;left:-4px;right:-6px;top:-7px;height:8px;border-radius:6px 6px 3px 3px;background:#fff;opacity:.95;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+  .xmas .nb .mon::after{content:"";position:absolute;left:-4px;right:-4px;top:-6px;height:6px;border-radius:5px;background:#fff;opacity:.9}
+}
+@media (prefers-reduced-motion: reduce){#sidesnow i{animation:none;top:auto}}
+:root{--snow:#C9D6E3}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--snow:#F2F4F8}}
+:root[data-theme="dark"]{--snow:#F2F4F8}
+.nb .bar{overflow:visible}
+.daytabs{margin:14px 0 4px}
+.mvintro{font-size:.875rem;color:var(--muted);margin:10px 0 6px}
+ol.mv{list-style:none;margin:0;padding:0}
+.mvi{display:grid;grid-template-columns:3.2em 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.mvi time{font-weight:700;font-variant-numeric:tabular-nums;padding-top:2px}
+.mvi.walk{opacity:.85}
+.mva{margin:0;font-weight:700;font-size:1rem;line-height:1.35}
+.mvm{margin-right:6px}
+.mvl{display:inline-block;margin:6px 0 0;padding:2px 10px 2px 8px;border-left:6px solid var(--lc);background:var(--soft);border-radius:4px;font-size:.875rem;font-weight:700}
+.mvmeta{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 0;font-size:.875rem;color:var(--muted)}
+.mvx{margin:6px 0 0;font-size:.9375rem;line-height:1.45}
+.mvtip{margin:6px 0 0;font-size:.875rem;line-height:1.45;color:var(--muted)}
+.planb{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);border-left:4px solid var(--ai)}
+.planb p{margin:4px 0 0;font-size:.9375rem;line-height:1.5}
+#pres li b.lab{min-width:auto;margin-right:6px}
+#pres li.tr{opacity:.75}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media (min-width:600px){.day-head h2{font-size:1.875rem}}
@@ -781,7 +845,6 @@ nav.tabs{view-transition-name:tabs}
   #v-info>.colL{float:left;clear:left;width:calc(50% - 20px);margin-left:0}
   .phr{grid-template-columns:1fr 1fr}
 }
-
 #booterr{position:fixed;inset:0;z-index:300;background:var(--bg);display:grid;place-items:center;padding:24px;text-align:center}
 #booterr b{font-family:var(--kanji);font-size:54px;color:var(--shu)}
 #booterr h2{font-family:var(--kanji);font-weight:800;margin:10px 0 6px}

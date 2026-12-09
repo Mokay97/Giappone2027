@@ -24,11 +24,12 @@
 <meta name="apple-mobile-web-app-title" content="Giappone ’27">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preload" href="fonts/ZenKakuGothicNew-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=202611271727">
+<link rel="stylesheet" href="style.css?v=202612091021">
 </head>
 <body>
 <div id="bgpat" aria-hidden="true"><i></i><i></i></div>
 <div id="scene" aria-hidden="true"><div></div><div></div></div>
+<div id="sidesnow" aria-hidden="true"></div>
 <div id="nobori" aria-hidden="true"><div class="nb l"><i class="pole"></i><i class="bar"></i><div class="cloth"></div><span class="mon"></span><b></b></div><div class="nb r"><i class="pole"></i><i class="bar"></i><div class="cloth"></div><span class="mon"></span><b>日本</b></div></div>
 <div id="scroller">
 <div class="wrap">
@@ -51,6 +52,7 @@
   <main>
     <section id="v-giorni">
       <h1 class="vt">Giorni <span lang="ja">日程</span><button class="btn small present" id="presentBtn">Presenta il viaggio ▶</button></h1>
+      <a class="advinv" id="advinv" href="#viaggio" hidden></a>
       <div class="route" id="route"><div class="track" id="track"></div></div>
       <div class="legend" id="legend"></div>
       <article class="day" id="day"></article>
@@ -120,6 +122,7 @@
         <div id="pklist"></div>
       </div>
       <div class="sub" id="sub-budget" hidden>
+        <div class="orgbar" id="budorg" hidden></div>
         <div class="big">
           <div><small>Costo totale a testa</small><strong id="perHead"></strong></div>
           <div><small>Ancora da pagare a testa</small><strong id="left"></strong><div class="bar"><i id="paidbar"></i></div></div>
@@ -128,12 +131,13 @@
           <thead><tr><th>Voce</th><th class="num">Totale</th><th class="num">A testa</th><th class="num due">Da pagare<br>a testa</th></tr></thead>
           <tbody id="btable"></tbody>
         </table></div>
-        <p class="foot">Trasporti e bagagli sono stime con margine del 10%; USJ, ingressi, pasti e imprevisti sono stime. Non inclusi: Kamakura (si decide sul posto), shopping e souvenir.</p>
+        <p class="foot">Gli hotel si saldano sul posto. Trasporti e bagagli sono stime con margine del 10%. Pasti calcolati su circa 40 € al giorno a testa; Universal ed Express Pass con margine, perché a metà marzo la domanda è alta; imprevisti intorno ai 100 € a testa. Per pagare conviene una carta senza commissioni sul cambio. Acquisti e souvenir sono un extra personale, fuori dai totali: ognuno decide la sua cifra.</p>
       </div>
     </section>
 
     <section id="v-viaggio" hidden>
       <h1 class="vt">In viaggio <span lang="ja">旅</span></h1>
+      <div id="advent" hidden></div>
       <h2 class="sec">Vicino a me</h2>
       <div class="near" id="near"></div>
       <h2 class="sec colL">Libretto dei timbri</h2>
@@ -210,7 +214,7 @@
   </div>
 </nav>
 
-<script src="app.js?v=202611271727"></script>
+<script src="app.js?v=202612091021"></script>
 <script>
 if ("serviceWorker" in navigator) {
   addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));

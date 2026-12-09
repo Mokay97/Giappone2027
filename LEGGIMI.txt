@@ -4,7 +4,12 @@ Contenuto della cartella:
 - index.html            la pagina
 - style.css             la grafica (con i font in fonts/)
 - app.js                il funzionamento
-- data.json             i dati: giorni, luoghi e budget
+- data.json             tutti i dati: giorni, luoghi, budget, scadenze, valigia, hotel, cartelli, frasi e novità
+- og.png                l'immagine dell'anteprima del link (WhatsApp, ecc.)
+- icon-maskable-512.png l'icona per le maschere rotonde di Android
+- scadenze.ics          il calendario delle scadenze (iscrizione da iPhone e Google Calendar)
+- stato.json            le spunte delle scadenze di gruppo: lo modifica l'organizzatore direttamente su GitHub.
+                        Va caricato SOLO la prima volta: nei pacchetti successivi non c'è, per non sovrascrivere le spunte.
 - manifest.webmanifest  nome, icona e colori dell'app
 - sw.js                 permette di usare la guida anche senza connessione
 - icon-*.png            icone per la schermata Home

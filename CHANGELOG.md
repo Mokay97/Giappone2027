@@ -1,6 +1,22 @@
 # Giappone 2027 – Novità della guida
 
-Versione attuale: **3.0.0**
+Versione attuale: **3.2.0**
+
+## 3.2.0 — Kamakura e Come muoversi (9 dicembre 2026)
+- Il 19 marzo si va a Kamakura: Grande Buddha, Hachimangū, Komachi-dōri, Hase-dera ed Enoshima facoltativa, con un nuovo timbro
+- In ogni giornata la scheda Come muoversi: linea, direzione, durata, costo e consigli per ogni spostamento
+- Giornata al Fuji rifatta con gli orari giusti, e un piano B se il Fuji è coperto
+- Orari ricontrollati: arrivo a Haneda alle 12:50, partenza per l'aeroporto il 20 alle 14:15, DisneySea più comodo via Shin-Kiba, Universal senza passare dall'hotel
+- Presentazione corretta: nomi, ordine degli imperdibili e spostamenti visibili
+- Budget: assicurazione pagata (38,39 € a testa) e gita a Kamakura
+
+## 3.1.0 — Budget aggiornato e Avvento giapponese (1 dicembre 2026)
+- Budget aggiornato: pasti a 40 € al giorno, margine per l'Express Pass e per gli imprevisti, localizzatori e commissioni carta. Ora sono circa 3.412 € a testa con il volo
+- Acquisti e souvenir a parte, come extra personale fuori dai totali: ognuno decide la sua cifra
+- Il budget lo aggiorna l'organizzatore e lo vedete subito tutti
+- Calendario dell'Avvento in In viaggio: una finestrella al giorno fino alla Vigilia, con parole, curiosità e quiz sul viaggio, e un timbro speciale alla fine
+- Presentazione: copertina invernale e un capitolo su Natale e Capodanno alla giapponese, fino al 6 gennaio
+- Su computer, a dicembre, neve sulle bandiere e una nevicata leggera ai lati
 
 ## 3.0.0 — Calendario, dati al sicuro e tanto altro (27 novembre 2026)
 - Scadenze con un vero calendario: tocca un giorno per vederne il dettaglio, con i prossimi 30 giorni sempre in vista

@@ -2,7 +2,7 @@
 (async () => {
 let __D;
 try {
-  const r = await fetch('data.json?v=202611271727');
+  const r = await fetch('data.json?v=202612091021');
   if (!r.ok) throw new Error(r.status);
   __D = await r.json();
 } catch (err) {
@@ -236,6 +236,15 @@ function pageDay(i){
   if (m) { const r = m.getBoundingClientRect(); if (r.top < 8) SC().scrollBy(0, r.top - 8); }
 }
 const state0 = {swayed:false};
+let DTAB = store.get("dtab", "p");
+const MVI = {aereo:"✈️", metro:"🚇", treno:"🚆", shinkansen:"🚄", bus:"🚌", tram:"🚋", piedi:"🚶", taxi:"🚕", info:"ℹ️"};
+function mvHTML(mv){
+  return `<p class="mvintro">Tratta per tratta: linea, direzione, durata e costo. Prezzi indicativi a persona, pagando con la Suica dove si può.</p><ol class="mv">${mv.map(x => `<li class="mvi${x.m==="piedi"?" walk":""}">
+    <time>${esc(x.t)}</time><div class="mvc"><p class="mva"><span class="mvm" aria-hidden="true">${MVI[x.m] || "•"}</span>${esc(x.a)}</p>
+    ${x.l ? `<p class="mvl" style="--lc:${x.c || "var(--muted)"}">${esc(x.l)}</p>` : ""}
+    ${(x.du || x["$"]) ? `<p class="mvmeta">${x.du ? `<span>⏱ ${esc(x.du)}</span>` : ""}${x["$"] ? `<span>💴 ${esc(x["$"])}</span>` : ""}</p>` : ""}
+    ${x.x ? `<p class="mvx">${esc(x.x)}</p>` : ""}${x.tip ? `<p class="mvtip">💡 ${esc(x.tip)}</p>` : ""}</div></li>`).join("")}</ol>`;
+}
 function showDay(i){
   cur = i;
   const d = DAYS[i], c = cityOf(d.city), dt = parse(d.date);
@@ -253,7 +262,10 @@ function showDay(i){
       <div class="dayinfo" id="dayinfo"></div>
       <a class="nowline" id="nowline" href="#" hidden></a>
     </div>
-    ${d.plan ? planHTML(d.plan, d.city) : `<ul class="slots">${slots.map(s=>`<li><h3>${s[0]}</h3><p>${esc(s[1])}</p></li>`).join("")}</ul>`}
+    ${d.mv ? `<div class="seg daytabs" role="group" aria-label="Vista della giornata"><button data-tab="p" aria-pressed="${DTAB!=="m"}">Programma</button><button data-tab="m" aria-pressed="${DTAB==="m"}">Come muoversi</button></div>` : ""}
+    <div class="tabp"${d.mv && DTAB==="m" ? " hidden" : ""}>${d.plan ? planHTML(d.plan, d.city) : `<ul class="slots">${slots.map(s=>`<li><h3>${s[0]}</h3><p>${esc(s[1])}</p></li>`).join("")}</ul>`}
+    ${d.b ? `<div class="planb"><b>☁️ Se il Fuji è coperto</b>${[].concat(d.b).map(x => `<p>${esc(x)}</p>`).join("")}</div>` : ""}</div>
+    ${d.mv ? `<div class="tabm"${DTAB==="m" ? "" : " hidden"}>${mvHTML(d.mv)}</div>` : ""}
     ${ROUTES.some(r=>r.day===i+1) ? ROUTES.filter(r=>r.day===i+1 && (r.city!=="Japan" || r.card)).sort((a,b)=>((b.city==="Japan")-(a.city==="Japan")) || ((a.city===d.city)-(b.city===d.city))).map(r=>r.city).filter((c,k,a)=>a.indexOf(c)===k).map(c=>`<div class="daymap" data-city="${c}">${c==="Japan" ? mapSVG(c,{day:i+1, mode:"day", animate:true}) : mapZoomSVG(c, i+1, true)}</div>`).join("").replace(/^/,'<div class="daymaps">').replace(/$/,'</div>') : ""}
     ${d.n ? `<p class="note${d.alert?" alert":d.decide?" decide":""}">${esc(d.n)}</p>` : ""}
     ${d.hotel ? `<div class="sleep"><span>Stanotte: <a class="hlink" href="#hotel" data-h="${esc(d.hotel)}"><b>${esc(d.hotel)}</b></a></span><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(HOTEL_Q[d.hotel]||d.hotel+" "+d.city)}" target="_blank" rel="noopener">Mappa</a></div>` : ""}
@@ -267,6 +279,9 @@ function showDay(i){
   $("#dayLive").textContent = `Giorno ${i+1}, ${d.title}, ${dt.getDate()} marzo`;
   state0.swayed = true; markNow();
   const sb = el.querySelector("#shareDay"); if (sb) sb.onclick = () => shareDay(i);
+  el.querySelectorAll(".daytabs button").forEach(b => b.onclick = () => { DTAB = b.dataset.tab; store.set("dtab", DTAB);
+    el.querySelectorAll(".daytabs button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    el.querySelector(".tabp").hidden = DTAB === "m"; el.querySelector(".tabm").hidden = DTAB !== "m"; });
   const nl = el.querySelector("#nowline"); if (nl) nl.onclick = ev => { ev.preventDefault(); const n = el.querySelector(".pl.next"); if (n) n.scrollIntoView({block:"center", behavior:"smooth"}); };
   if (!$("#v-giorni").hidden) setBackdrop(dayBackdrop(d));
   renderDayInfo();
@@ -387,23 +402,23 @@ const MAPS = {
          {n:"teamLab Borderless",x:175,y:213,lp:"t"},{n:"Tsukiji",x:237,y:202,lp:"r"},{n:"Yūrakuchō",x:223,y:178,lp:"l"}],
     hotels:[{n:"Toshi Hotel",x:174,y:166,lp:"l"},{n:"Hotel Vintage",x:254,y:186,lp:"r"}],
     edges:[{n:"Monte Fuji",x:14,y:318,px:28,py:282,a:"M28 282 L10 304 M10 304 L11 293 M10 304 L21 302"},
-           {n:"Kamakura (opz.)",x:108,y:384,px:100,py:352,a:"M100 352 L100 374 M100 374 L94 366 M100 374 L106 366"},
+           {n:"Kamakura",x:108,y:384,px:100,py:352,a:"M100 352 L100 374 M100 374 L94 366 M100 374 L106 366"},
            {n:"Haneda",x:222,y:384,px:214,py:352,a:"M214 352 L214 374 M214 374 L208 366 M214 374 L220 366"}],
     zones:[
-      {n:"Shinjuku",x:94,y:140,lp:"l",pl:["Omoide Yokocho Memory Lane"],d:[2]},
-      {n:"Harajuku",x:90,y:180,lp:"l",pl:["Santuario Meiji","Harajuku e Takeshita-dōri","Yoyogi - kōen","Design Festa e Space Banksia"],d:[4]},
+      {n:"Shinjuku",x:94,y:140,lp:"l",pl:["Omoide Yokochō"],d:[2]},
+      {n:"Harajuku",x:90,y:180,lp:"l",pl:["Santuario Meiji","Harajuku e Takeshita-dōri","Parco Yoyogi","Design Festa e Space Banksia"],d:[4]},
       {n:"Shibuya",x:96,y:221,lp:"t",pl:["Shibuya Crossing e Shibuya Center-gai","Shibuya PARCO: Pokémon Center e Nintendo TOKYO","Shibuya Sky","Nonbei Yokochō","Tomba di Hachikō","Womb, locale notturno industrial","Farmers Market @ UNU","Karaoke giapponese"],d:[4],opt:[14]},
       {n:"Ikebukuro",x:115,y:39,lp:"l",pl:["Animate Ikebukuro","Acquario Sunshine City"],d:[]},
       {n:"Ueno e Yanaka",x:238,y:58,lp:"t",pl:["Yanaka Ginza"],d:[15]},
       {n:"Asakusa",x:292,y:78,lp:"t",pl:["Senso-ji","Chopsticks Studio Asakusa","Kuramae"],d:[3]},
-      {n:"Skytree",x:322,y:92,lp:"b",pl:["Skytree","Tokyo Sky Tree dal parco di Oshinari","Sumida Aquarium"],d:[3]},
+      {n:"Skytree",x:322,y:92,lp:"b",pl:["Skytree","Parco Oshinari e vista sulla Skytree","Sumida Aquarium"],d:[3]},
       {n:"Akihabara",x:242,y:116,lp:"l",pl:["Akihabara Radio Kaikan","Santuario Kanda Myōjin","Jimbōchō"],d:[6]},
-      {n:"Palazzo Imperiale",x:204,y:150,lp:"t",pl:["Palazzo Imperiale","Il Giardino Orientale"],d:[6]},
+      {n:"Palazzo Imperiale",x:204,y:150,lp:"t",pl:["Palazzo Imperiale","Giardino Orientale del Palazzo Imperiale"],d:[6]},
       {n:"Tokyo Tower",x:186,y:216,lp:"b",pl:["Tokyo Tower","teamLab Borderless"],d:[13]},
       {n:"Hama-rikyū",x:224,y:214,lp:"r",pl:["Giardino Hama - Rikyū"],d:[]},
       {n:"Nakano",x:22,y:100,lp:"t",pl:["Nakano Broadway"],d:[],opt:[14]},
-      {n:"Shimokitazawa",x:27,y:212,lp:"bs",pl:["Shimo - Kitazawa"],d:[],opt:[14]},
-      {n:"DisneySea",x:344,y:238,lp:"l",pl:["Disneyland Sea","Tokyo Sea Life Park"],d:[5]}
+      {n:"Shimokitazawa",x:27,y:212,lp:"bs",pl:["Shimokitazawa"],d:[],opt:[14]},
+      {n:"DisneySea",x:344,y:238,lp:"l",pl:["DisneySea","Tokyo Sea Life Park"],d:[5]}
     ]},
   Kyoto:{w:360,h:376, km:39.5,
     base:`
@@ -434,10 +449,10 @@ const MAPS = {
          {n:"Sannenzaka",x:292,y:212,lp:"l"},{n:"Kōdai-ji",x:291,y:194,lp:"l"},{n:"Sentiero del Filosofo",x:342,y:110,lp:"l"},{n:"Nanzen-ji",x:336,y:147,lp:"l"},{n:"Pontochō",x:255,y:160,lp:"l"}],
     edges:[{n:"Osaka",x:10,y:252,px:24,py:259,a:"M30 259 L6 259 M6 259 L14 253 M6 259 L14 265"}],
     zones:[
-      {n:"Kinkaku-ji e Kitano",x:114,y:40,lp:"r",pl:["Kinkaku-ji","Kitano Tenmangu","Ryōan-ji"],d:[9]},
+      {n:"Kinkaku-ji e Kitano",x:114,y:40,lp:"r",pl:["Kinkaku-ji","Kitano Tenmangū","Ryōan-ji"],d:[9]},
       {n:"Arashiyama",x:18,y:126,lp:"bs",pl:["Arashiyama"],d:[9]},
-      {n:"Castello Nijō",x:166,y:134,lp:"b",pl:["Castello Nijo"],d:[8]},
-      {n:"Nishiki e Pontochō",x:246,y:176,lp:"l",pl:["Mercato Nishiki","Pontocho"],d:[8,10]},
+      {n:"Castello Nijō",x:166,y:134,lp:"b",pl:["Castello Nijō"],d:[8]},
+      {n:"Nishiki e Pontochō",x:246,y:176,lp:"l",pl:["Mercato Nishiki","Pontochō"],d:[8,10]},
       {n:"Gion",x:276,y:182,lp:"b",pl:["Gion e Hanamikoji","Kennin-ji"],d:[8]},
       {n:"Kiyomizu-dera",x:306,y:220,lp:"b",pl:["Kiyomizu-dera","Kōdai-ji"],d:[10]},
       {n:"Ginkaku-ji",x:350,y:79,lp:"l",pl:["Ginkaku-ji","Sentiero del Filosofo","Nanzen-ji"],d:[10]},
@@ -531,9 +546,8 @@ const ROUTES = [
   {day:6, city:"Tokyo", s:["Toshi Hotel","Palazzo Imperiale","Akihabara"], zs:["Toshi Hotel","Palazzo della Dieta","Nijūbashi","Palazzo Imperiale","Jimbōchō","Kanda Myōjin","Akihabara"]},
   {day:7, city:"Tokyo", s:["Toshi Hotel","Shinjuku","Monte Fuji"], zs:["Toshi Hotel","»Shinjuku","»Monte Fuji"]},
   {day:13,city:"Tokyo", s:["Stazione di Tokyo","Hotel Vintage","Tokyo Tower"], zs:["Stazione di Tokyo","Hotel Vintage","»teamLab Borderless","Tokyo Tower"]},
-  {day:14,city:"Tokyo", s:["Hotel Vintage","Nakano","Shimokitazawa"], zs:["Hotel Vintage","»Nakano","»Shimokitazawa"], opt:true},
   {day:14,city:"Tokyo", s:["Hotel Vintage","Yūrakuchō"]},
-  {day:14,city:"Tokyo", s:["Hotel Vintage","Kamakura (opz.)"], zs:["Hotel Vintage","»Kamakura (opz.)"], opt:true},
+  {day:14,city:"Tokyo", s:["Hotel Vintage","Kamakura"], zs:["Hotel Vintage","»Kamakura"]},
   {day:15,city:"Tokyo", s:["Hotel Vintage","Ueno e Yanaka","Haneda"], zs:["Hotel Vintage","Tsukiji","»Ueno e Yanaka","»Haneda"]},
   {day:8, city:"Kyoto", s:["Stazione di Kyoto","INA House Nijojo","Castello Nijō","Nishiki e Pontochō","Gion"], zs:["Stazione di Kyoto","»INA House Nijojo","Castello Nijō","»Mercato Nishiki","Ponte di Shijō","Kennin-ji","Yasaka-jinja","Shirakawa","Gion"]},
   {day:9, city:"Kyoto", s:["INA House Nijojo","Arashiyama","Kinkaku-ji e Kitano","Stazione di Kyoto"], zs:["INA House Nijojo","»Arashiyama","Tenryū-ji","Togetsukyō","»Kitano Tenmangū","Kinkaku-ji e Kitano","Ryōan-ji","»Stazione di Kyoto"]},
@@ -547,7 +561,7 @@ const ROUTES = [
   {day:11,city:"Japan", s:["Kyoto","Osaka"]},
   {day:12,city:"Japan", s:["Osaka","Nara"]},
   {day:13,city:"Japan", s:["Nara","Kyoto","~Maibara","Nagoya","~Hamamatsu","~Shizuoka","~Odawara","Tokyo"], card:true},
-  {day:14,city:"Japan", s:["Tokyo","Kamakura"], opt:true},
+  {day:14,city:"Japan", s:["Tokyo","Kamakura"], card:true},
   {day:16,city:"Japan", s:["Tokyo","da Milano"], fly:true, card:true},
   {day:12,city:"Nara",  s:["Osaka · Kyoto","Stazione Kintetsu-Nara","Parco dei cervi","Tōdai-ji","Kasuga Taisha","Mikasa Ryokan"], zs:["Osaka · Kyoto","»Stazione Kintetsu-Nara","Parco dei cervi","Nandaimon","Tōdai-ji","Nigatsu-dō","Kasuga Taisha","Naramachi","Stazione Kintetsu-Nara","»Mikasa Ryokan"]}
 ];
@@ -731,17 +745,54 @@ $("#zinfo").addEventListener("click", e => {
 });
 
 /* ====== soldi ====== */
+const BUD = () => (typeof STATO !== "undefined" && STATO && Array.isArray(STATO.budget) && STATO.budget.length) ? STATO.budget : BUDGET;
+const BIN = () => BUD().filter(b => !b.x);
+let BEDIT = null; // bozza del budget in modifica (organizzatore)
+const BST = ["Prenotato","Saldato","Da fare","Stima"];
 function renderMoney(){
-  const tot = BUDGET.reduce((s,b)=>s+b.t,0), paid = BUDGET.filter(b=>b.s==="Saldato").reduce((s,b)=>s+b.t,0);
+  const B = BEDIT || BUD(), inc = B.filter(b => !b.x), ext = B.filter(b => b.x);
+  const tot = inc.reduce((s,b)=>s+(+b.t||0),0), paid = inc.filter(b=>b.s==="Saldato").reduce((s,b)=>s+(+b.t||0),0);
   $("#perHead").textContent = eur(tot/PEOPLE);
   $("#left").textContent = eur((tot-paid)/PEOPLE);
-  $("#paidbar").style.width = (paid/tot*100).toFixed(1)+"%";
-  $("#perHead").insertAdjacentHTML("afterend", document.querySelector(".big small.sub") ? "" : `<small class="sub">di cui già saldati ${eur(paid/PEOPLE)}</small>`);
-  const sorted = [...BUDGET].sort((a,b)=>(a.s==="Saldato")-(b.s==="Saldato"));
-  $("#btable").innerHTML = sorted.map(b=>{ const isPaid = b.s==="Saldato";
-    return `<tr class="${isPaid?"paid":""}"><td>${esc(b.v)}<br><span class="pill ${b.s.split(" ")[0]}">${b.s}</span></td><td class="num">${eur(b.t)}</td><td class="num">${eur(b.t/PEOPLE)}</td><td class="num due">${isPaid?"saldato":eur(b.t/PEOPLE)}</td></tr>`; }).join("")
-    + `<tr><th>Totale</th><th class="num">${eur(tot)}</th><th class="num">${eur(tot/PEOPLE)}</th><th class="num due">${eur((tot-paid)/PEOPLE)}</th></tr>`;
+  $("#paidbar").style.width = (tot ? paid/tot*100 : 0).toFixed(1)+"%";
+  const sub = document.querySelector(".big small.sub"); if (sub) sub.remove();
+  $("#perHead").insertAdjacentHTML("afterend", `<small class="sub">di cui già saldati ${eur(paid/PEOPLE)}</small>`);
+  const ob = $("#budorg"); ob.hidden = !ORG;
+  if (ORG) ob.innerHTML = BEDIT ? `<b>Modifica del budget.</b> Scrivi gli importi per tutto il gruppo: la quota a testa si calcola da sola. Poi “Salva su GitHub”, incolla nell’editor e premi <b>Commit changes</b>.<div class="row"><button class="btn solid small" id="budSave">Salva su GitHub</button><button class="btn small" id="budCancel">Annulla</button><button class="btn small" id="budReset">Ripristina budget della guida</button></div>`
+    : `<b>Modalità organizzatore.</b> Il budget che salvi lo vedono tutti.<div class="row"><button class="btn solid small" id="budEdit">Modifica budget</button></div>`;
+  if (BEDIT) {
+    $("#btable").innerHTML = BEDIT.map((b,i) => `<tr class="bedit"><td><input class="bv" data-i="${i}" value="${esc(b.v)}" aria-label="Nome della voce">
+        <div class="brow"><select class="bs" data-i="${i}" aria-label="Stato">${BST.map(s => `<option${s===b.s?" selected":""}>${s}</option>`).join("")}</select>
+        <select class="bx" data-i="${i}" aria-label="Tipo"><option value="0"${b.x?"":" selected"}>Nel totale</option><option value="1"${b.x?" selected":""}>Extra personale</option></select>
+        <button class="bdel" data-i="${i}" aria-label="Elimina la voce">✕</button></div></td>
+      <td class="num"><input class="bt" data-i="${i}" inputmode="decimal" value="${String(b.t).replace(".", ",")}" aria-label="Importo per il gruppo"></td><td class="num">${eur((+b.t||0)/PEOPLE)}</td><td class="num due">${b.x ? "extra" : b.s==="Saldato" ? "saldato" : eur((+b.t||0)/PEOPLE)}</td></tr>`).join("")
+      + `<tr><td colspan="4"><button class="btn small" id="budAdd">+ Aggiungi voce</button></td></tr>`
+      + `<tr><th>Totale</th><th class="num">${eur(tot)}</th><th class="num">${eur(tot/PEOPLE)}</th><th class="num due">${eur((tot-paid)/PEOPLE)}</th></tr>`;
+  } else {
+    const sorted = [...inc].sort((a,b)=>(a.s==="Saldato")-(b.s==="Saldato"));
+    $("#btable").innerHTML = sorted.map(b=>{ const isPaid = b.s==="Saldato";
+      return `<tr class="${isPaid?"paid":""}"><td>${esc(b.v)}<br><span class="pill ${b.s.split(" ")[0]}">${b.s}</span></td><td class="num">${eur(b.t)}</td><td class="num">${eur(b.t/PEOPLE)}</td><td class="num due">${isPaid?"saldato":eur(b.t/PEOPLE)}</td></tr>`; }).join("")
+      + `<tr><th>Totale</th><th class="num">${eur(tot)}</th><th class="num">${eur(tot/PEOPLE)}</th><th class="num due">${eur((tot-paid)/PEOPLE)}</th></tr>`
+      + ext.map(b => `<tr class="extra"><td>${esc(b.v)}<br><span class="pill Stima">extra personale</span></td><td class="num">~${eur(b.t)}</td><td class="num">~${eur(b.t/PEOPLE)}</td><td class="num due">a scelta</td></tr>`).join("");
+  }
 }
+document.getElementById("sub-budget").addEventListener("click", e => {
+  if (e.target.closest("#budEdit")) { BEDIT = JSON.parse(JSON.stringify(BUD())); renderMoney(); return; }
+  if (e.target.closest("#budCancel")) { BEDIT = null; renderMoney(); return; }
+  if (e.target.closest("#budReset")) { if (confirm("Tornare al budget scritto nella guida? Le modifiche non salvate andranno perse.")) { BEDIT = JSON.parse(JSON.stringify(BUDGET)); renderMoney(); } return; }
+  if (e.target.closest("#budAdd")) { BEDIT.push({v:"Nuova voce", t:0, s:"Da fare"}); renderMoney(); const ins = document.querySelectorAll(".bv"); ins[ins.length-1].focus(); ins[ins.length-1].select(); return; }
+  const d = e.target.closest(".bdel"); if (d) { const i = +d.dataset.i; if (confirm(`Eliminare “${BEDIT[i].v}”?`)) { BEDIT.splice(i,1); renderMoney(); } return; }
+  if (e.target.closest("#budSave")) { const clean = BEDIT.filter(b => String(b.v).trim()).map(b => { const o = {v:String(b.v).trim(), t:Math.round((+b.t||0)*100)/100, s:b.s}; if (b.x) o.x = 1; return o; });
+    STATO = Object.assign({}, STATO, {budget: clean}); BEDIT = null; saveStato(); renderMoney(); }
+});
+document.getElementById("sub-budget").addEventListener("change", e => {
+  const i = e.target.dataset.i; if (i === undefined || !BEDIT) return; const b = BEDIT[+i];
+  if (e.target.classList.contains("bv")) b.v = e.target.value;
+  if (e.target.classList.contains("bt")) b.t = num(e.target.value);
+  if (e.target.classList.contains("bs")) b.s = e.target.value;
+  if (e.target.classList.contains("bx")) { if (e.target.value === "1") b.x = 1; else delete b.x; }
+  renderMoney();
+});
 let rate = store.get("rate", DEFAULT_RATE);
 const num = s => parseFloat(String(s).replace(/\./g,"").replace(",", ".")) || 0;
 const fmtN = (n,d) => n.toLocaleString("it-IT",{maximumFractionDigits:d,useGrouping:"always"});
@@ -911,13 +962,13 @@ setInterval(() => { if (!$("#v-giorni").hidden) markNow(); }, 60000);
 
 /* ====== timbri ====== */
 const dec = s => decodeURIComponent(escape(atob(s)));
-const STJP = [[/Omoide/,"思い出横丁","lantern"],[/Kaminarimon/,"雷門","lantern"],[/Senso-ji/,"浅草寺","temple"],[/Skytree/,"スカイツリー","skytree"],[/Meiji/,"明治神宮","torii"],
+const STJP = [[/Grande Buddha/,"鎌倉大仏","temple"],[/Omoide/,"思い出横丁","lantern"],[/Kaminarimon/,"雷門","lantern"],[/Senso-ji/,"浅草寺","temple"],[/Skytree/,"スカイツリー","skytree"],[/Meiji/,"明治神宮","torii"],
  [/Takeshita/,"竹下通り","bag"],[/PARCO/,"渋谷","star"],[/Crossing/,"渋谷","cross"],[/Center-gai/,"センター街","cross"],[/banco/,"恵比寿","bowl"],[/DisneySea/,"ディズニーシー","volcano"],
  [/Kanda/,"神田明神","torii"],[/Akihabara/,"秋葉原","star"],[/Chureito/,"忠霊塔","pagoda"],[/Oishi/,"富士山","fuji"],[/teamLab/,"チームラボ","star"],[/Karaoke/,"カラオケ","mic"],
  [/Shinkansen/,"新幹線","train"],[/Shirakawa/,"白川","bridge"],[/Hanamikoji/,"花見小路","lantern"],[/bambù/,"竹林","bamboo"],[/Tenry/,"天龍寺","temple"],[/Togetsuky/,"渡月橋","bridge"],
  [/Kinkaku/,"金閣寺","temple"],[/Fushimi/,"伏見稲荷","torii"],[/Kiyomizu/,"清水寺","temple"],[/Sannenzaka/,"三年坂","lantern"],[/Universal/,"大阪","globe"],[/Dotonbori/,"道頓堀","bridge"],
  [/cervi/,"奈良公園","deer"],[/Tōdai-ji/,"東大寺","temple"],[/Kasuga/,"春日大社","lantern"],[/kaiseki/,"懐石","bowl"]];
-const VIC = {"Omoide": "Primi al bancone: il fumo degli yakitori era tutto per voi.", "Kaminarimon": "La grande lanterna senza folla: un privilegio da mattinieri.", "Senso-ji": "Siete arrivati quando il tempio era ancora vostro.", "Skytree": "Il sole è sceso proprio mentre guardavate: tempismo perfetto.", "Meiji": "Il bosco silenzioso vi ha accolto all'ora giusta.", "Takeshita": "Siete passati prima della marea di gente: leggende di Harajuku.", "PARCO": "Pikachu vi stava aspettando, e voi siete arrivati in orario.", "Crossing": "Il semaforo diventa verde e il mondo si muove con voi.", "Center-gai": "Le insegne si sono accese giusto per il vostro passaggio.", "banco": "Lo chef ha alzato lo sguardo: puntuali come un vero samurai.", "DisneySea": "Ai cancelli all'apertura: la giornata è cominciata alla grande.", "Kanda": "Gli dei dell'elettronica benedicono chi arriva puntuale.", "Akihabara": "Le sale giochi non hanno avuto scampo.", "Chureito": "Puntuali come lo Shinkansen: il Fuji vi ha aspettato.", "Oishi": "Il Fuji riflesso nel lago, proprio all'ora prevista.", "teamLab": "Siete entrati nel sogno esattamente quando dovevate.", "Karaoke": "Microfono in mano all'ora giusta: addio al Giappone come si deve.", "Shinkansen": "Lato giusto, ora giusta: il Fuji dal finestrino è vostro.", "Shirakawa": "I salici e il canale nella luce perfetta.", "Hanamikoji": "Il tramonto di Gion, al minuto.", "bambù": "La foresta di bambù vuota: pochi possono dirlo.", "Tenry": "Il giardino appena aperto, solo per voi.", "Togetsuky": "Il ponte e le montagne, senza nessuno davanti.", "Kinkaku": "Il Padiglione d'Oro brillava proprio per voi.", "Fushimi": "Mille torii e nessuno davanti: missione compiuta.", "Kiyomizu": "La terrazza sospesa all'ora prevista: Kyoto ai vostri piedi.", "Sannenzaka": "Le vecchie scalinate di Kyoto al momento perfetto.", "Universal": "Primi a Super Nintendo World: livello completato.", "Dotonbori": "Il canale illuminato vi ha accolto all'ora esatta.", "cervi": "I cervi si sono inchinati: rispetto guadagnato.", "Tōdai-ji": "Il Grande Buddha vi ha visto arrivare puntuali.", "Kasuga": "Migliaia di lanterne, e voi arrivati al momento giusto.", "kaiseki": "La cena del ryokan servita all'ora perfetta: kanpai!"};
+const VIC = {"Grande Buddha": "Il Buddha di Kamakura vi ha visto arrivare in perfetto orario.", "Omoide": "Primi al bancone: il fumo degli yakitori era tutto per voi.", "Kaminarimon": "La grande lanterna senza folla: un privilegio da mattinieri.", "Senso-ji": "Siete arrivati quando il tempio era ancora vostro.", "Skytree": "Il sole è sceso proprio mentre guardavate: tempismo perfetto.", "Meiji": "Il bosco silenzioso vi ha accolto all'ora giusta.", "Takeshita": "Siete passati prima della marea di gente: leggende di Harajuku.", "PARCO": "Pikachu vi stava aspettando, e voi siete arrivati in orario.", "Crossing": "Il semaforo diventa verde e il mondo si muove con voi.", "Center-gai": "Le insegne si sono accese giusto per il vostro passaggio.", "banco": "Lo chef ha alzato lo sguardo: puntuali come un vero samurai.", "DisneySea": "Ai cancelli all'apertura: la giornata è cominciata alla grande.", "Kanda": "Gli dei dell'elettronica benedicono chi arriva puntuale.", "Akihabara": "Le sale giochi non hanno avuto scampo.", "Chureito": "Puntuali come lo Shinkansen: il Fuji vi ha aspettato.", "Oishi": "Il Fuji riflesso nel lago, proprio all'ora prevista.", "teamLab": "Siete entrati nel sogno esattamente quando dovevate.", "Karaoke": "Microfono in mano all'ora giusta: addio al Giappone come si deve.", "Shinkansen": "Lato giusto, ora giusta: il Fuji dal finestrino è vostro.", "Shirakawa": "I salici e il canale nella luce perfetta.", "Hanamikoji": "Il tramonto di Gion, al minuto.", "bambù": "La foresta di bambù vuota: pochi possono dirlo.", "Tenry": "Il giardino appena aperto, solo per voi.", "Togetsuky": "Il ponte e le montagne, senza nessuno davanti.", "Kinkaku": "Il Padiglione d'Oro brillava proprio per voi.", "Fushimi": "Mille torii e nessuno davanti: missione compiuta.", "Kiyomizu": "La terrazza sospesa all'ora prevista: Kyoto ai vostri piedi.", "Sannenzaka": "Le vecchie scalinate di Kyoto al momento perfetto.", "Universal": "Primi a Super Nintendo World: livello completato.", "Dotonbori": "Il canale illuminato vi ha accolto all'ora esatta.", "cervi": "I cervi si sono inchinati: rispetto guadagnato.", "Tōdai-ji": "Il Grande Buddha vi ha visto arrivare puntuali.", "Kasuga": "Migliaia di lanterne, e voi arrivati al momento giusto.", "kaiseki": "La cena del ryokan servita all'ora perfetta: kanpai!"};
 const vicFor = s => { const k = Object.keys(VIC).find(k => s.n.includes(k)); return k ? VIC[k] : "Puntuali come un treno giapponese."; };
 const SECRET = [["m", "5ZCN5Lq6", "TWFlc3RybyBjb2xsZXppb25pc3Rh", "VHV0dGkgaSB0aW1icmkgZGVsIHZpYWdnaW86IHVuIHZlcm8gY29sbGV6aW9uaXN0YSBnaWFwcG9uZXNlLg==", "book"], ["l", "5Lyd6Kqs", "TGVnZ2VuZGEgdml2ZW50ZQ==", "VHJlIHRpbWJyaSBsZWdnZW5kYXJpOiBsYSBwdW50dWFsaXTDoCBnaWFwcG9uZXNlIHNjb3JyZSBpbiB2b2ku", "crown"], ["o", "44GK5biw44KK", "T2thZXJp", "QmVudG9ybmF0aSBhIGNhc2E6IGlsIHZpYWdnaW8gw6ggZmluaXRvLCBpIHJpY29yZGkgbm8u", "house"], ["h", "6Iqx54Gr", "SGFuYWJp", "QXZldGUgdHJvdmF0byBpIGZ1b2NoaSBkJ2FydGlmaWNpbyBuYXNjb3N0aS4=", "fire"]].map(x => ({id:x[0], jp:dec(x[1]), name:dec(x[2]), txt:dec(x[3]), ic:x[4]}));
 const STI = {
@@ -945,6 +996,7 @@ const STI = {
   park:"M24 6 Q36 10 36 22 Q36 32 24 32 Q12 32 12 22 Q12 10 24 6 Z M24 32 V44 M16 44 H32 M24 20 L30 14 M24 26 L18 20",
   fire:"M24 4 V14 M24 34 V44 M4 24 H14 M34 24 H44 M10 10 L17 17 M31 31 L38 38 M38 10 L31 17 M17 31 L10 38 M24 20 A4 4 0 1 0 24.1 20"
 };
+const ADVENT = __D.advent;
 const PICON = [[/Disney/,"volcano"],[/Universal/,"globe"],[/teamLab|Design Festa/,"star"],[/Karaoke/,"mic"],[/Crossing/,"cross"],[/Skytree|Tower/,"skytree"],[/Castell/,"castle"],
   [/cervi/,"deer"],[/Santuario|Inari|Taisha|Kasuga|Myōjin|Tenmangu|Meiji/,"torii"],[/Mercato|Yokoch|Omoide|Kuromon|Nishiki|Dotonbori|Pontocho/,"bowl"],
   [/Arashiyama|Parco|Giardino|Yoyogi|Sentiero|kōen|Oishi|Fuji/,"park"],[/-ji\b|dera|Tempio|Tōdai|Nigatsu|Senso|Kennin|Kōdai/,"temple"],
@@ -959,7 +1011,7 @@ function stampSVG(s, date, rot=-6, leg=false, ov=null){
   const dots = leg || ov ? [...Array(12)].map((_,k) => { const a = k*Math.PI/6; return `<circle cx="${(60+57*Math.cos(a)).toFixed(1)}" cy="${(60+57*Math.sin(a)).toFixed(1)}" r="1.6" fill="var(--gold)" stroke="none"/>`; }).join("") : "";
   return `<svg viewBox="-4 -4 128 128" class="${leg || ov ? "leg" : ""}" style="--r:${rot}deg;transform:rotate(${rot}deg)"><g fill="none" stroke="${col}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">${frame}${dots}<g transform="translate(36 24)"><path d="${STI[ic]}"/></g></g>
     <text x="60" y="88" text-anchor="middle" fill="${col}" style="font-family:var(--kanji);font-weight:800;font-size:${jp.length>5?11:14}px">${jp}</text>
-    <text x="60" y="101" text-anchor="middle" fill="${col}" style="font-size:8.5px;font-weight:700;letter-spacing:.08em">${ov ? "秘密" : leg ? "LEGGENDARIO" : d.getDate() + ".3.2027"}</text></svg>`;
+    <text x="60" y="101" text-anchor="middle" fill="${col}" style="font-size:8.5px;font-weight:700;letter-spacing:.08em">${ov ? (ov.id === "x" ? "2026" : "秘密") : leg ? "LEGGENDARIO" : d.getDate() + ".3.2027"}</text></svg>`;
 }
 function stampFx(svg, title, text){
   const fx = document.createElement("div"); fx.id = "stampfx"; fx.innerHTML = svg + (title ? `<div class="sfxt"><b>${esc(title)}</b>${text ? `<span>${esc(text)}</span>` : ""}</div>` : "");
@@ -1001,6 +1053,8 @@ function renderStamps(){
   const fmt = iso => new Date(iso).toLocaleString("it-IT",{timeZone:"Asia/Tokyo",day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"});
   $("#stamps").innerHTML = list.map(([d,s]) => { const g = all[stKey(s, d.date)];
     return `<figure role="img" aria-label="${esc(s.n)}: ${g ? (g.leg ? "timbro leggendario" : "timbro raccolto") : "da raccogliere"}" class="${g ? (g.leg ? "lg" : "") : "no"}">${stampSVG(s, d.date, g ? g.r : 0, g && g.leg)}<figcaption>${esc(s.n)}${g ? `<br>${fmt(g.at)}` : ""}</figcaption></figure>`; }).join("")
+    + (Object.keys(store.get("adv", {})).length || sec.x ? `<p class="secttl">Speciali</p>` + SPECIAL.map(S => sec[S.id] ? `<figure class="lg" role="img" aria-label="Timbro speciale ${esc(S.name)}">${stampSVG({n:S.jp}, null, -4, true, S)}<figcaption>${esc(S.name)}<br>${fmt(sec[S.id].at)}</figcaption></figure>`
+      : `<figure class="no" role="img" aria-label="Timbro di Natale da sbloccare"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--muted)" stroke-width="2.4" stroke-dasharray="5 6"/><text x="60" y="70" text-anchor="middle" fill="var(--muted)" style="font-size:26px">🎄</text></svg><figcaption>Natale · 24 dicembre</figcaption></figure>`).join("") : "")
     + `<p class="secttl">Segreti</p>` + SECRET.map(S => sec[S.id] ? `<figure class="lg">${stampSVG({n:S.jp}, null, -4, true, S)}<figcaption>${esc(S.name)}<br>${fmt(sec[S.id].at)}</figcaption></figure>`
       : `<figure class="no"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--muted)" stroke-width="2.4" stroke-dasharray="5 6"/><text x="60" y="72" text-anchor="middle" fill="var(--muted)" style="font-size:34px;font-weight:700">???</text></svg><figcaption>Timbro segreto</figcaption></figure>`).join("");
 
@@ -1020,7 +1074,7 @@ function updateSky(){
   sky.classList.remove("dawn","day","sunset","night"); sky.classList.add(ph);
   const P = PHASE(), fx = document.getElementById("skyfx");
   const W = SKYW() || 720, x0 = (720 - W)/2;
-  fx.innerHTML = `<svg viewBox="${x0.toFixed(1)} 0 ${W.toFixed(1)} 180" preserveAspectRatio="xMidYMax ${W > 720 ? "meet" : "slice"}">${SKYFX.win}${P==="xmas" ? SKYFX.lt : ""}${P==="ny" ? SKYFX.kado(x0 + 30) + SKYFX.kado(x0 + W - 60) : ""}</svg>`;
+  fx.innerHTML = `<svg viewBox="${x0.toFixed(1)} 0 ${W.toFixed(1)} 180" preserveAspectRatio="xMidYMax ${W > 720 ? "meet" : "slice"}">${SKYFX.win}${P==="xmas" ? SKYFX.lt + `<path d="M${x0} 178 Q${x0 + W*.25} 170 ${x0 + W*.5} 176 T${x0 + W} 174 V180 H${x0} Z" fill="#FFFFFF" opacity=".85"/>` : ""}${P==="ny" ? SKYFX.kado(x0 + 30) + SKYFX.kado(x0 + W - 60) : ""}</svg>`;
 }
 setInterval(updateSky, 300000);
 
@@ -1056,6 +1110,7 @@ let PRES = null;
 const QRSVG = `<svg data-w="31mm" data-h="31mm" version="1.1" viewBox="0 0 31 31" xmlns="http://www.w3.org/2000/svg"><path d="M1,1H2V2H1zM2,1H3V2H2zM3,1H4V2H3zM4,1H5V2H4zM5,1H6V2H5zM6,1H7V2H6zM7,1H8V2H7zM12,1H13V2H12zM13,1H14V2H13zM15,1H16V2H15zM18,1H19V2H18zM19,1H20V2H19zM20,1H21V2H20zM23,1H24V2H23zM24,1H25V2H24zM25,1H26V2H25zM26,1H27V2H26zM27,1H28V2H27zM28,1H29V2H28zM29,1H30V2H29zM1,2H2V3H1zM7,2H8V3H7zM10,2H11V3H10zM14,2H15V3H14zM16,2H17V3H16zM18,2H19V3H18zM23,2H24V3H23zM29,2H30V3H29zM1,3H2V4H1zM3,3H4V4H3zM4,3H5V4H4zM5,3H6V4H5zM7,3H8V4H7zM9,3H10V4H9zM11,3H12V4H11zM12,3H13V4H12zM16,3H17V4H16zM19,3H20V4H19zM20,3H21V4H20zM23,3H24V4H23zM25,3H26V4H25zM26,3H27V4H26zM27,3H28V4H27zM29,3H30V4H29zM1,4H2V5H1zM3,4H4V5H3zM4,4H5V5H4zM5,4H6V5H5zM7,4H8V5H7zM9,4H10V5H9zM10,4H11V5H10zM11,4H12V5H11zM12,4H13V5H12zM13,4H14V5H13zM14,4H15V5H14zM16,4H17V5H16zM17,4H18V5H17zM18,4H19V5H18zM23,4H24V5H23zM25,4H26V5H25zM26,4H27V5H26zM27,4H28V5H27zM29,4H30V5H29zM1,5H2V6H1zM3,5H4V6H3zM4,5H5V6H4zM5,5H6V6H5zM7,5H8V6H7zM9,5H10V6H9zM12,5H13V6H12zM13,5H14V6H13zM15,5H16V6H15zM18,5H19V6H18zM19,5H20V6H19zM20,5H21V6H20zM21,5H22V6H21zM23,5H24V6H23zM25,5H26V6H25zM26,5H27V6H26zM27,5H28V6H27zM29,5H30V6H29zM1,6H2V7H1zM7,6H8V7H7zM9,6H10V7H9zM10,6H11V7H10zM14,6H15V7H14zM15,6H16V7H15zM16,6H17V7H16zM19,6H20V7H19zM21,6H22V7H21zM23,6H24V7H23zM29,6H30V7H29zM1,7H2V8H1zM2,7H3V8H2zM3,7H4V8H3zM4,7H5V8H4zM5,7H6V8H5zM6,7H7V8H6zM7,7H8V8H7zM9,7H10V8H9zM11,7H12V8H11zM13,7H14V8H13zM15,7H16V8H15zM17,7H18V8H17zM19,7H20V8H19zM21,7H22V8H21zM23,7H24V8H23zM24,7H25V8H24zM25,7H26V8H25zM26,7H27V8H26zM27,7H28V8H27zM28,7H29V8H28zM29,7H30V8H29zM9,8H10V9H9zM11,8H12V9H11zM12,8H13V9H12zM13,8H14V9H13zM15,8H16V9H15zM21,8H22V9H21zM1,9H2V10H1zM3,9H4V10H3zM4,9H5V10H4zM5,9H6V10H5zM6,9H7V10H6zM7,9H8V10H7zM11,9H12V10H11zM14,9H15V10H14zM16,9H17V10H16zM17,9H18V10H17zM18,9H19V10H18zM21,9H22V10H21zM23,9H24V10H23zM24,9H25V10H24zM25,9H26V10H25zM26,9H27V10H26zM27,9H28V10H27zM1,10H2V11H1zM4,10H5V11H4zM6,10H7V11H6zM8,10H9V11H8zM12,10H13V11H12zM13,10H14V11H13zM14,10H15V11H14zM18,10H19V11H18zM19,10H20V11H19zM20,10H21V11H20zM21,10H22V11H21zM23,10H24V11H23zM24,10H25V11H24zM25,10H26V11H25zM29,10H30V11H29zM3,11H4V12H3zM4,11H5V12H4zM5,11H6V12H5zM6,11H7V12H6zM7,11H8V12H7zM11,11H12V12H11zM14,11H15V12H14zM15,11H16V12H15zM16,11H17V12H16zM17,11H18V12H17zM18,11H19V12H18zM22,11H23V12H22zM23,11H24V12H23zM24,11H25V12H24zM25,11H26V12H25zM2,12H3V13H2zM4,12H5V13H4zM6,12H7V13H6zM8,12H9V13H8zM11,12H12V13H11zM15,12H16V13H15zM16,12H17V13H16zM17,12H18V13H17zM25,12H26V13H25zM26,12H27V13H26zM28,12H29V13H28zM2,13H3V14H2zM3,13H4V14H3zM4,13H5V14H4zM7,13H8V14H7zM8,13H9V14H8zM9,13H10V14H9zM10,13H11V14H10zM11,13H12V14H11zM12,13H13V14H12zM16,13H17V14H16zM18,13H19V14H18zM19,13H20V14H19zM20,13H21V14H20zM22,13H23V14H22zM26,13H27V14H26zM27,13H28V14H27zM1,14H2V15H1zM2,14H3V15H2zM3,14H4V15H3zM6,14H7V15H6zM8,14H9V15H8zM12,14H13V15H12zM14,14H15V15H14zM17,14H18V15H17zM18,14H19V15H18zM19,14H20V15H19zM20,14H21V15H20zM21,14H22V15H21zM23,14H24V15H23zM24,14H25V15H24zM25,14H26V15H25zM29,14H30V15H29zM1,15H2V16H1zM3,15H4V16H3zM6,15H7V16H6zM7,15H8V16H7zM8,15H9V16H8zM9,15H10V16H9zM10,15H11V16H10zM12,15H13V16H12zM14,15H15V16H14zM15,15H16V16H15zM16,15H17V16H16zM18,15H19V16H18zM22,15H23V16H22zM23,15H24V16H23zM24,15H25V16H24zM26,15H27V16H26zM27,15H28V16H27zM2,16H3V17H2zM4,16H5V17H4zM6,16H7V17H6zM8,16H9V17H8zM9,16H10V17H9zM11,16H12V17H11zM13,16H14V17H13zM14,16H15V17H14zM17,16H18V17H17zM21,16H22V17H21zM28,16H29V17H28zM3,17H4V18H3zM5,17H6V18H5zM7,17H8V18H7zM8,17H9V18H8zM11,17H12V18H11zM15,17H16V18H15zM21,17H22V18H21zM22,17H23V18H22zM26,17H27V18H26zM27,17H28V18H27zM1,18H2V19H1zM2,18H3V19H2zM5,18H6V19H5zM11,18H12V19H11zM13,18H14V19H13zM17,18H18V19H17zM19,18H20V19H19zM20,18H21V19H20zM21,18H22V19H21zM23,18H24V19H23zM24,18H25V19H24zM25,18H26V19H25zM27,18H28V19H27zM29,18H30V19H29zM1,19H2V20H1zM3,19H4V20H3zM7,19H8V20H7zM9,19H10V20H9zM11,19H12V20H11zM12,19H13V20H12zM13,19H14V20H13zM16,19H17V20H16zM17,19H18V20H17zM18,19H19V20H18zM21,19H22V20H21zM24,19H25V20H24zM27,19H28V20H27zM1,20H2V21H1zM6,20H7V21H6zM8,20H9V21H8zM10,20H11V21H10zM11,20H12V21H11zM13,20H14V21H13zM15,20H16V21H15zM17,20H18V21H17zM23,20H24V21H23zM24,20H25V21H24zM28,20H29V21H28zM1,21H2V22H1zM5,21H6V22H5zM7,21H8V22H7zM8,21H9V22H8zM10,21H11V22H10zM11,21H12V22H11zM13,21H14V22H13zM18,21H19V22H18zM20,21H21V22H20zM21,21H22V22H21zM22,21H23V22H22zM23,21H24V22H23zM24,21H25V22H24zM25,21H26V22H25zM27,21H28V22H27zM28,21H29V22H28zM29,21H30V22H29zM9,22H10V23H9zM10,22H11V23H10zM12,22H13V23H12zM14,22H15V23H14zM15,22H16V23H15zM17,22H18V23H17zM18,22H19V23H18zM19,22H20V23H19zM21,22H22V23H21zM25,22H26V23H25zM26,22H27V23H26zM27,22H28V23H27zM28,22H29V23H28zM29,22H30V23H29zM1,23H2V24H1zM2,23H3V24H2zM3,23H4V24H3zM4,23H5V24H4zM5,23H6V24H5zM6,23H7V24H6zM7,23H8V24H7zM12,23H13V24H12zM14,23H15V24H14zM15,23H16V24H15zM16,23H17V24H16zM19,23H20V24H19zM20,23H21V24H20zM21,23H22V24H21zM23,23H24V24H23zM25,23H26V24H25zM26,23H27V24H26zM27,23H28V24H27zM1,24H2V25H1zM7,24H8V25H7zM9,24H10V25H9zM11,24H12V25H11zM12,24H13V25H12zM13,24H14V25H13zM14,24H15V25H14zM16,24H17V25H16zM20,24H21V25H20zM21,24H22V25H21zM25,24H26V25H25zM29,24H30V25H29zM1,25H2V26H1zM3,25H4V26H3zM4,25H5V26H4zM5,25H6V26H5zM7,25H8V26H7zM9,25H10V26H9zM11,25H12V26H11zM15,25H16V26H15zM16,25H17V26H16zM17,25H18V26H17zM18,25H19V26H18zM21,25H22V26H21zM22,25H23V26H22zM23,25H24V26H23zM24,25H25V26H24zM25,25H26V26H25zM27,25H28V26H27zM1,26H2V27H1zM3,26H4V27H3zM4,26H5V27H4zM5,26H6V27H5zM7,26H8V27H7zM9,26H10V27H9zM10,26H11V27H10zM11,26H12V27H11zM12,26H13V27H12zM17,26H18V27H17zM19,26H20V27H19zM20,26H21V27H20zM21,26H22V27H21zM22,26H23V27H22zM26,26H27V27H26zM27,26H28V27H27zM28,26H29V27H28zM29,26H30V27H29zM1,27H2V28H1zM3,27H4V28H3zM4,27H5V28H4zM5,27H6V28H5zM7,27H8V28H7zM9,27H10V28H9zM10,27H11V28H10zM12,27H13V28H12zM16,27H17V28H16zM19,27H20V28H19zM20,27H21V28H20zM22,27H23V28H22zM23,27H24V28H23zM24,27H25V28H24zM25,27H26V28H25zM26,27H27V28H26zM27,27H28V28H27zM28,27H29V28H28zM1,28H2V29H1zM7,28H8V29H7zM10,28H11V29H10zM11,28H12V29H11zM13,28H14V29H13zM14,28H15V29H14zM15,28H16V29H15zM16,28H17V29H16zM21,28H22V29H21zM23,28H24V29H23zM24,28H25V29H24zM25,28H26V29H25zM26,28H27V29H26zM28,28H29V29H28zM1,29H2V30H1zM2,29H3V30H2zM3,29H4V30H3zM4,29H5V30H4zM5,29H6V30H5zM6,29H7V30H6zM7,29H8V30H7zM9,29H10V30H9zM10,29H11V30H10zM12,29H13V30H12zM13,29H14V30H13zM14,29H15V30H14zM16,29H17V30H16zM17,29H18V30H17zM18,29H19V30H18zM20,29H21V30H20zM22,29H23V30H22zM23,29H24V30H23zM24,29H25V30H24zM27,29H28V30H27z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg>`;
 function presDeck(){
   const S = [{k:"cover", ch:"Apertura"}, {k:"nums", ch:"Apertura"}, {k:"map", ch:"Apertura"}];
+  if (["xmas","ny"].includes(PHASE())) S.push({k:"xm1", ch:"Natale alla giapponese"}, {k:"xm2", ch:"Natale alla giapponese"});
   let lastCh = null;
   DAYS.forEach((d,i) => {
     const ch = d.city === "Milano" ? (i === 0 ? "Partenza" : "Ritorno") : d.city + (i >= 12 && d.city === "Tokyo" ? " · il ritorno" : "");
@@ -1065,7 +1120,21 @@ function presDeck(){
   S.push({k:"hotels", ch:"Chiusura"}, {k:"budget", ch:"Chiusura"}, {k:"end", ch:"Chiusura"});
   return S;
 }
-const presLogo = () => `<div class="logo2"><svg viewBox="0 0 560 420"><defs><linearGradient id="sunG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8402A"/><stop offset=".65" stop-color="#E9673F"/><stop offset="1" stop-color="#F3A15F"/></linearGradient></defs>
+const presLogo = () => (["xmas","ny"].includes(PHASE()) ? presLogoW() : presLogoS());
+const presLogoW = () => `<div class="logo2"><svg viewBox="0 0 560 420"><defs><radialGradient id="moonG" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#FBF7EC"/><stop offset="1" stop-color="#E4DCC8"/></radialGradient></defs>
+  <circle cx="280" cy="200" r="150" fill="url(#moonG)"/><circle cx="236" cy="160" r="16" fill="#D9D0BA" opacity=".6"/><circle cx="320" cy="240" r="22" fill="#D9D0BA" opacity=".5"/><circle cx="300" cy="140" r="9" fill="#D9D0BA" opacity=".5"/>
+  <g fill="#2A1A14"><path d="M176 132 Q280 112 384 132 L380 146 Q280 128 180 146 Z"/><rect x="196" y="158" width="168" height="12" rx="3"/><rect x="214" y="134" width="16" height="216"/><rect x="330" y="134" width="16" height="216"/><rect x="273" y="146" width="14" height="24"/></g>
+  <g fill="#FFFFFF"><path d="M180 128 Q280 108 380 128 Q382 122 376 120 Q280 102 184 120 Q178 122 180 128 Z"/><rect x="198" y="154" width="164" height="5" rx="2.5"/></g>
+  <path d="M90 300 Q280 286 470 300 L470 330 L90 330 Z" fill="#FFFFFF" opacity=".9"/><path d="M110 300 H450" stroke="#2A1A14" stroke-width="3" stroke-linecap="round" opacity=".4"/>
+  <g class="br-l"><path d="M0 20 Q90 40 150 96 Q182 126 196 170" fill="none" stroke="#4A3A2E" stroke-width="7" stroke-linecap="round"/>
+    ${[[70,40,-30],[120,70,20],[160,110,-10],[188,150,30]].map(([x,y,r]) => `<ellipse cx="${x}" cy="${y-14}" rx="9" ry="16" fill="#2F5B3A" transform="rotate(${r} ${x} ${y})"/>`).join("")}
+    ${[[96,52],[146,94],[176,132]].map(([x,y]) => `<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a => `<circle cx="0" cy="-8" r="8" fill="#C42A2A" transform="rotate(${a})"/>`).join("")}<circle r="5" fill="#E3C15A"/></g>`).join("")}</g>
+  <g class="br-r"><path d="M560 400 Q470 380 420 330 Q392 302 380 262" fill="none" stroke="#4A3A2E" stroke-width="7" stroke-linecap="round"/>
+    ${[[500,380,40],[440,350,-20],[400,300,10]].map(([x,y,r]) => `<ellipse cx="${x}" cy="${y-14}" rx="9" ry="16" fill="#2F5B3A" transform="rotate(${r} ${x} ${y})"/>`).join("")}
+    ${[[470,372],[416,322]].map(([x,y]) => `<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a => `<circle cx="0" cy="-8" r="8" fill="#C42A2A" transform="rotate(${a})"/>`).join("")}<circle r="5" fill="#E3C15A"/></g>`).join("")}</g>
+  ${[...Array(22)].map((_,k) => `<circle class="sn" cx="${(k*53)%540+10}" cy="${-10 - (k*37)%120}" r="${2 + k%3}" fill="#FFFFFF" style="animation-delay:-${(k*0.7)%8}s;animation-duration:${7 + k%5}s"/>`).join("")}
+</svg></div>`;
+const presLogoS = () => `<div class="logo2"><svg viewBox="0 0 560 420"><defs><linearGradient id="sunG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8402A"/><stop offset=".65" stop-color="#E9673F"/><stop offset="1" stop-color="#F3A15F"/></linearGradient></defs>
   <circle cx="280" cy="200" r="150" fill="url(#sunG)"/>
   <g fill="#2A1A14"><path d="M176 132 Q280 112 384 132 L380 146 Q280 128 180 146 Z"/><rect x="196" y="158" width="168" height="12" rx="3"/><rect x="214" y="134" width="16" height="216"/><rect x="330" y="134" width="16" height="216"/><rect x="273" y="146" width="14" height="24"/></g>
   <path d="M110 300 H450" stroke="#2A1A14" stroke-width="4" stroke-linecap="round"/>
@@ -1084,6 +1153,7 @@ function presFitText(st){
   while (sc.scrollHeight > sc.clientHeight + 2 && fs > 0.7) { fs -= 0.05; sc.style.setProperty("--fs", fs.toFixed(2)); }
   if (sc.scrollHeight > sc.clientHeight + 2) sc.querySelectorAll("li.op").forEach(x => x.remove());
   if (sc.scrollHeight > sc.clientHeight + 2) { const d = sc.querySelector(".desc"); if (d) d.remove(); }
+  if (sc.scrollHeight > sc.clientHeight + 2) sc.querySelectorAll("li.tr").forEach(x => { if (sc.scrollHeight > sc.clientHeight + 2) x.remove(); });
   while (sc.scrollHeight > sc.clientHeight + 2 && sc.querySelectorAll("li").length > 3) sc.querySelector("li:last-of-type").remove();
 }
 function presSlide(){
@@ -1097,9 +1167,9 @@ function presSlide(){
     const tappe = DAYS.reduce((a,d) => a + (d.plan ? d.plan.filter(cnt).length : 0), 0);
     const treni = DAYS.reduce((a,d) => a + (d.plan ? d.plan.filter(s => s.k === "Trasferimento").length : 0), 0);
     const nst = DAYS.reduce((a,d) => a + (d.plan ? d.plan.filter(s => s.p === "Imperdibile" && s.k !== "Trasferimento").length : 0), 0);
-    const tot = BUDGET.reduce((s,b) => s + b.t, 0);
+    const tot = BIN().reduce((s,b) => s + b.t, 0);
     html = `<div class="sl one"><div style="width:100%"><h2>Il viaggio in numeri</h2><div class="nums"><div><b>16</b><span>giorni</span></div><div><b>4</b><span>città</span></div><div><b>${tappe}</b><span>tappe</span></div>
-      <div><b>${treni}</b><span>spostamenti</span></div><div><b>${nst}</b><span>timbri da raccogliere</span></div><div><b>${Math.round(tot/PEOPLE).toLocaleString("it-IT")} €</b><span>a testa</span></div></div></div></div>`;
+      <div><b>${treni}</b><span>spostamenti</span></div><div><b>${nst}</b><span>timbri da raccogliere</span></div><div><b>${Math.round(tot/PEOPLE).toLocaleString("it-IT", {useGrouping:"always"})} €</b><span>a testa</span></div></div></div></div>`;
   } else if (sl.k === "map") {
     html = presTwo(null, "Il percorso", "Milano → Pechino → Tokyo, poi in Shinkansen fino a Kyoto, Osaka e Nara, e ritorno a Tokyo",
       `<ul><li><b>6–7/3</b>Volo con scalo a Pechino</li><li><b>7/3</b>Tokyo</li><li><b>13/3</b>Kyoto</li><li><b>16/3</b>Osaka</li><li><b>17/3</b>Nara</li><li><b>18/3</b>Di nuovo Tokyo</li><li><b>20–21/3</b>Rientro via Pechino</li></ul>`,
@@ -1107,31 +1177,35 @@ function presSlide(){
   } else if (sl.k === "city") {
     city = sl.city; const c = cityOf(city), ds = sl.days, nights = ds.filter(j => DAYS[j].hotel).length;
     const hot = [...new Set(ds.map(j => DAYS[j].hotel).filter(Boolean))];
-    const imp = PLACES.filter(p => p.city === city && p.imp >= 5 && ds.includes((p.day||0)-1)).slice(0,6);
+    const imp = PLACES.filter(p => p.imp >= 5 && ds.includes((p.day||0)-1)).sort((a,b) => (a.day-b.day) || (tmin(a.o||"0:00") - tmin(b.o||"0:00"))).slice(0,7);
     html = `<div class="ckj">${c.k}</div>` + presTwo(c, esc(sl.ch), `${ds.length} ${ds.length === 1 ? "giorno" : "giorni"} · ${nights} ${nights === 1 ? "notte" : "notti"} · ${esc(hot.join(", "))}`,
       `<h3>Da non perdere</h3><ul>${imp.map(p => `<li><b>${String(p.day).padStart(2,"0")}</b>${esc(p.name)}</li>`).join("")}</ul>`, mapSVG(city, {mode:"all", clean:true}));
   } else if (sl.k === "day") {
     const i = sl.i, d = DAYS[i], c = cityOf(d.city), dt = parse(d.date); city = d.city;
-    const rs = ROUTES.filter(r => r.day === i+1), mc = (rs.find(r => r.city !== "Japan" && r.city === d.city) || rs.find(r => r.city !== "Japan") || rs[0] || {}).city;
+    const rs = ROUTES.filter(r => r.day === i+1), mc = (rs.find(r => r.city === "Japan" && r.card) || rs.find(r => r.city !== "Japan" && r.city === d.city) || rs.find(r => r.city !== "Japan") || rs[0] || {}).city;
     const map = mc ? (mc === "Japan" ? mapSVG("Japan", {day:i+1, mode:"day", animate:true}) : mapZoomSVG(mc, i+1, true)) : "";
     let list, desc = "", meta = "";
     if (d.plan) {
-      const st = d.plan.filter(s => s.k !== "Trasferimento" && s.k !== "Pasto" && !(s.k === "Hotel" && /Check-out|deposito/i.test(s.n)));
-      list = st.slice(0, 12).map(s => `<li class="${s.p==="Opzionale"?"op":""}"><b>${esc(s.t)}</b>${esc(s.n)}${s.p==="Imperdibile" ? `<span class="im">Imperdibile</span>` : ""}</li>`).join("");
+      const st = d.plan.filter(s => (s.k !== "Pasto" || s.p === "Imperdibile") && !(s.k === "Hotel" && /Check-out|deposito|Armadietti|Sosta/i.test(s.n)));
+      list = st.slice(0, 16).map(s => `<li class="${s.p==="Opzionale"?"op ":""}${s.k==="Trasferimento"?"tr":""}"><b>${esc(s.t)}</b>${s.k==="Trasferimento" ? (/piedi/i.test(s.n) ? "🚶 " : /Bus|Navetta/i.test(s.n) ? "🚌 " : /Volo/i.test(s.n) ? "✈️ " : "🚆 ") : ""}${esc(s.n)}${s.p==="Imperdibile" ? `<span class="im">Imperdibile</span>` : ""}</li>`).join("");
       const tr = d.plan.filter(s => s.k === "Trasferimento" && s.x).slice(0, 2).map(s => esc(s.x.split(/[.;]/)[0])).join(" · ");
       const top = d.plan.filter(s => s.p === "Imperdibile" && s.x && s.k !== "Trasferimento").slice(0, 2);
       desc = top.map(s => `<p><b>${esc(s.n)}</b> — ${esc(s.x.length > 150 ? s.x.slice(0, 147).replace(/\s\S*$/, "") + "…" : s.x)}</p>`).join("");
-      meta = `${tr ? `<span>🚆 <b>${tr}</b></span>` : ""}${d.hotel ? `<span>🛏 <b>${esc(d.hotel)}</b></span>` : ""}`;
-    } else list = [["Mattina",d.m],["Pomeriggio",d.p],["Sera",d.s]].filter(s=>s[1]).map(s => `<li><b>${s[0].slice(0,3)}</b>${esc(s[1])}</li>`).join("");
+      meta = d.hotel ? `<span>🛏 <b>${esc(d.hotel)}</b></span>` : "";
+    } else list = [["Mattina",d.m],["Pomeriggio",d.p],["Sera",d.s]].filter(s=>s[1]).map(s => `<li><b class="lab">${s[0]}</b>${esc(s[1])}</li>`).join("");
     html = presTwo(c, esc(d.title), `${GG[dt.getDay()]} ${dt.getDate()} marzo · giorno ${i+1} di ${DAYS.length}`,
       `<ul>${list}</ul>${meta ? `<div class="meta">${meta}</div>` : ""}${desc ? `<div class="desc">${desc}</div>` : ""}`, map);
+  } else if (sl.k === "xm1" || sl.k === "xm2") {
+    const C = sl.k === "xm1" ? [["Natale alla giapponese", "クリスマス"], [["✨","Illumination","Da novembre i viali e i quartieri si accendono di luci: le illumination sono uno spettacolo che richiama folle ogni sera."],["🍗","Pollo fritto e torta","Molte famiglie festeggiano con il pollo fritto, una tradizione nata da una pubblicità degli anni Settanta, e con la Christmas cake di panna e fragole."],["💞","Una sera per le coppie","Il Natale non è una festa religiosa: la Vigilia è soprattutto una serata romantica, un po' come il nostro San Valentino."]]]
+      : [["Il Capodanno giapponese", "お正月"], [["⛩","Hatsumōde","Nei primi giorni dell'anno milioni di persone vanno al tempio o al santuario per la prima preghiera dell'anno."],["🌅","Hatsuhinode","All'alba del primo gennaio molti salgono su colline e terrazze per vedere il primo sole dell'anno."],["🍜","Toshikoshi soba","La sera del 31 si mangiano gli spaghetti di grano saraceno: lunghi e sottili, augurano una vita lunga."]]];
+    html = `<div class="sl one"><div style="width:100%"><h2>${C[0][0]} <span style="color:var(--shu);font-size:.6em">${C[0][1]}</span></h2><div class="hgrid" style="margin-top:50px">${C[1].map(c => `<div class="hc" style="--c:var(--shu)"><b>${c[0]} ${esc(c[1])}</b><span style="font-size:28px;line-height:1.45;margin-top:14px">${esc(c[2])}</span></div>`).join("")}</div></div></div>`;
   } else if (sl.k === "hotels") {
     html = `<div class="sl one"><div style="width:100%"><h2 style="margin-bottom:46px">Dove dormiamo</h2><div class="hgrid">${HOTELS.map(h => `<div class="hc" style="--c:${fillOf(cityOf(h.city).c)}"><b>${esc(h.n)}</b><span>${esc(h.city)} · ${esc(h.dates)} · ${esc(h.nights)}</span><span>${esc(h.addr)}</span></div>`).join("")}</div></div></div>`;
   } else if (sl.k === "budget") {
-    const tot = BUDGET.reduce((s,b)=>s+b.t,0), paid = BUDGET.filter(b=>b.s==="Saldato").reduce((s,b)=>s+b.t,0), mx = Math.max(...BUDGET.map(b=>b.t));
+    const BI = BIN(), BX = BUD().filter(b => b.x), tot = BI.reduce((s,b)=>s+b.t,0), paid = BI.filter(b=>b.s==="Saldato").reduce((s,b)=>s+b.t,0), mx = Math.max(...BI.map(b=>b.t));
     html = `<div class="sl"><div><h2>Il budget</h2><div class="nums" style="grid-template-columns:1fr;gap:30px;text-align:left"><div style="text-align:left"><b>${eur(tot/PEOPLE)}</b><span>costo totale a testa</span></div>
       <div style="text-align:left"><b style="color:var(--ok)">${eur(paid/PEOPLE)}</b><span>già pagati</span></div><div style="text-align:left"><b>${eur((tot-paid)/PEOPLE)}</b><span>ancora da pagare</span></div></div></div>
-      <div class="bars">${[...BUDGET].sort((a,b)=>b.t-a.t).map(b => `<div class="br"><span>${esc(b.v)}</span><i><em class="${b.s==="Saldato"?"pd2":""}" style="width:${(b.t/mx*100).toFixed(1)}%"></em></i><s>${eur(b.t/PEOPLE)}</s></div>`).join("")}</div></div>`;
+      <div class="bars">${BX.length ? `<p style="font-size:22px;color:var(--muted);margin:0 0 14px">Extra personale, fuori dai totali: ${BX.map(b => esc(b.v) + " ~" + eur(b.t/PEOPLE) + " a testa").join(" · ")}</p>` : ""}${[...BI].sort((a,b)=>b.t-a.t).map(b => `<div class="br"><span>${esc(b.v)}</span><i><em class="${b.s==="Saldato"?"pd2":""}" style="width:${(b.t/mx*100).toFixed(1)}%"></em></i><s>${eur(b.t/PEOPLE)}</s></div>`).join("")}</div></div>`;
   } else if (sl.k === "end") {
     const nx = DEADLINES.filter(x => !isDone(x) && parse(x[0]) >= today).slice(0, 6);
     html = `<div class="sl"><div><h2>Prossimi passi</h2><p class="pd">Chi se ne occupa?</p><ul>${nx.map(x => { const d = parse(x[0]); return `<li><b>${d.getDate()}/${d.getMonth()+1}</b>${esc(x[2])}</li>`; }).join("")}</ul></div>
@@ -1301,6 +1375,41 @@ document.getElementById("bkQR").addEventListener("click", async () => {
   catch (e) { toast("Il codice di importazione non è valido"); } })();
 document.querySelectorAll(".logo").forEach(el => el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }));
 
+
+/* ====== calendario dell'Avvento (1–24 dicembre, visibile fino al 6 gennaio) ====== */
+function advDay(){ const p = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(NOW()); const md = p.slice(5);
+  if (md >= "12-01" && md <= "12-31") return Math.min(24, +md.slice(3)); if (md <= "01-06") return 24; return 0; }
+function renderAdvent(){
+  const box = document.getElementById("advent"), inv = document.getElementById("advinv"), D = advDay();
+  box.hidden = !D; inv.hidden = !D; if (!D) return;
+  const op = new Set(store.get("adv", []));
+  box.innerHTML = `<h2 class="sec">Calendario dell'Avvento 🎄</h2><p class="hintro">Una finestrella al giorno fino alla Vigilia: parole, curiosità e consigli per il viaggio. Aprendo anche l'ultima arriva un timbro speciale.</p>
+    <div class="advg">${ADVENT.map((a,i) => { const n = i+1, cls = op.has(n) ? "open" : n <= D ? "can" : "lock";
+      return `<button class="${cls}" data-n="${n}" ${cls==="lock"?'aria-disabled="true"':""} aria-label="Finestrella ${n}${cls==="lock"?", si apre il "+n+" dicembre":cls==="open"?", già aperta":""}"><span>${n}</span></button>`; }).join("")}</div>`;
+  const left = ADVENT.filter((a,i) => i+1 <= D && !op.has(i+1)).length;
+  inv.innerHTML = `🎄 <span>Calendario dell'Avvento: ${left ? `<b>${left === 1 ? "una finestrella" : left + " finestrelle"} da aprire</b>` : "tutto aperto, a domani!"}</span>`;
+}
+function openAdvent(n){
+  const a = ADVENT[n-1], op = new Set(store.get("adv", [])); op.add(n); store.set("adv", [...op]);
+  const el = document.createElement("div"); el.id = "advbox"; el.setAttribute("role","dialog"); el.setAttribute("aria-label", a.t);
+  el.innerHTML = `<div class="ab"><div class="ak">${n} dicembre · ${esc(a.k)}</div>${a.jp ? `<p class="ajp" lang="ja">${a.jp}${ttsBtn(a.jp)}</p><p class="aro">${esc(a.ro)}</p>` : `<h3>${esc(a.t)}</h3>`}
+    ${a.q ? `<p><b>${esc(a.q)}</b></p><div class="opts">${a.opts.map((o,i) => `<button data-o="${i}">${esc(o)}</button>`).join("")}</div><p class="ans" hidden>${esc(a.b)}</p>` : `<p>${esc(a.b)}</p>`}
+    <button class="btn small close">Chiudi</button></div>`;
+  document.body.appendChild(el);
+  el.addEventListener("click", e => {
+    const o = e.target.closest("[data-o]"); if (o && a.q) { el.querySelectorAll("[data-o]").forEach(b => { b.disabled = true; if (+b.dataset.o === a.a) b.classList.add("ok"); else if (b === o) b.classList.add("no"); }); el.querySelector(".ans").hidden = false; return; }
+    if (e.target === el || e.target.closest(".close")) { el.remove(); renderAdvent(); if (n === 24 || op.size >= 24) unlockSpecial("x"); }
+  });
+}
+document.getElementById("advent").addEventListener("click", e => { const b = e.target.closest("button[data-n]"); if (!b || b.classList.contains("lock")) return; openAdvent(+b.dataset.n); });
+const SPECIAL = [{id:"x", jp:"聖夜", name:"Natale", txt:"Avete aperto la finestrella della Vigilia. Buon Natale!", ic:"star"}];
+function unlockSpecial(id){ const sec = store.get("sec", {}); if (sec[id]) return; const S = SPECIAL.find(x => x.id === id); if (!S) return;
+  sec[id] = {at: NOW().toISOString()}; store.set("sec", sec); setTimeout(() => stampFx(stampSVG({n:S.jp}, null, -4, true, S), "Timbro speciale: " + S.name, S.txt), 400); }
+renderAdvent();
+if (PHASE() === "xmas") { document.documentElement.classList.add("xmas");
+  document.getElementById("sidesnow").innerHTML = [...Array(36)].map((_,k) => { const left = k % 2 ? 2 + Math.random()*14 : 84 + Math.random()*14;
+    return `<i style="left:${left.toFixed(1)}vw;animation-duration:${(9 + Math.random()*8).toFixed(1)}s;animation-delay:-${(Math.random()*16).toFixed(1)}s;transform:scale(${(.5 + Math.random()*.8).toFixed(2)})"></i>`; }).join(""); }
+
 /* ====== router ====== */
 const VIEWS = ["giorni","luoghi","hotel","preparativi","viaggio","info"];
 const OLDV = {scadenze:["preparativi","scadenze"], valigia:["preparativi","valigia"], soldi:["preparativi","budget"]};
@@ -1312,7 +1421,7 @@ function route(){
   document.querySelectorAll("nav.tabs a").forEach(a => a.dataset.v===v ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
   if (v==="luoghi"){ renderChips(); renderMap(); renderPlaces(); setBackdrop(CITIES[state.city] ? state.city : "plain"); if (DESK()) { requestAnimationFrame(() => SC().scrollTo(0, $("#v-luoghi").offsetTop - 64)); return; } }
   if (v==="preparativi") { showSub(PSUB); setBackdrop("sceneFuji"); }
-  if (v==="viaggio") { renderStamps(); renderStampMap(); setBackdrop("sceneWave"); }
+  if (v==="viaggio") { renderAdvent(); renderStamps(); renderStampMap(); setBackdrop("sceneWave"); }
   if (v==="info") setBackdrop("sceneWave");
   if (v==="info") { store.set("seenVer", APPVER); $("#newdot").hidden = true; }
   if (v==="luoghi") setBackdrop(CITIES[state.city] ? state.city : "plain");
@@ -1396,7 +1505,7 @@ function swipeTo(i){ showDay(i); SC().scrollTo(0, 0); }
 })();
 
 /* ====== versioni e novità ====== */
-const APPVER = "3.0.0";
+const APPVER = "3.2.0";
 const CHANGES = __D.changes;
 function renderNews(){
   const [last, ...old] = CHANGES;
@@ -1424,9 +1533,15 @@ const ORG = (() => { const q = new URLSearchParams(location.search).get("organiz
 let ORGEDIT = null; // bozza dell'organizzatore
 async function loadStato(){
   try { const r = await Promise.race([fetch("stato.json?t=" + Date.now(), {cache:"no-store"}), new Promise((_, no) => setTimeout(() => no(), 3000))]);
-    if (r && r.ok) { const j = await r.json(); if (j && Array.isArray(j.done)) { STATO = j; store.set("stato", j); renderDeadlines(); } } } catch (e) {}
+    if (r && r.ok) { const j = await r.json(); if (j && Array.isArray(j.done)) { STATO = j; store.set("stato", j); renderDeadlines(); if (!$("#sub-budget").hidden) renderMoney(); } } } catch (e) {}
 }
 const isDone = x => x[4] === "g" ? (ORGEDIT ? ORGEDIT.has(x[1]) : (STATO.done || []).includes(x[1])) : new Set(store.get("todo", [])).has(x[1]);
+function saveStato(){
+  const j = {done: STATO.done || []}; if (Array.isArray(STATO.budget) && STATO.budget.length) j.budget = STATO.budget; j.aggiornato = new Date().toISOString();
+  STATO = j; store.set("stato", j); const txt = JSON.stringify(j, null, 2);
+  (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast("Testo copiato. Su GitHub: seleziona tutto, incolla e premi “Commit changes”.", 6000)).catch(() => { prompt("Copia questo testo e incollalo su GitHub:", txt); });
+  window.open("https://github.com/mokay97/Giappone2027/edit/main/stato.json", "_blank", "noopener");
+}
 function toast(msg, ms=3500){ const o = document.getElementById("toast"); if (o) o.remove(); const t2 = document.createElement("div"); t2.id = "toast"; t2.setAttribute("role","status"); t2.textContent = msg; document.body.appendChild(t2); setTimeout(() => t2.remove(), ms); }
 let DLF = "all", CALM = null, CALSEL = null;
 const dlVis = x => DLF === "all" || x[4] === DLF;
@@ -1487,11 +1602,7 @@ document.getElementById("sub-scadenze").addEventListener("click", e => {
   const so = e.target.closest(".soon"); if (so) { CALSEL = so.dataset.d; const d = parse(so.dataset.d); CALM = new Date(d.getFullYear(), d.getMonth(), 1); renderCal(); $("#calbox").scrollIntoView({behavior:"smooth", block:"start"}); return; }
   if (e.target.closest("#orgEdit")) { ORGEDIT = new Set(STATO.done || []); renderDeadlines(); return; }
   if (e.target.closest("#orgCancel")) { ORGEDIT = null; renderDeadlines(); return; }
-  if (e.target.closest("#orgSave")) {
-    const j = {done: [...ORGEDIT].sort(), aggiornato: new Date().toISOString()}, txt = JSON.stringify(j, null, 2);
-    STATO = j; store.set("stato", j); ORGEDIT = null; renderDeadlines();
-    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast("Testo copiato. Su GitHub: seleziona tutto, incolla e premi “Commit changes”.", 6000)).catch(() => { prompt("Copia questo testo e incollalo su GitHub:", txt); });
-    window.open("https://github.com/mokay97/Giappone2027/edit/main/stato.json", "_blank", "noopener"); return; }
+  if (e.target.closest("#orgSave")) { STATO = Object.assign({}, STATO, {done: [...ORGEDIT].sort()}); ORGEDIT = null; saveStato(); renderDeadlines(); return; }
   if (e.target.closest("#copyIcs")) { navigator.clipboard && navigator.clipboard.writeText("https://mokay97.github.io/Giappone2027/scadenze.ics").then(() => toast("Indirizzo copiato")); return; }
 });
 document.getElementById("sub-scadenze").addEventListener("keydown", e => { const so = e.target.closest(".soon"); if (so && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); so.click(); } });
